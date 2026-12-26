@@ -1,0 +1,371 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "cell": "0"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "0"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "0"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "0"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "1"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "1"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "1"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "1"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "2"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "2"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "2"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "2"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "3"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "3"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "3"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "3"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "4"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "4"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "4"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "4"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/body_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "0",
+    "front_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/front_bridge_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "0",
+    "front_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/front_bridge_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "0",
+    "front_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/front_bridge_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "0",
+    "front_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/front_bridge_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "4",
+    "rear_joined": "false"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "4",
+    "rear_joined": "false"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "4",
+    "rear_joined": "false"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "4",
+    "rear_joined": "false"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "4",
+    "rear_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_bridge_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "4",
+    "rear_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_bridge_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "4",
+    "rear_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_bridge_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "4",
+    "rear_joined": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/rear_bridge_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "cell": "4",
+    "turbo": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/turbo_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "cell": "4",
+    "turbo": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/turbo_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "cell": "4",
+    "turbo": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/turbo_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "cell": "4",
+    "turbo": "true"
+   },
+   "apply": {
+    "model": "create_engines_transmission:block/engine/i14/turbo_4",
+    "y": 270
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1.0,
+   "bonus_rolls": 0.0,
+   "functions": [
+    {
+     "add": false,
+     "count": 2.0,
+     "function": "minecraft:set_count",
+     "conditions": [
+      {
+       "block": "create_engines_transmission:tall_accumulator_48v",
+       "condition": "minecraft:block_state_property",
+       "properties": {
+        "stack": "double_parallel"
+       }
+      }
+     ]
+    },
+    {
+     "add": false,
+     "count": 2.0,
+     "function": "minecraft:set_count",
+     "conditions": [
+      {
+       "block": "create_engines_transmission:tall_accumulator_48v",
+       "condition": "minecraft:block_state_property",
+       "properties": {
+        "stack": "double_opposite"
+       }
+      }
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "create_engines_transmission:tall_accumulator_48v"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "create_engines_transmission:blocks/tall_accumulator_48v"
+}

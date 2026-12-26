@@ -1,0 +1,10 @@
+{
+ "loader": "neoforge:obj",
+ "model": "create_engines_transmission:models/block/overhead/crossing_2_square_front.obj",
+ "automatic_culling": false,
+ "emissive_ambient": false,
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create_engines_transmission:block/overhead/steel"
+ }
+}

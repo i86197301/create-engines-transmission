@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/seat",
+  "criteria": {
+    "has_parking_brake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:parking_brake"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:parking_brake"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.parking.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.parking.description"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/desk",
+  "criteria": {
+    "has_steering_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:steering_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:steering_wheel"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.steering.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.steering.description"
+    }
+  }
+}

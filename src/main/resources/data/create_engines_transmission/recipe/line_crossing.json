@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cCc",
+    "CBC",
+    "cCc"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:line_crossing"
+  }
+}

@@ -1,0 +1,100 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "slot": "create:block/andesite_casing",
+  "black": "minecraft:block/black_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    0,
+    5.2
+   ],
+   "to": [
+    9.5,
+    0.5,
+    10.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      15.5,
+      9.5,
+      16
+     ],
+     "texture": "#slot"
+    },
+    "south": {
+     "uv": [
+      6.5,
+      15.5,
+      9.5,
+      16
+     ],
+     "texture": "#slot"
+    },
+    "west": {
+     "uv": [
+      5.2,
+      15.5,
+      10.8,
+      16
+     ],
+     "texture": "#slot"
+    },
+    "east": {
+     "uv": [
+      5.2,
+      15.5,
+      10.8,
+      16
+     ],
+     "texture": "#slot"
+    },
+    "up": {
+     "uv": [
+      6.5,
+      5.2,
+      9.5,
+      10.8
+     ],
+     "texture": "#slot"
+    },
+    "down": {
+     "uv": [
+      6.5,
+      5.2,
+      9.5,
+      10.8
+     ],
+     "texture": "#slot"
+    }
+   }
+  },
+  {
+   "from": [
+    7.6,
+    0.5,
+    5.6
+   ],
+   "to": [
+    8.4,
+    0.55,
+    10.4
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7.6,
+      5.6,
+      8.4,
+      10.4
+     ],
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

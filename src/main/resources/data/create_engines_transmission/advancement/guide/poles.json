@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/line",
+  "criteria": {
+    "has_trolley_base": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:trolley_base"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:trolley_base"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.poles.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.poles.description"
+    }
+  }
+}

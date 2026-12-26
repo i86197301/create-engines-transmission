@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electroenergetics:tri_polar_energy_meter"
+    },
+    {
+      "item": "electroenergetics:energy_meter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:energy_meter_5p"
+  }
+}

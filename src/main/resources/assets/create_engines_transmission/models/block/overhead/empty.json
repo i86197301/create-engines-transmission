@@ -1,0 +1,7 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create_engines_transmission:block/overhead/steel"
+ },
+ "elements": []
+}

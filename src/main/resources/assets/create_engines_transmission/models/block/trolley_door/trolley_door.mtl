@@ -1,0 +1,24 @@
+newmtl glass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/glass
+newmtl paint
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/paint
+newmtl panel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/panel
+newmtl rail
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/rail
+newmtl rubber
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/rubber
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley_door/steel

@@ -1,0 +1,316 @@
+{
+ "variants": {
+  "facing=down,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single",
+   "x": 180
+  },
+  "facing=down,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel",
+   "x": 180
+  },
+  "facing=down,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite",
+   "x": 180
+  },
+  "facing=down,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll",
+   "x": 180
+  },
+  "facing=down,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll",
+   "x": 180
+  },
+  "facing=down,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll",
+   "x": 180
+  },
+  "facing=down,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll",
+   "x": 180
+  },
+  "facing=up,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single"
+  },
+  "facing=up,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel"
+  },
+  "facing=up,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite"
+  },
+  "facing=up,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll"
+  },
+  "facing=up,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll"
+  },
+  "facing=up,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll"
+  },
+  "facing=up,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single"
+  },
+  "facing=up,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel"
+  },
+  "facing=up,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite"
+  },
+  "facing=up,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll"
+  },
+  "facing=up,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll"
+  },
+  "facing=up,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll"
+  },
+  "facing=north,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll",
+   "x": 270,
+   "y": 180
+  },
+  "facing=south,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single",
+   "x": 270
+  },
+  "facing=south,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel",
+   "x": 270
+  },
+  "facing=south,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite",
+   "x": 270
+  },
+  "facing=south,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll",
+   "x": 270
+  },
+  "facing=south,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll",
+   "x": 270
+  },
+  "facing=south,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll",
+   "x": 270
+  },
+  "facing=south,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll",
+   "x": 270
+  },
+  "facing=west,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll",
+   "x": 270,
+   "y": 90
+  },
+  "facing=east,flip=false,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=false,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=false,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=false,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/single_roll",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=false,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_parallel_roll",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=false,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/double_opposite_roll",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=false,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=false,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=false,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=true,stack=single": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_single_roll",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=true,stack=double_parallel": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_parallel_roll",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,flip=true,roll=true,stack=double_opposite": {
+   "model": "create_engines_transmission:block/accumulator/tall_accumulator/flip_double_opposite_roll",
+   "x": 270,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "create_engines_transmission:block/big_engine_control_casing"
+  }
+ }
+}

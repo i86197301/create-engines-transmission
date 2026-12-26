@@ -1,0 +1,6 @@
+{
+  "values": [
+    "create_engines_transmission:wire_tensioner",
+    "create_engines_transmission:carrying_cable"
+  ]
+}

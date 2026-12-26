@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:v8_engine"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.root.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.root.description"
+    },
+    "background": "create:textures/gui/advancements.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/root",
+  "criteria": {
+    "has_line_support": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:line_support"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:line_support"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.line.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.line.description"
+    }
+  }
+}

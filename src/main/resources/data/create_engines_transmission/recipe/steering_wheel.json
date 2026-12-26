@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IbI",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:steering_wheel"
+  }
+}

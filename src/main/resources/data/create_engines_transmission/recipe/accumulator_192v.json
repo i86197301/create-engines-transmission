@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CXC",
+    "ZAk",
+    "zAc"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "X": {
+      "item": "create:electron_tube"
+    },
+    "Z": {
+      "tag": "c:storage_blocks/zinc"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "k": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "z": {
+      "tag": "c:ingots/zinc"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:accumulator_192v"
+  }
+}

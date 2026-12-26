@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "v",
+    "L",
+    "P"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "v": {
+      "item": "minecraft:lever"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:parking_brake"
+  }
+}

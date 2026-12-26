@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "w",
+    "s",
+    "i"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "s": {
+      "tag": "create:seats"
+    },
+    "w": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:driver_seat"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "L",
+    "c"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/iron"
+    },
+    "c": {
+      "item": "minecraft:compass"
+    },
+    "s": {
+      "item": "create:speedometer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:speedometer"
+  }
+}

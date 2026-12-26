@@ -1,0 +1,53 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+// Версія мода береться з neoforge.mods.toml, міняти її треба лише там
+def modsToml = file('src/main/resources/META-INF/neoforge.mods.toml').getText('UTF-8')
+version = (modsToml =~ /(?m)^\s*version="([^"]+)"/)[0][1]
+group = 'dev.enginestransmission'
+
+base {
+    archivesName = 'create_engines_transmission'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    enable {
+        version = project.neo_version
+        // Не декомпілювати й не перезбирати Minecraft: так перше налаштування набагато швидше
+        disableRecompilation = true
+    }
+}
+
+// Короткий шлях: у Windows процес не запускається з папки, шлях до якої довший за 260 символів.
+// Публічного налаштування для цього в плагіні немає, тому властивість задається напряму в завданнях.
+tasks.withType(net.neoforged.nfrtgradle.NeoFormRuntimeTask).configureEach {
+    it.getWorkDirectory().set(new File(gradle.gradleUserHomeDir, 'nfrt-work'))
+}
+
+dependencies {
+    // Create, Electroenergetics та інші моди зі збірки; потрібні лише для компіляції, у jar не потрапляють
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+// Команди й камера для перевірок у готовий мод не потрапляють. Збірка разом із ними: build.cmd -Pdev
+if (!project.hasProperty('dev')) {
+    tasks.named('jar') {
+        exclude 'dev/enginestransmission/electric/DevWireCommand*.class', 'dev/enginestransmission/client/DevShots*.class'
+    }
+}
+
+// Ліцензія й перелік чужого їдуть разом із модом
+tasks.named('jar') {
+    from(files('LICENSE', 'NOTICE')) {
+        into 'META-INF'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xmaxerrs' << '1000'
+}

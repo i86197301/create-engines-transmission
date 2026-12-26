@@ -1,0 +1,52 @@
+newmtl black
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/black
+newmtl blue
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/blue
+newmtl brass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/brass
+newmtl cast
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/cast
+newmtl ceramic
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/ceramic
+newmtl coal
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/coal
+newmtl copper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/copper
+newmtl frame
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/frame
+newmtl pole
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/pole
+newmtl red
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/red
+newmtl spring
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/spring
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/steel
+newmtl white
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/white

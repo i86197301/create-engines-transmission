@@ -1,0 +1,92 @@
+newmtl badge_20
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/badge_20
+newmtl badge_40
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/badge_40
+newmtl badge_60
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/badge_60
+newmtl badge_80
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/badge_80
+newmtl black
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/black
+newmtl cast
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/cast
+newmtl coil
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/coil
+newmtl copper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/copper
+newmtl cream
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/cream
+newmtl dark
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/dark
+newmtl green
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/green
+newmtl laminate
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/laminate
+newmtl signal
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/signal
+newmtl speed_20
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/speed_20
+newmtl speed_40
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/speed_40
+newmtl speed_60
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/speed_60
+newmtl speed_80
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/speed_80
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/steel
+newmtl white
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/white
+newmtl yellow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/yellow
+newmtl bend_30
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/bend_30
+newmtl bend_60
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/bend_60
+newmtl bend_90
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/bend_90

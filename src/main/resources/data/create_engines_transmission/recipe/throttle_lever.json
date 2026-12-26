@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "v",
+    "L",
+    "S"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "v": {
+      "item": "minecraft:lever"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:throttle_lever"
+  }
+}

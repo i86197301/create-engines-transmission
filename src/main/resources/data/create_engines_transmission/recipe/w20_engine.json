@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XMX",
+    "bSb"
+  ],
+  "key": {
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "X": {
+      "item": "create_engines_transmission:v10_engine"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:w20_engine"
+  }
+}

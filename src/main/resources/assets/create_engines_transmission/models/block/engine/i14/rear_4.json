@@ -1,0 +1,89 @@
+{
+ "textures": {
+  "particle": "create:block/industrial_iron_block",
+  "iron": "create:block/industrial_iron_block",
+  "steel": "minecraft:block/iron_block",
+  "dark": "createdieselgenerators:block/diesel_engine_big",
+  "brass": "createdieselgenerators:block/diesel_engine_big",
+  "rubber": "minecraft:block/black_concrete",
+  "copper": "minecraft:block/copper_block",
+  "brass_t": "create:block/brass_block",
+  "cap": "minecraft:block/red_concrete",
+  "turbo": "createdieselgenerators:block/engine_turbocharger",
+  "yellow": "minecraft:block/yellow_concrete",
+  "andesite": "createdieselgenerators:block/diesel_engine_big",
+  "lime": "minecraft:block/lime_concrete",
+  "white": "minecraft:block/white_concrete",
+  "brass_plain": "createdieselgenerators:block/diesel_engine_big"
+ },
+ "elements": [
+  {
+   "from": [
+    13.5,
+    3.5,
+    14
+   ],
+   "to": [
+    15.5,
+    8.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.5,
+      7.5,
+      2.5,
+      12.5
+     ],
+     "texture": "#copper"
+    },
+    "south": {
+     "uv": [
+      13.5,
+      7.5,
+      15.5,
+      12.5
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      14,
+      7.5,
+      16,
+      12.5
+     ],
+     "texture": "#copper"
+    },
+    "east": {
+     "uv": [
+      0,
+      7.5,
+      2,
+      12.5
+     ],
+     "texture": "#copper"
+    },
+    "up": {
+     "uv": [
+      13.5,
+      14,
+      15.5,
+      16
+     ],
+     "texture": "#copper"
+    },
+    "down": {
+     "uv": [
+      13.5,
+      0,
+      15.5,
+      2
+     ],
+     "texture": "#copper"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bAb",
+    "PSP",
+    "bAb"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "P": {
+      "item": "createdieselgenerators:engine_piston"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:b2_engine"
+  }
+}

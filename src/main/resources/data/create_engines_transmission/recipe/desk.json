@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "G": {
+      "item": "create:andesite_casing"
+    },
+    "L": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:desk"
+  }
+}

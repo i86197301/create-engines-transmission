@@ -1,0 +1,29 @@
+{
+  "values": [
+    "create_engines_transmission:driver_seat",
+    {
+      "id": "create_engines_transmission:steered_wheel_mount",
+      "required": false
+    },
+    {
+      "id": "create_engines_transmission:motor_wheel_mount",
+      "required": false
+    },
+    {
+      "id": "create_engines_transmission:steered_motor_wheel_mount",
+      "required": false
+    },
+    {
+      "id": "create_engines_transmission:double_wheel_mount",
+      "required": false
+    },
+    {
+      "id": "create_engines_transmission:double_motor_wheel_mount",
+      "required": false
+    },
+    {
+      "id": "create_engines_transmission:steered_double_wheel_mount",
+      "required": false
+    }
+  ]
+}

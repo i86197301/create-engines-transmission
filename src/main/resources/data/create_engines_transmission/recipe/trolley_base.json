@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "SCS",
+    "LGL"
+  ],
+  "key": {
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "G": {
+      "item": "create:andesite_casing"
+    },
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:trolley_base"
+  }
+}

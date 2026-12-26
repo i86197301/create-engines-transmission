@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "f",
+    "f",
+    "c"
+  ],
+  "key": {
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "f": {
+      "tag": "minecraft:coals"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:graphite_insert"
+  }
+}

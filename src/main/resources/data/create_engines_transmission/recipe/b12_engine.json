@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " b ",
+    "XSX",
+    " b "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "X": {
+      "item": "create_engines_transmission:i6_engine"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:b12_engine"
+  }
+}

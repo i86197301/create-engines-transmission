@@ -1,0 +1,43 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "frame": "create_engines_transmission:block/overhead/dark",
+  "steel": "create_engines_transmission:block/overhead/steel",
+  "black": "create_engines_transmission:block/overhead/black"
+ },
+ "elements": [
+  {
+   "from": [11.9, 9.6, 2.5],
+   "to": [15.5, 10.6, 6.7],
+   "faces": {
+    "north": {"uv": [0, 0, 3.6, 1], "texture": "#frame"},
+    "south": {"uv": [0, 0, 3.6, 1], "texture": "#frame"},
+    "east": {"uv": [0, 0, 4.2, 1], "texture": "#frame"},
+    "west": {"uv": [0, 0, 4.2, 1], "texture": "#frame"},
+    "up": {"uv": [0, 0, 3.6, 4.2], "texture": "#black"},
+    "down": {"uv": [0, 0, 3.6, 4.2], "texture": "#frame"}
+   }
+  },
+  {
+   "from": [14.2, 3, 5],
+   "to": [15.2, 9.6, 6.2],
+   "faces": {
+    "north": {"uv": [0, 0, 1, 6.6], "texture": "#steel"},
+    "south": {"uv": [0, 0, 1, 6.6], "texture": "#steel"},
+    "east": {"uv": [0, 0, 1.2, 6.6], "texture": "#steel"},
+    "west": {"uv": [0, 0, 1.2, 6.6], "texture": "#steel"},
+    "down": {"uv": [0, 0, 1, 1.2], "texture": "#steel"}
+   }
+  },
+  {
+   "from": [11.5, 3, 5],
+   "to": [14.2, 4, 6.2],
+   "faces": {
+    "north": {"uv": [0, 0, 2.7, 1], "texture": "#steel"},
+    "south": {"uv": [0, 0, 2.7, 1], "texture": "#steel"},
+    "up": {"uv": [0, 0, 2.7, 1.2], "texture": "#steel"},
+    "down": {"uv": [0, 0, 2.7, 1.2], "texture": "#steel"}
+   }
+  }
+ ]
+}

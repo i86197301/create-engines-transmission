@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "L",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "s": {
+      "item": "create:speedometer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:tachometer"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mSm"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "m": {
+      "item": "offroad:wheel_mount"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:double_wheel_mount"
+  }
+}

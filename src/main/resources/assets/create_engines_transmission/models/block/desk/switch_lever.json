@@ -1,0 +1,70 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "cut_off_switch": "electroenergetics:block/panel_attachments/cut_off_switch"
+ },
+ "elements": [
+  {
+   "from": [
+    7.3,
+    7.3,
+    -2.8
+   ],
+   "to": [
+    8.7,
+    8.7,
+    0.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      2,
+      16,
+      0
+     ],
+     "rotation": 90,
+     "texture": "#cut_off_switch"
+    },
+    "east": {
+     "uv": [
+      14,
+      5,
+      12,
+      1
+     ],
+     "rotation": 90,
+     "texture": "#cut_off_switch"
+    },
+    "west": {
+     "uv": [
+      12,
+      1,
+      14,
+      5
+     ],
+     "rotation": 90,
+     "texture": "#cut_off_switch"
+    },
+    "up": {
+     "uv": [
+      12,
+      1,
+      14,
+      5
+     ],
+     "texture": "#cut_off_switch"
+    },
+    "down": {
+     "uv": [
+      14,
+      1,
+      12,
+      5
+     ],
+     "texture": "#cut_off_switch"
+    }
+   }
+  }
+ ]
+}

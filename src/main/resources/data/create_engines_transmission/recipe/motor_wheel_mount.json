@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cMc",
+    "nEn"
+  ],
+  "key": {
+    "E": {
+      "tag": "electroenergetics:electric_motors"
+    },
+    "M": {
+      "item": "offroad:wheel_mount"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "n": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:motor_wheel_mount"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "K K",
+    "TXT",
+    "K K"
+  ],
+  "key": {
+    "K": {
+      "tag": "c:storage_blocks/brass"
+    },
+    "T": {
+      "item": "create:sturdy_sheet"
+    },
+    "X": {
+      "item": "create_engines_transmission:v8_engine"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:big_v8_engine"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "C C"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "electroenergetics:connector"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "create_engines_transmission:line_support"
+  }
+}

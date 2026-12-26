@@ -1,0 +1,215 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "iron": "create:block/industrial_iron_block",
+  "brass": "create:block/brass_block",
+  "green": "minecraft:block/lime_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    2.24,
+    6.4,
+    2.24
+   ],
+   "to": [
+    13.76,
+    9.6,
+    13.76
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    3.52,
+    9.6,
+    3.52
+   ],
+   "to": [
+    12.48,
+    10.88,
+    12.48
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    4.8,
+    10.24,
+    4.8
+   ],
+   "to": [
+    11.2,
+    14.08,
+    11.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "south": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "west": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "east": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#green"
+    },
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#green"
+    }
+   }
+  }
+ ]
+}

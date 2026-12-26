@@ -1,0 +1,47 @@
+{
+  "parent": "create_engines_transmission:guide/desk",
+  "criteria": {
+    "has_tachometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:tachometer"
+          }
+        ]
+      }
+    },
+    "has_ammeter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:ammeter"
+          }
+        ]
+      }
+    },
+    "has_speedometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:speedometer"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:speedometer"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.gauges.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.gauges.description"
+    }
+  }
+}

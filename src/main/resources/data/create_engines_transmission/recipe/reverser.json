@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "L",
+    "c"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "R": {
+      "item": "create_engines_transmission:reverser_key"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:reverser"
+  }
+}

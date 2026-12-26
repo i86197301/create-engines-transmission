@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CXC",
+    "ZAk",
+    "ZAk"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "Z": {
+      "tag": "c:storage_blocks/zinc"
+    },
+    "k": {
+      "tag": "c:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:tall_accumulator_768v"
+  }
+}

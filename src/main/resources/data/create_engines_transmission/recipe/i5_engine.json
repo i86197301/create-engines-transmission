@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "AKA",
+    "PbP"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "K": {
+      "tag": "c:storage_blocks/brass"
+    },
+    "P": {
+      "item": "createdieselgenerators:engine_piston"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:i5_engine"
+  }
+}

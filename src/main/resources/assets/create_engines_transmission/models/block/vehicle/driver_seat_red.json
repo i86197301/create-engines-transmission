@@ -1,0 +1,7 @@
+{
+ "parent": "create_engines_transmission:block/vehicle/driver_seat",
+ "textures": {
+  "cloth": "create_engines_transmission:block/vehicle/cloth_red",
+  "particle": "create_engines_transmission:block/vehicle/cloth_red"
+ }
+}

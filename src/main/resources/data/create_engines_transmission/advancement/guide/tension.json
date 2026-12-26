@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/line",
+  "criteria": {
+    "has_carrying_cable": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:carrying_cable"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:carrying_cable"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.tension.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.tension.description"
+    }
+  }
+}

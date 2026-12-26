@@ -1,0 +1,8 @@
+{
+  "values": [
+    "electroenergetics:connector",
+    "electroenergetics:double_connector",
+    "electroenergetics:triple_connector",
+    "electroenergetics:quad_connector"
+  ]
+}

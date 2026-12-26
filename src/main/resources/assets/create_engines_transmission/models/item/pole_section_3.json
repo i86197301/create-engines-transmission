@@ -1,0 +1,78 @@
+{
+ "loader": "neoforge:obj",
+ "model": "create_engines_transmission:models/item/pole_section_3.obj",
+ "automatic_culling": false,
+ "emissive_ambient": false,
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create_engines_transmission:block/trolley/pole"
+ },
+ "gui_light": "side",
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    50,
+    0
+   ],
+   "scale": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "thirdperson_righthand": {
+   "translation": [
+    0,
+    3,
+    1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    60,
+    20
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ }
+}

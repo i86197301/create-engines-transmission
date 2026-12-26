@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "n n"
+  ],
+  "key": {
+    "w": {
+      "item": "electroenergetics:iron_wire"
+    },
+    "n": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "create_engines_transmission:carrying_cable"
+  }
+}

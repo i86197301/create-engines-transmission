@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "v",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "v": {
+      "item": "minecraft:lever"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:route_selector"
+  }
+}

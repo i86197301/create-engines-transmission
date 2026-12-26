@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/steering",
+  "criteria": {
+    "has_driver_seat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:driver_seat"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:driver_seat"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.seat.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.seat.description"
+    }
+  }
+}

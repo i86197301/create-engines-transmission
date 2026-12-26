@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,joined_left=false,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base"
+  },
+  "facing=north,joined_left=false,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_right"
+  },
+  "facing=north,joined_left=true,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base_left"
+  },
+  "facing=north,joined_left=true,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_middle"
+  },
+  "facing=east,joined_left=false,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base",
+   "y": 90
+  },
+  "facing=east,joined_left=false,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_right",
+   "y": 90
+  },
+  "facing=east,joined_left=true,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base_left",
+   "y": 90
+  },
+  "facing=east,joined_left=true,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_middle",
+   "y": 90
+  },
+  "facing=south,joined_left=false,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base",
+   "y": 180
+  },
+  "facing=south,joined_left=false,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_right",
+   "y": 180
+  },
+  "facing=south,joined_left=true,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base_left",
+   "y": 180
+  },
+  "facing=south,joined_left=true,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_middle",
+   "y": 180
+  },
+  "facing=west,joined_left=false,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base",
+   "y": 270
+  },
+  "facing=west,joined_left=false,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_right",
+   "y": 270
+  },
+  "facing=west,joined_left=true,joined_right=false": {
+   "model": "create_engines_transmission:block/desk/base_left",
+   "y": 270
+  },
+  "facing=west,joined_left=true,joined_right=true": {
+   "model": "create_engines_transmission:block/desk/base_middle",
+   "y": 270
+  }
+ }
+}

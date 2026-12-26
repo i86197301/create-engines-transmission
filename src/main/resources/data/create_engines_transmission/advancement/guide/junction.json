@@ -1,0 +1,32 @@
+{
+  "parent": "create_engines_transmission:guide/line",
+  "criteria": {
+    "has_line_switch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_engines_transmission:line_switch",
+              "create_engines_transmission:line_switch_40",
+              "create_engines_transmission:line_switch_60",
+              "create_engines_transmission:line_switch_80"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:line_switch"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.junction.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.junction.description"
+    }
+  }
+}

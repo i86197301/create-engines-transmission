@@ -1,0 +1,169 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "brass": "create:block/brass_block",
+  "steel": "minecraft:block/iron_block",
+  "black": "minecraft:block/black_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    6.2,
+    0,
+    6.2
+   ],
+   "to": [
+    9.8,
+    0.8,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      15.2,
+      9.8,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      15.2,
+      9.8,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      15.2,
+      9.8,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      15.2,
+      9.8,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    0.8,
+    6.8
+   ],
+   "to": [
+    9.2,
+    1.6,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.8,
+      14.4,
+      9.2,
+      15.2
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      6.8,
+      14.4,
+      9.2,
+      15.2
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      14.4,
+      9.2,
+      15.2
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      14.4,
+      9.2,
+      15.2
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#steel"
+    },
+    "down": {
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    7.75,
+    1.6,
+    7.75
+   ],
+   "to": [
+    8.25,
+    1.65,
+    8.25
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      7.75,
+      7.75,
+      8.25,
+      8.25
+     ],
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

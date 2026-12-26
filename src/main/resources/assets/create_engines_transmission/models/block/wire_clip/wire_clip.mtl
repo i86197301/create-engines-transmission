@@ -1,0 +1,12 @@
+newmtl foot
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/wire_clip/foot
+newmtl knob
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/wire_clip/knob
+newmtl screw
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/wire_clip/screw

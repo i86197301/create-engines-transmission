@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KIK",
+    "TXT",
+    "KIK"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "K": {
+      "tag": "c:storage_blocks/brass"
+    },
+    "T": {
+      "item": "create:sturdy_sheet"
+    },
+    "X": {
+      "item": "create_engines_transmission:v10_engine"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:big_v10_engine"
+  }
+}

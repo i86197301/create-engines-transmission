@@ -1,0 +1,33 @@
+{
+  "values": [
+    "create_engines_transmission:big_i2_engine",
+    "create_engines_transmission:big_i3_engine",
+    "create_engines_transmission:big_i4_engine",
+    "create_engines_transmission:big_i5_engine",
+    "create_engines_transmission:big_i6_engine",
+    "create_engines_transmission:big_i8_engine",
+    "create_engines_transmission:big_i10_engine",
+    "create_engines_transmission:big_i12_engine",
+    "create_engines_transmission:big_i14_engine",
+    "create_engines_transmission:big_v4_engine",
+    "create_engines_transmission:big_v6_engine",
+    "create_engines_transmission:big_v8_engine",
+    "create_engines_transmission:big_v10_engine",
+    "create_engines_transmission:big_v12_engine",
+    "create_engines_transmission:big_v16_engine",
+    "create_engines_transmission:big_v20_engine",
+    "create_engines_transmission:big_v24_engine",
+    "create_engines_transmission:big_w8_engine",
+    "create_engines_transmission:big_w12_engine",
+    "create_engines_transmission:big_w16_engine",
+    "create_engines_transmission:big_w20_engine",
+    "create_engines_transmission:big_w24_engine",
+    "create_engines_transmission:big_b2_engine",
+    "create_engines_transmission:big_b4_engine",
+    "create_engines_transmission:big_b6_engine",
+    "create_engines_transmission:big_b8_engine",
+    "create_engines_transmission:big_b12_engine",
+    "create_engines_transmission:big_b16_engine",
+    "create_engines_transmission:big_b24_engine"
+  ]
+}

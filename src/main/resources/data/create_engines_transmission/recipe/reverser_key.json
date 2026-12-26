@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "d",
+    "i",
+    "i"
+  ],
+  "key": {
+    "d": {
+      "item": "minecraft:black_dye"
+    },
+    "i": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:reverser_key"
+  }
+}

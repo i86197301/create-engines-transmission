@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "r": {
+      "item": "electroenergetics:iron_rail_spool"
+    }
+  },
+  "pattern": [
+    "rrr"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:power_wire_spool"
+  }
+}

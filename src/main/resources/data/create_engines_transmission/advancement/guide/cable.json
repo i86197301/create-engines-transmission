@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/ignition",
+  "criteria": {
+    "has_throttle_cable_spool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:throttle_cable_spool"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:throttle_cable_spool"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.cable.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.cable.description"
+    }
+  }
+}

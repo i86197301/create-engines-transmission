@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "green": "minecraft:block/lime_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    1.2,
+    7
+   ],
+   "to": [
+    9,
+    2.4,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "south": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "west": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "east": {
+     "uv": [
+      7,
+      13.6,
+      9,
+      14.8
+     ],
+     "texture": "#green"
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#green"
+    },
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#green"
+    }
+   }
+  }
+ ]
+}

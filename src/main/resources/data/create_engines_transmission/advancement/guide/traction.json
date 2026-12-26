@@ -1,0 +1,37 @@
+{
+  "parent": "create_engines_transmission:guide/desk",
+  "criteria": {
+    "has_motor_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:motor_controller"
+          }
+        ]
+      }
+    },
+    "has_reverser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:reverser"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:motor_controller"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.traction.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.traction.description"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "iron": "create:block/industrial_iron_block",
+  "brass": "create:block/brass_block"
+ },
+ "elements": [
+  {
+   "from": [
+    6.2,
+    0,
+    6.2
+   ],
+   "to": [
+    9.8,
+    1,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      15,
+      9.8,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      6.2,
+      6.2,
+      9.8,
+      9.8
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    6.6,
+    1,
+    6.6
+   ],
+   "to": [
+    9.4,
+    1.4,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      14.6,
+      9.4,
+      15
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#brass"
+    }
+   }
+  }
+ ]
+}

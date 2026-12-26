@@ -1,0 +1,65 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-only"
+
+[[mods]]
+    modId="create_engines_transmission"
+    version="0.3.1-beta"
+    displayName="Create: Engines & Transmission"
+    authors="miha2"
+    logoFile="create_engines_transmission_icon.png"
+    description='''
+Everything to build a trolleybus with Create, and engines for whatever else you drive.
+
+- Diesel engines: I, V, W and B, from 2 to 24 cylinders, small and big, with ignition locks, starters and turbos.
+- A control desk with levers, pedals, a steering wheel, gauges and switches, and a driver's seat.
+- Trolley poles, the overhead line with curves, crossings and switches, batteries, folding doors.
+- With Create Aeronautics: wheel mounts that steer and wheel mounts with electric motors.
+
+This is a beta version: keep a copy of your world.
+'''
+
+[[mixins]]
+    config="create_engines_transmission.mixins.json"
+
+[[dependencies.create_engines_transmission]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.174,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.7,6.1.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="electroenergetics"
+    type="required"
+    versionRange="[1.21.1-1.1.4,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="createdieselgenerators"
+    type="required"
+    versionRange="[1.21.1-1.3.16,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="offroad"
+    type="optional"
+    versionRange="[1.3.3,)"
+    ordering="AFTER"
+    side="BOTH"

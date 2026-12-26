@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/engine",
+  "criteria": {
+    "has_ignition_lock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:ignition_lock"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:ignition_lock"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.ignition.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.ignition.description"
+    }
+  }
+}

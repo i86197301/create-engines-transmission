@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "c"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:pole_section"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mnm"
+  ],
+  "key": {
+    "m": {
+      "item": "create_engines_transmission:motor_wheel_mount"
+    },
+    "n": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:double_motor_wheel_mount"
+  }
+}

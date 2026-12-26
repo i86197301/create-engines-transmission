@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cCc",
+    "CtC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "t": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:line_switch"
+  }
+}

@@ -1,0 +1,48 @@
+newmtl frame
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/frame
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/steel
+newmtl chrome
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/chrome
+newmtl trim
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/trim
+newmtl yellow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/yellow
+newmtl rubber
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/rubber
+newmtl red
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/red
+newmtl blue
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/blue
+newmtl copper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/copper
+newmtl coil
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/coil
+newmtl brass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/brass
+newmtl ceramic
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/trolley/ceramic

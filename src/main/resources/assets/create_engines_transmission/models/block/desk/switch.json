@@ -1,0 +1,148 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "miniature_cut_off_switch": "electroenergetics:block/panel_attachments/miniature_cut_off_switch",
+  "white": "minecraft:block/white_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    6.6,
+    6.6,
+    -1.4
+   ],
+   "to": [
+    9.4,
+    9.4,
+    2.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "texture": "#miniature_cut_off_switch"
+    },
+    "east": {
+     "uv": [
+      15,
+      5,
+      10,
+      1
+     ],
+     "texture": "#miniature_cut_off_switch"
+    },
+    "south": {
+     "uv": [
+      10,
+      10,
+      14,
+      14
+     ],
+     "rotation": 90,
+     "texture": "#miniature_cut_off_switch"
+    },
+    "west": {
+     "uv": [
+      10,
+      1,
+      15,
+      5
+     ],
+     "texture": "#miniature_cut_off_switch"
+    },
+    "up": {
+     "uv": [
+      10,
+      9,
+      15,
+      5
+     ],
+     "rotation": 90,
+     "texture": "#miniature_cut_off_switch"
+    },
+    "down": {
+     "uv": [
+      15,
+      5,
+      10,
+      9
+     ],
+     "rotation": 90,
+     "texture": "#miniature_cut_off_switch"
+    }
+   }
+  },
+  {
+   "from": [
+    6.6,
+    5.720000000000001,
+    -1.3
+   ],
+   "to": [
+    9.4,
+    6.54,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.6,
+      9.46,
+      9.4,
+      10.28
+     ],
+     "texture": "#white"
+    },
+    "south": {
+     "uv": [
+      6.6,
+      9.46,
+      9.4,
+      10.28
+     ],
+     "texture": "#white"
+    },
+    "west": {
+     "uv": [
+      0,
+      9.46,
+      0,
+      10.28
+     ],
+     "texture": "#white"
+    },
+    "east": {
+     "uv": [
+      16,
+      9.46,
+      1.3,
+      10.28
+     ],
+     "texture": "#white"
+    },
+    "up": {
+     "uv": [
+      6.6,
+      0,
+      9.4,
+      0
+     ],
+     "texture": "#white"
+    },
+    "down": {
+     "uv": [
+      6.6,
+      16,
+      9.4,
+      1.3
+     ],
+     "texture": "#white"
+    }
+   }
+  }
+ ]
+}

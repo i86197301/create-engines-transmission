@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "facing=north,wires=two": { "model": "create_engines_transmission:block/overhead/support_two" },
+  "facing=east,wires=two": { "model": "create_engines_transmission:block/overhead/support_two", "y": 90 },
+  "facing=south,wires=two": { "model": "create_engines_transmission:block/overhead/support_two", "y": 180 },
+  "facing=west,wires=two": { "model": "create_engines_transmission:block/overhead/support_two", "y": 270 },
+  "facing=north,wires=one": { "model": "create_engines_transmission:block/overhead/support_one" },
+  "facing=east,wires=one": { "model": "create_engines_transmission:block/overhead/support_one", "y": 90 },
+  "facing=south,wires=one": { "model": "create_engines_transmission:block/overhead/support_one", "y": 180 },
+  "facing=west,wires=one": { "model": "create_engines_transmission:block/overhead/support_one", "y": 270 }
+ }
+}

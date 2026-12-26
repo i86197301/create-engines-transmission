@@ -1,0 +1,14 @@
+{
+ "loader": "neoforge:composite",
+ "textures": {
+  "particle": "offroad:block/custom_break_particles/suspension_mount"
+ },
+ "children": {
+  "mount": {
+   "parent": "offroad:block/wheel_mount/block"
+  },
+  "motor": {
+   "parent": "create_engines_transmission:block/vehicle/motor_back"
+  }
+ }
+}

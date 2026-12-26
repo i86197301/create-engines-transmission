@@ -1,0 +1,111 @@
+{
+  "parent": "create_engines_transmission:guide/poles",
+  "criteria": {
+    "has_trolley_base": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:trolley_base"
+          }
+        ]
+      }
+    },
+    "has_desk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:desk"
+          }
+        ]
+      }
+    },
+    "has_steering_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:steering_wheel"
+          }
+        ]
+      }
+    },
+    "has_gas_pedal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:gas_pedal"
+          }
+        ]
+      }
+    },
+    "has_brake_pedal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:brake_pedal"
+          }
+        ]
+      }
+    },
+    "has_motor_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:motor_controller"
+          }
+        ]
+      }
+    },
+    "has_reverser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:reverser"
+          }
+        ]
+      }
+    },
+    "has_driver_seat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:driver_seat"
+          }
+        ]
+      }
+    },
+    "has_trolley_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:trolley_door"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:trolley_base"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.trolleybus.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.trolleybus.description"
+    },
+    "frame": "challenge"
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "required": true,
+ "minVersion": "0.8.5",
+ "package": "dev.enginestransmission.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [
+  "ElectricMotorDeviceMixin",
+  "ElectricMotorMixin",
+  "SlidingDoorMixin",
+  "WireDataMixin",
+  "WireLifetimeMixin",
+  "WheelMountMixin"
+ ],
+ "client": [
+  "ClampMeterMixin",
+  "WireVisualMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 0
+ }
+}

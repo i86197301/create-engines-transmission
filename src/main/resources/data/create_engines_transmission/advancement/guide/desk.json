@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/root",
+  "criteria": {
+    "has_desk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:desk"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:desk"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.desk.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.desk.description"
+    }
+  }
+}

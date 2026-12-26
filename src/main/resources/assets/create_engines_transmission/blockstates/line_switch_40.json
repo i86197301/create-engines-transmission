@@ -1,0 +1,544 @@
+{
+ "variants": {
+  "facing=north,kind=left,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=left,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=left,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=left,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=left,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_1"
+  },
+  "facing=east,kind=left,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_1",
+   "y": 90
+  },
+  "facing=south,kind=left,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_1",
+   "y": 180
+  },
+  "facing=west,kind=left,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_1",
+   "y": 270
+  },
+  "facing=north,kind=left,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_2"
+  },
+  "facing=east,kind=left,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_2",
+   "y": 90
+  },
+  "facing=south,kind=left,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_2",
+   "y": 180
+  },
+  "facing=west,kind=left,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_2",
+   "y": 270
+  },
+  "facing=north,kind=left,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_3"
+  },
+  "facing=east,kind=left,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_3",
+   "y": 90
+  },
+  "facing=south,kind=left,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_3",
+   "y": 180
+  },
+  "facing=west,kind=left,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_left_3",
+   "y": 270
+  },
+  "facing=north,kind=left,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_0"
+  },
+  "facing=east,kind=left,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_0",
+   "y": 90
+  },
+  "facing=south,kind=left,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_0",
+   "y": 180
+  },
+  "facing=west,kind=left,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_0",
+   "y": 270
+  },
+  "facing=north,kind=left,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_1"
+  },
+  "facing=east,kind=left,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_1",
+   "y": 90
+  },
+  "facing=south,kind=left,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_1",
+   "y": 180
+  },
+  "facing=west,kind=left,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_1",
+   "y": 270
+  },
+  "facing=north,kind=left,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_2"
+  },
+  "facing=east,kind=left,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_2",
+   "y": 90
+  },
+  "facing=south,kind=left,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_2",
+   "y": 180
+  },
+  "facing=west,kind=left,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_2",
+   "y": 270
+  },
+  "facing=north,kind=left,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_3"
+  },
+  "facing=east,kind=left,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_3",
+   "y": 90
+  },
+  "facing=south,kind=left,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_3",
+   "y": 180
+  },
+  "facing=west,kind=left,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_left_middle_3",
+   "y": 270
+  },
+  "facing=north,kind=left,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=left,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=left,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=left,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=left,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=left,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=left,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=left,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=left,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=left,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=left,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=left,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=left,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=left,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=left,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=left,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=right,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=right,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=right,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=right,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=right,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=right,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=right,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=right,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=right,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=right,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=right,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=right,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_0"
+  },
+  "facing=east,kind=right,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_0",
+   "y": 90
+  },
+  "facing=south,kind=right,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_0",
+   "y": 180
+  },
+  "facing=west,kind=right,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_0",
+   "y": 270
+  },
+  "facing=north,kind=right,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_1"
+  },
+  "facing=east,kind=right,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_1",
+   "y": 90
+  },
+  "facing=south,kind=right,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_1",
+   "y": 180
+  },
+  "facing=west,kind=right,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_1",
+   "y": 270
+  },
+  "facing=north,kind=right,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_2"
+  },
+  "facing=east,kind=right,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_2",
+   "y": 90
+  },
+  "facing=south,kind=right,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_2",
+   "y": 180
+  },
+  "facing=west,kind=right,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_2",
+   "y": 270
+  },
+  "facing=north,kind=right,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_3"
+  },
+  "facing=east,kind=right,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_3",
+   "y": 90
+  },
+  "facing=south,kind=right,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_3",
+   "y": 180
+  },
+  "facing=west,kind=right,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_middle_3",
+   "y": 270
+  },
+  "facing=north,kind=right,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=right,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=right,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=right,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=right,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_1"
+  },
+  "facing=east,kind=right,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_1",
+   "y": 90
+  },
+  "facing=south,kind=right,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_1",
+   "y": 180
+  },
+  "facing=west,kind=right,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_1",
+   "y": 270
+  },
+  "facing=north,kind=right,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_2"
+  },
+  "facing=east,kind=right,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_2",
+   "y": 90
+  },
+  "facing=south,kind=right,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_2",
+   "y": 180
+  },
+  "facing=west,kind=right,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_2",
+   "y": 270
+  },
+  "facing=north,kind=right,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_3"
+  },
+  "facing=east,kind=right,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_3",
+   "y": 90
+  },
+  "facing=south,kind=right,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_3",
+   "y": 180
+  },
+  "facing=west,kind=right,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_right_right_3",
+   "y": 270
+  },
+  "facing=north,kind=both,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=both,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=both,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=both,column=left,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=both,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_1"
+  },
+  "facing=east,kind=both,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_1",
+   "y": 90
+  },
+  "facing=south,kind=both,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_1",
+   "y": 180
+  },
+  "facing=west,kind=both,column=left,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_1",
+   "y": 270
+  },
+  "facing=north,kind=both,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_2"
+  },
+  "facing=east,kind=both,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_2",
+   "y": 90
+  },
+  "facing=south,kind=both,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_2",
+   "y": 180
+  },
+  "facing=west,kind=both,column=left,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_2",
+   "y": 270
+  },
+  "facing=north,kind=both,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_3"
+  },
+  "facing=east,kind=both,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_3",
+   "y": 90
+  },
+  "facing=south,kind=both,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_3",
+   "y": 180
+  },
+  "facing=west,kind=both,column=left,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_left_3",
+   "y": 270
+  },
+  "facing=north,kind=both,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_0"
+  },
+  "facing=east,kind=both,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_0",
+   "y": 90
+  },
+  "facing=south,kind=both,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_0",
+   "y": 180
+  },
+  "facing=west,kind=both,column=middle,row=0": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_0",
+   "y": 270
+  },
+  "facing=north,kind=both,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_1"
+  },
+  "facing=east,kind=both,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_1",
+   "y": 90
+  },
+  "facing=south,kind=both,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_1",
+   "y": 180
+  },
+  "facing=west,kind=both,column=middle,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_1",
+   "y": 270
+  },
+  "facing=north,kind=both,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_2"
+  },
+  "facing=east,kind=both,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_2",
+   "y": 90
+  },
+  "facing=south,kind=both,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_2",
+   "y": 180
+  },
+  "facing=west,kind=both,column=middle,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_middle_2",
+   "y": 270
+  },
+  "facing=north,kind=both,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=both,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=both,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=both,column=middle,row=3": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=both,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty"
+  },
+  "facing=east,kind=both,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 90
+  },
+  "facing=south,kind=both,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 180
+  },
+  "facing=west,kind=both,column=right,row=0": {
+   "model": "create_engines_transmission:block/overhead/empty",
+   "y": 270
+  },
+  "facing=north,kind=both,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_1"
+  },
+  "facing=east,kind=both,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_1",
+   "y": 90
+  },
+  "facing=south,kind=both,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_1",
+   "y": 180
+  },
+  "facing=west,kind=both,column=right,row=1": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_1",
+   "y": 270
+  },
+  "facing=north,kind=both,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_2"
+  },
+  "facing=east,kind=both,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_2",
+   "y": 90
+  },
+  "facing=south,kind=both,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_2",
+   "y": 180
+  },
+  "facing=west,kind=both,column=right,row=2": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_2",
+   "y": 270
+  },
+  "facing=north,kind=both,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_3"
+  },
+  "facing=east,kind=both,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_3",
+   "y": 90
+  },
+  "facing=south,kind=both,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_3",
+   "y": 180
+  },
+  "facing=west,kind=both,column=right,row=3": {
+   "model": "create_engines_transmission:block/overhead/switch_40_both_right_3",
+   "y": 270
+  }
+ }
+}

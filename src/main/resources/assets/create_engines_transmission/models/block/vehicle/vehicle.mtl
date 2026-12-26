@@ -1,0 +1,100 @@
+newmtl chrome
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/chrome
+newmtl cloth
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #cloth
+newmtl cloth_black
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_black
+newmtl cloth_blue
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_blue
+newmtl cloth_brown
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_brown
+newmtl cloth_cyan
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_cyan
+newmtl cloth_gray
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_gray
+newmtl cloth_green
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_green
+newmtl cloth_light_blue
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_light_blue
+newmtl cloth_light_gray
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_light_gray
+newmtl cloth_lime
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_lime
+newmtl cloth_magenta
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_magenta
+newmtl cloth_orange
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_orange
+newmtl cloth_pink
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_pink
+newmtl cloth_purple
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_purple
+newmtl cloth_red
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_red
+newmtl cloth_white
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_white
+newmtl cloth_yellow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/cloth_yellow
+newmtl frame
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/frame
+newmtl red
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/red
+newmtl rubber
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/rubber
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/steel
+newmtl strap
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/strap
+newmtl trim
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/trim
+newmtl yellow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/vehicle/yellow

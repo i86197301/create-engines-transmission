@@ -1,0 +1,22 @@
+# Other people's mods: needed to compile, but not ours to publish
+/libs/
+
+# Made by the build
+/build/
+/.gradle/
+/out/
+/run/
+/runs/
+
+# Editors and system
+/.idea/
+/.vscode/
+/.settings/
+/bin/
+.classpath
+.project
+*.iml
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

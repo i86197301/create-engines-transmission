@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "cXc",
+    " c "
+  ],
+  "key": {
+    "X": {
+      "item": "create_engines_transmission:line_switch"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:line_switch_40"
+  }
+}

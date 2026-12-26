@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "bSb",
+    "bbb"
+  ],
+  "key": {
+    "P": {
+      "item": "createdieselgenerators:engine_piston"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:i3_engine"
+  }
+}

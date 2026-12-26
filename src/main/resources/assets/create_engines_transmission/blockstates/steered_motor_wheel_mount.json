@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "create_engines_transmission:block/steered_motor_wheel_mount"
+  },
+  "facing=east": {
+   "model": "create_engines_transmission:block/steered_motor_wheel_mount",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "create_engines_transmission:block/steered_motor_wheel_mount",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "create_engines_transmission:block/steered_motor_wheel_mount",
+   "y": 270
+  }
+ }
+}

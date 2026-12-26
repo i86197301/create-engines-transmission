@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/poles",
+  "criteria": {
+    "has_trolley_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:trolley_door"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:trolley_door"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.doors.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.doors.description"
+    }
+  }
+}

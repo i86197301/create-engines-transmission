@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,inverted=false,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block"
+  },
+  "facing=north,inverted=false,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block"
+  },
+  "facing=north,inverted=true,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted"
+  },
+  "facing=north,inverted=true,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted"
+  },
+  "facing=east,inverted=false,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 90
+  },
+  "facing=east,inverted=false,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 90
+  },
+  "facing=east,inverted=true,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 90
+  },
+  "facing=east,inverted=true,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 90
+  },
+  "facing=south,inverted=false,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 180
+  },
+  "facing=south,inverted=false,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 180
+  },
+  "facing=south,inverted=true,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 180
+  },
+  "facing=south,inverted=true,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 180
+  },
+  "facing=west,inverted=false,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 270
+  },
+  "facing=west,inverted=false,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block",
+   "y": 270
+  },
+  "facing=west,inverted=true,waterlogged=false": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 270
+  },
+  "facing=west,inverted=true,waterlogged=true": {
+   "model": "create_engines_transmission:block/energy_meter_6p/block_inverted",
+   "y": 270
+  }
+ }
+}

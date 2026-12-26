@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CXC",
+    "zAc",
+    "zAc"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "electroenergetics:connector"
+    },
+    "X": {
+      "tag": "c:ingots/gold"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "z": {
+      "tag": "c:ingots/zinc"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:small_accumulator_96v"
+  }
+}

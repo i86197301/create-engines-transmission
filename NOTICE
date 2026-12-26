@@ -1,0 +1,53 @@
+Create: Engines & Transmission
+Copyright (C) 2026 miha2
+
+This mod is free software: you can redistribute it and/or modify it under the
+terms of the GNU Lesser General Public License, version 3, as published by the
+Free Software Foundation. The full text is in the file LICENSE next to this one.
+That license builds on the GNU General Public License, version 3:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+In short: you may use, copy and change this code, but a changed version that you
+give to others must stay open under the same license.
+
+The mod is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+The license covers the code, models, textures and texts of this mod. It does not
+cover Minecraft, Create and the other mods this mod works with.
+
+
+Third-party material
+--------------------
+
+The models of the small accumulators
+  assets/create_engines_transmission/models/block/accumulator/small/
+  assets/create_engines_transmission/models/item/small_accumulator_*.json
+are based on the accumulator models of Create: Electro Energetics by George VI.
+The code that puts a second accumulator onto the first one
+  dev/enginestransmission/battery/BigAccumulatorItem.java (method stack)
+  dev/enginestransmission/battery/SmallAccumulatorItem.java (method stack)
+follows AccumulatorBlockItem of the same mod. It is under the MIT License:
+
+  MIT License
+
+  Copyright (c) George VI
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

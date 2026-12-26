@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "TXT",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "tag": "c:storage_blocks/brass"
+    },
+    "T": {
+      "item": "create:sturdy_sheet"
+    },
+    "X": {
+      "item": "create_engines_transmission:v24_engine"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:big_v24_engine"
+  }
+}

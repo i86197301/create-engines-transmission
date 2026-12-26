@@ -1,0 +1,27 @@
+{
+  "parent": "create_engines_transmission:guide/root",
+  "criteria": {
+    "has_engines": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#create_engines_transmission:engines"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "create_engines_transmission:i4_engine"
+    },
+    "title": {
+      "translate": "advancements.create_engines_transmission.engine.title"
+    },
+    "description": {
+      "translate": "advancements.create_engines_transmission.engine.description"
+    }
+  }
+}
