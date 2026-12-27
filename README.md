@@ -45,10 +45,6 @@ You also need:
 
 ![The driver's cab](docs/cab.png)
 
-## Bugs
-
-This is an unofficial addon. Please report bugs in **Issues** here, not to the authors of Create, Create: Diesel Generators or Create: Electro Energetics. Tell us the versions of the mods, what you did, and attach `logs/latest.log` or the crash report.
-
 ## License
 
 LGPL-3.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). You may use and change this code, but a changed version that you give to others must stay open under the same license.
