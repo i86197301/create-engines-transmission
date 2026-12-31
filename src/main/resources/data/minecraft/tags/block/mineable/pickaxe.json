@@ -47,7 +47,6 @@
     "create_engines_transmission:energy_meter_4p",
     "create_engines_transmission:energy_meter_5p",
     "create_engines_transmission:energy_meter_6p",
-    "create_engines_transmission:breaker_panel",
     "create_engines_transmission:big_i2_engine",
     "create_engines_transmission:big_i3_engine",
     "create_engines_transmission:big_i4_engine",
@@ -86,7 +85,8 @@
     "create_engines_transmission:line_curve_30",
     "create_engines_transmission:line_curve_60",
     "create_engines_transmission:line_part",
-    "create_engines_transmission:line_crossing", "create_engines_transmission:line_support",
+    "create_engines_transmission:line_crossing",
+    "create_engines_transmission:line_support",
     "create_engines_transmission:line_switch",
     "create_engines_transmission:line_switch_40",
     "create_engines_transmission:line_switch_60",
@@ -114,6 +114,19 @@
     {
       "id": "create_engines_transmission:steered_double_wheel_mount",
       "required": false
-    }
+    },
+    "create_engines_transmission:industrial_i6_engine",
+    "create_engines_transmission:industrial_i8_engine",
+    "create_engines_transmission:industrial_v12_engine",
+    "create_engines_transmission:industrial_v16_engine",
+    "create_engines_transmission:industrial_v20_engine",
+    "create_engines_transmission:power_shaft",
+    "create_engines_transmission:rotation_reducer",
+    "create_engines_transmission:generator",
+    "create_engines_transmission:tilted_shaft",
+    "create_engines_transmission:stator_coil",
+    "create_engines_transmission:charged_iron_gold_block",
+    "create_engines_transmission:charged_netherite_diamond_block",
+    "create_engines_transmission:impulse_magnetizer"
   ]
 }

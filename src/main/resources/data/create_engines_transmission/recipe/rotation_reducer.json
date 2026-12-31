@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "isi",
+    "cGc",
+    "isi"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "c": {
+      "item": "create:cogwheel"
+    },
+    "G": {
+      "item": "create:gearbox"
+    },
+    "s": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:rotation_reducer"
+  }
+}

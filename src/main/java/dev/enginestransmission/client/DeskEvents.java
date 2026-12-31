@@ -48,6 +48,7 @@ public final class DeskEvents {
         FittingPreview.tick();
         WirePreview.tick();
         CableHands.tick();
+        DeskRenderer.tick();
     }
 
     @Nullable
@@ -88,6 +89,16 @@ public final class DeskEvents {
         }
     }
 
+    /** What the instruments of other mods do on the desk; ours say it themselves. */
+    @SubscribeEvent
+    public static void hint(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
+        DeskBlock.Instrument i = DeskBlock.Instrument.of(event.getItemStack());
+        if (i != null && i.borrowed()) {
+            event.getToolTip()
+                .add(Component.translatable("create_engines_transmission.instrument." + i.id() + ".tooltip").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    }
+
     @SubscribeEvent
     public static void switchName(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
@@ -112,7 +123,6 @@ public final class DeskEvents {
     private static Component state(DeskBlockEntity be, Placed p) {
         return switch (p.kind) {
             case ROUTE_SELECTOR -> be.routeName();
-            case DOOR_BUTTON -> be.doorsName();
             case PARKING_BRAKE -> be.parkedName();
             case REVERSER -> be.reverser.describe();
             case SPEEDOMETER -> Component.translatable("create_engines_transmission.desk.screen.kmh", Math.round(be.kmh(1.0F)));
@@ -120,6 +130,7 @@ public final class DeskEvents {
                 ? Component.translatable("create_engines_transmission.desk.screen.rpm", Math.round(be.rpm()))
                 : Component.translatable("create_engines_transmission.desk.screen.no_power");
             case AMMETER -> Component.translatable("create_engines_transmission.desk.screen.amps", String.format("%.1f", be.amps()));
+            case VOLTMETER -> be.voltsText();
             default -> p.kind.isSwitch() ? switchState(p.closed()) : null;
         };
     }
@@ -127,7 +138,6 @@ public final class DeskEvents {
     private static boolean lit(DeskBlockEntity be, Placed p) {
         return switch (p.kind) {
             case ROUTE_SELECTOR -> be.route() != 0;
-            case DOOR_BUTTON -> be.doors() > 0;
             case PARKING_BRAKE -> be.parked();
             case REVERSER -> be.reverser.way() != 0;
             default -> p.closed();

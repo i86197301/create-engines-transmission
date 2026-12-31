@@ -1,13 +1,15 @@
 package dev.enginestransmission.wire;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
+import com.george_vi.electroenergetics.foundation.nodes.InWorldNode;
+import com.george_vi.electroenergetics.CEEDataComponents;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.Map.Entry;
 import net.minecraft.core.BlockPos;
@@ -18,21 +20,19 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class WireClipBlockEntity extends SmartBlockEntity {
-    private static final int NEW = 60;
+    /** So many looks in a row without a wire or a wall, and it is gone. */
     private static final int LOST = 3;
     private final Map<Integer, WireClipBlockEntity.Point> points = new TreeMap<>();
     private final Map<Integer, Integer> alone = new HashMap<>();
     private final Map<Integer, Integer> loose = new HashMap<>();
-    private final Set<Integer> wired = new HashSet<>();
 
     public WireClipBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        this.setLazyTickRate(20);
+        this.setLazyTickRate(10);
     }
 
     @Override
@@ -57,14 +57,8 @@ public class WireClipBlockEntity extends SmartBlockEntity {
         return best;
     }
 
-    @Nullable
-    public WireRun.Spot spot(int id) {
-        WireClipBlockEntity.Point p = this.points.get(id);
-        return p == null ? null : new WireRun.Spot(p.at.add(Vec3.atLowerCornerOf(this.worldPosition)), p.face, p.other, this.worldPosition);
-    }
-
     int add(WireRun.Spot s) {
-        int id = this.near(s.at(), 0.12);
+        int id = this.near(s.at(), WireRun.JOINS);
         if (id >= 0) {
             return id;
         }
@@ -84,7 +78,6 @@ public class WireClipBlockEntity extends SmartBlockEntity {
         this.points.remove(id);
         this.alone.remove(id);
         this.loose.remove(id);
-        this.wired.remove(id);
         if (this.points.isEmpty()) {
             this.level.removeBlock(this.worldPosition, false);
         } else {
@@ -105,12 +98,8 @@ public class WireClipBlockEntity extends SmartBlockEntity {
         super.lazyTick();
         if (this.level instanceof ServerLevel sl && !this.isRemoved()) {
             for (int id : List.copyOf(this.points.keySet())) {
-                boolean used = WireClipBlock.used(sl, this.worldPosition, id);
-                if (used) {
-                    this.wired.add(id);
-                }
-
-                if (over(this.alone, id, !used, this.wired.contains(id) ? 3 : 60) || over(this.loose, id, !this.held(this.points.get(id)), 3)) {
+                boolean used = WireClipBlock.used(sl, this.worldPosition, id) || this.begun(sl, id);
+                if (over(this.alone, id, !used) || over(this.loose, id, !this.held(this.points.get(id)))) {
                     this.remove(id);
                     if (this.isRemoved() || this.points.isEmpty()) {
                         return;
@@ -120,9 +109,26 @@ public class WireClipBlockEntity extends SmartBlockEntity {
         }
     }
 
-    private static boolean over(Map<Integer, Integer> count, int id, boolean bad, int most) {
+    /** Somebody has begun a wire here and still holds its other end. */
+    private boolean begun(ServerLevel level, int id) {
+        InWorldNode n = new InWorldNode(id, this.worldPosition);
+
+        for (Player player : level.players()) {
+            Inventory all = player.getInventory();
+
+            for (int i = 0; i < all.getContainerSize(); i++) {
+                if (n.equals(all.getItem(i).get(CEEDataComponents.SELECTED_NODE))) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static boolean over(Map<Integer, Integer> count, int id, boolean bad) {
         if (bad) {
-            return count.merge(id, 1, Integer::sum) >= most;
+            return count.merge(id, 1, Integer::sum) >= LOST;
         }
 
         count.remove(id);
@@ -166,10 +172,6 @@ public class WireClipBlockEntity extends SmartBlockEntity {
                 t.putByte("Other", (byte)p.other.get3DDataValue());
             }
 
-            if (this.wired.contains(id)) {
-                t.putBoolean("Wired", true);
-            }
-
             l.add(t);
         });
         tag.put("Clips", l);
@@ -179,7 +181,6 @@ public class WireClipBlockEntity extends SmartBlockEntity {
     protected void read(CompoundTag tag, Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         this.points.clear();
-        this.wired.clear();
         ListTag l = tag.getList("Clips", 10);
 
         for (int i = 0; i < l.size(); i++) {
@@ -193,19 +194,11 @@ public class WireClipBlockEntity extends SmartBlockEntity {
                         t.contains("Other") ? Direction.from3DDataValue(t.getByte("Other")) : null
                     )
                 );
-            if (t.getBoolean("Wired")) {
-                this.wired.add(t.getInt("Id"));
-            }
         }
 
         if (clientPacket && this.level != null) {
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 8);
         }
-    }
-
-    @Override
-    protected AABB createRenderBoundingBox() {
-        return super.createRenderBoundingBox().inflate(1.0);
     }
 
     public record Point(Vec3 at, Direction face, @Nullable Direction other) {

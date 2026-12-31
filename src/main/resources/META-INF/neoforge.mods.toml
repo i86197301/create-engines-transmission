@@ -4,14 +4,16 @@ license="LGPL-3.0-only"
 
 [[mods]]
     modId="create_engines_transmission"
-    version="0.3.1-beta"
+    version="0.4.0-beta"
     displayName="Create: Engines & Transmission"
     authors="miha2"
     logoFile="create_engines_transmission_icon.png"
     description='''
 Everything to build a trolleybus with Create, and engines for whatever else you drive.
 
-- Diesel engines: I, V, W and B, from 2 to 24 cylinders, small and big, with ignition locks, starters and turbos.
+- Diesel engines: I, V, W and B, from 2 to 24 cylinders, small, locomotive and industrial, with ignition locks, starters and turbines.
+- A reducer, generators and magnets that you charge yourself.
+- A guide book that explains how to build and wire everything.
 - A control desk with levers, pedals, a steering wheel, gauges and switches, and a driver's seat.
 - Trolley poles, the overhead line with curves, crossings and switches, batteries, folding doors.
 - With Create Aeronautics: wheel mounts that steer and wheel mounts with electric motors.
@@ -51,9 +53,17 @@ This is a beta version: keep a copy of your world.
     side="BOTH"
 
 [[dependencies.create_engines_transmission]]
+    # The engines need a mod that makes fuel: Diesel Generators, Petrochem or both
     modId="createdieselgenerators"
-    type="required"
+    type="optional"
     versionRange="[1.21.1-1.3.16,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.create_engines_transmission]]
+    modId="petrochem"
+    type="optional"
+    versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
 

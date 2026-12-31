@@ -110,39 +110,4 @@ public class TrolleyDoorBlock extends SlidingDoorBlock implements ElectricalDevi
         super.onRemove(state, level, pos, newState, moved);
     }
 
-    private static List<TrolleyDoorBlockEntity> around(Level level, BlockPos from) {
-        Object body = SableCompanion.INSTANCE.getContaining(level, from);
-        List<TrolleyDoorBlockEntity> out = new ArrayList<>();
-
-        for (TrolleyDoorBlockEntity be : TrolleyDoorBlockEntity.LOADED.in(level)) {
-            if (SableCompanion.INSTANCE.getContaining(level, be.getBlockPos()) == body && (body != null || be.getBlockPos().closerThan(from, 16.0))) {
-                out.add(be);
-            }
-        }
-
-        return out;
-    }
-
-    public static int look(Level level, BlockPos from) {
-        int n = -1;
-
-        for (TrolleyDoorBlockEntity be : around(level, from)) {
-            n = Math.max(n, SlidingDoorBlockEntity.isOpen(be.getBlockState()) ? 1 : 0);
-        }
-
-        return n;
-    }
-
-    public static int setAll(Level level, BlockPos from, boolean open) {
-        List<TrolleyDoorBlockEntity> all = around(level, from);
-
-        for (TrolleyDoorBlockEntity be : all) {
-            BlockState s = level.getBlockState(be.getBlockPos());
-            if (s.getBlock() instanceof TrolleyDoorBlock door) {
-                door.setOpen(null, level, s, be.getBlockPos(), open);
-            }
-        }
-
-        return all.size();
-    }
 }

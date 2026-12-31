@@ -11,7 +11,7 @@
       "tag": "c:storage_blocks/brass"
     },
     "P": {
-      "item": "createdieselgenerators:engine_piston"
+      "tag": "create_engines_transmission:engine_pistons"
     },
     "b": {
       "tag": "c:ingots/brass"

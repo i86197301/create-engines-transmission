@@ -1,0 +1,139 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "energy": "create_engines_transmission:block/power/energy",
+  "particle": "create_engines_transmission:block/power/energy"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    6,
+    3
+   ],
+   "to": [
+    13,
+    10,
+    13
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "north": {
+     "texture": "#energy",
+     "uv": [
+      3,
+      6,
+      13,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#energy",
+     "uv": [
+      3,
+      6,
+      13,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#energy",
+     "uv": [
+      3,
+      6,
+      13,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#energy",
+     "uv": [
+      3,
+      6,
+      13,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    -14.6,
+    6.5
+   ],
+   "to": [
+    9.5,
+    -11.6,
+    9.5
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "north": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    },
+    "down": {
+     "texture": "#energy",
+     "uv": [
+      6,
+      6,
+      9,
+      9
+     ]
+    }
+   }
+  }
+ ]
+}

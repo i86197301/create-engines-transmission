@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "CXC",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "A": {
+      "item": "create_engines_transmission:netherite_diamond_ingot"
+    },
+    "C": {
+      "item": "create_engines_transmission:charged_netherite_diamond_block"
+    },
+    "X": {
+      "item": "create_engines_transmission:magnet_mk2"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:magnet_mk3"
+  }
+}

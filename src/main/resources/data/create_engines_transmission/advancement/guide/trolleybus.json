@@ -51,12 +51,12 @@
         ]
       }
     },
-    "has_motor_controller": {
+    "has_motor_lever": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "create_engines_transmission:motor_controller"
+            "items": "#create_engines_transmission:motor_lever"
           }
         ]
       }

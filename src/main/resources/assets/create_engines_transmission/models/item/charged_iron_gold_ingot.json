@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "create_engines_transmission:item/charged_iron_gold_ingot"
+ }
+}

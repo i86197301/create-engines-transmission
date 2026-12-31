@@ -1,0 +1,9 @@
+{
+  "values": [
+    "create_engines_transmission:industrial_i6_engine",
+    "create_engines_transmission:industrial_i8_engine",
+    "create_engines_transmission:industrial_v12_engine",
+    "create_engines_transmission:industrial_v16_engine",
+    "create_engines_transmission:industrial_v20_engine"
+  ]
+}

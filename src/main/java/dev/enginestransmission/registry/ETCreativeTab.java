@@ -20,12 +20,24 @@ public final class ETCreativeTab {
             .title(Component.translatable("itemGroup.create_engines_transmission"))
             .icon(() -> ETItems.ENGINES.get(EngineType.V8).get().getDefaultInstance())
             .displayItems((params, out) -> {
+                out.accept(ETItems.GUIDE.get());
                 ETItems.ENGINES.values().forEach(i -> out.accept(i.get()));
+                ETItems.TURBINES.forEach(i -> out.accept(i.get()));
+                out.accept(ETItems.REDUCER.get());
+                ETItems.MAGNETS.forEach(i -> out.accept(i.get()));
+                out.accept(ETItems.MAGNETIZER.get());
+                out.accept(ETItems.IRON_GOLD_INGOT.get());
+                out.accept(ETItems.CHARGED_IRON_GOLD_INGOT.get());
+                out.accept(ETItems.CHARGED_IRON_GOLD_BLOCK.get());
+                out.accept(ETItems.NETHERITE_DIAMOND_INGOT.get());
+                out.accept(ETItems.CHARGED_NETHERITE_DIAMOND_INGOT.get());
+                out.accept(ETItems.CHARGED_NETHERITE_DIAMOND_BLOCK.get());
+                out.accept(ETItems.TILTED_SHAFT.get());
+                out.accept(ETItems.GENERATOR.get());
                 out.accept(ETItems.DESK.get());
                 ETItems.INSTRUMENTS.values().forEach(i -> out.accept(i.get()));
                 out.accept(ETItems.REVERSER_KEY.get());
                 out.accept(ETItems.KEY.get());
-                out.accept(ETItems.START_BUTTON.get());
                 out.accept(ETItems.THROTTLE_CABLE_SPOOL.get());
                 out.accept(ETItems.THROTTLE_CABLE.get());
                 out.accept(ETItems.DRIVER_SEAT.get());
@@ -49,7 +61,6 @@ public final class ETCreativeTab {
                 ETItems.LINE_CURVES.forEach(i -> out.accept(i.get()));
                 ETItems.LINE_SWITCHES.forEach(i -> out.accept(i.get()));
                 ETItems.METERS.forEach(i -> out.accept(i.get()));
-                out.accept(ETItems.BREAKER_PANEL.get());
                 ETItems.SMALL_ACCUMULATORS.forEach(i -> out.accept(i.get()));
                 ETItems.ACCUMULATORS.forEach(i -> out.accept(i.get()));
             })

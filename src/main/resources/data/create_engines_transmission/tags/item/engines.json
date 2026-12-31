@@ -29,6 +29,7 @@
     "create_engines_transmission:b12_engine",
     "create_engines_transmission:b16_engine",
     "create_engines_transmission:b24_engine",
-    "#create_engines_transmission:big_engines"
+    "#create_engines_transmission:big_engines",
+    "#create_engines_transmission:industrial_engines"
   ]
 }

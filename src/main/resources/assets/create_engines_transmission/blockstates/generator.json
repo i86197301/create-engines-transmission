@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,magnet=0": {
+   "model": "create_engines_transmission:block/power/generator_0"
+  },
+  "facing=north,magnet=1": {
+   "model": "create_engines_transmission:block/power/generator_1"
+  },
+  "facing=north,magnet=2": {
+   "model": "create_engines_transmission:block/power/generator_2"
+  },
+  "facing=north,magnet=3": {
+   "model": "create_engines_transmission:block/power/generator_3"
+  },
+  "facing=east,magnet=0": {
+   "model": "create_engines_transmission:block/power/generator_0",
+   "y": 90
+  },
+  "facing=east,magnet=1": {
+   "model": "create_engines_transmission:block/power/generator_1",
+   "y": 90
+  },
+  "facing=east,magnet=2": {
+   "model": "create_engines_transmission:block/power/generator_2",
+   "y": 90
+  },
+  "facing=east,magnet=3": {
+   "model": "create_engines_transmission:block/power/generator_3",
+   "y": 90
+  },
+  "facing=south,magnet=0": {
+   "model": "create_engines_transmission:block/power/generator_0",
+   "y": 180
+  },
+  "facing=south,magnet=1": {
+   "model": "create_engines_transmission:block/power/generator_1",
+   "y": 180
+  },
+  "facing=south,magnet=2": {
+   "model": "create_engines_transmission:block/power/generator_2",
+   "y": 180
+  },
+  "facing=south,magnet=3": {
+   "model": "create_engines_transmission:block/power/generator_3",
+   "y": 180
+  },
+  "facing=west,magnet=0": {
+   "model": "create_engines_transmission:block/power/generator_0",
+   "y": 270
+  },
+  "facing=west,magnet=1": {
+   "model": "create_engines_transmission:block/power/generator_1",
+   "y": 270
+  },
+  "facing=west,magnet=2": {
+   "model": "create_engines_transmission:block/power/generator_2",
+   "y": 270
+  },
+  "facing=west,magnet=3": {
+   "model": "create_engines_transmission:block/power/generator_3",
+   "y": 270
+  }
+ }
+}

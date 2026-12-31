@@ -14,8 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** A mount with wheels on both sides and an electric motor in each: two wires for both instead of a shaft. */
 public class DoubleMotorMountBlock extends DoubleWiredMountBlock {
-    /** Slantwise out of the upper edges of the two free sides, so that a block beside or above hides none. */
-    private static final double[][] CONTACTS = new double[][]{{-0.8, 16.8, 8.0}, {16.8, 16.8, 8.0}};
+    /** Close to the upper edges of the two free sides, so that a block beside or above hides none. */
+    private static final double[][] CONTACTS = new double[][]{{-0.25, 16.25, 8.0}, {16.25, 16.25, 8.0}};
 
     public DoubleMotorMountBlock(Properties properties) {
         super(properties);

@@ -2,19 +2,19 @@
  "textures": {
   "particle": "create:block/industrial_iron_block",
   "iron": "create:block/industrial_iron_block",
-  "dark": "createdieselgenerators:block/diesel_engine_big",
-  "brass": "createdieselgenerators:block/diesel_engine_big",
+  "dark": "create_engines_transmission:block/engine_plates",
+  "brass": "create_engines_transmission:block/engine_plates",
   "rubber": "minecraft:block/black_concrete",
   "copper": "minecraft:block/copper_block",
   "brass_t": "create:block/brass_block",
   "steel": "minecraft:block/iron_block",
   "cap": "minecraft:block/red_concrete",
-  "turbo": "createdieselgenerators:block/engine_turbocharger",
+  "turbo": "create_engines_transmission:block/engine_plates",
   "yellow": "minecraft:block/yellow_concrete",
-  "andesite": "createdieselgenerators:block/diesel_engine_big",
+  "andesite": "create_engines_transmission:block/engine_plates",
   "lime": "minecraft:block/lime_concrete",
   "white": "minecraft:block/white_concrete",
-  "brass_plain": "createdieselgenerators:block/diesel_engine_big"
+  "brass_plain": "create_engines_transmission:block/engine_plates"
  },
  "elements": [
   {

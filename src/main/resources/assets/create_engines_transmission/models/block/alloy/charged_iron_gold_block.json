@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "create_engines_transmission:block/alloy/charged_iron_gold_block"
+ }
+}

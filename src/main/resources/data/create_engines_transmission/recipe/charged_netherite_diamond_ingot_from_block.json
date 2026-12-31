@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "create_engines_transmission:charged_netherite_diamond_block"
+    }
+  },
+  "result": {
+    "count": 9,
+    "id": "create_engines_transmission:charged_netherite_diamond_ingot"
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "create_engines_transmission:magnetizing",
+ "ingredient": {
+  "item": "create_engines_transmission:iron_gold_ingot"
+ },
+ "result": {
+  "id": "create_engines_transmission:charged_iron_gold_ingot"
+ },
+ "energy": 20000
+}

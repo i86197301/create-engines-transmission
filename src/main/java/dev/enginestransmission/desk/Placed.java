@@ -7,6 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 public final class Placed {
     public static final int LABEL_LENGTH = 24;
+    /** A gauge stays so far from the near and the far edge of the panel. */
+    static final double GAUGE_NEAR = 1.0;
+    static final double GAUGE_FAR = 0.4;
     public final DeskBlock.Instrument kind;
     public final int slot;
     public final double u;
@@ -23,7 +26,8 @@ public final class Placed {
         this.kind = kind;
         this.slot = slot;
         this.u = u;
-        this.v = v;
+        DeskGeometry.Rect all = kind.surface.bounds;
+        this.v = kind.gauge() ? Math.clamp(v, all.v1() + 2.4 + GAUGE_NEAR, all.v2() - 2.4 - GAUGE_FAR) : v;
         this.closed = kind == DeskBlock.Instrument.EMERGENCY_STOP;
         this.poles = new SwitchingBehaviour[kind.poles];
 
@@ -42,6 +46,11 @@ public final class Placed {
 
     int node(int pole, boolean out) {
         return 16 + this.slot * 4 + pole + (out ? this.kind.poles : 0);
+    }
+
+    /** The contacts of an instrument that is no switch and has no numbers of its own in {@link DeskBlock.Contact}. */
+    int contact(int i) {
+        return 16 + this.slot * 4 + i;
     }
 
     public DeskGeometry.Rect footprint() {
@@ -71,7 +80,9 @@ public final class Placed {
 
     @Nullable
     static Placed read(CompoundTag t, Iterable<Placed> old) {
-        DeskBlock.Instrument kind = DeskBlock.Instrument.byId(t.getString("Kind"));
+        String id = t.getString("Kind");
+        // Up to 0.4.0 there was a button for the doors; what is wired to them now is a switch.
+        DeskBlock.Instrument kind = id.equals("door_button") ? DeskBlock.Instrument.MOMENTARY_SWITCH : DeskBlock.Instrument.byId(id);
         if (kind == null) {
             return null;
         }

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "create:analog_lever",
+    {
+      "id": "simulated:throttle_lever",
+      "required": false
+    }
+  ]
+}

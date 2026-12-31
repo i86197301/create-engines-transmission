@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "createdieselgenerators:engine_piston",
+      "required": false
+    },
+    "minecraft:piston"
+  ]
+}

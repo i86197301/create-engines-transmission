@@ -70,7 +70,7 @@ public class MountRenderer extends WheelMountRenderer {
                 ms.translate(0.5, 0.0, 0.9);
                 ms.mulPose(Axis.XP.rotationDegrees(-90.0F));
                 ms.translate(-0.5, -0.5, 0.0);
-                draw(ETPartials.CABLE_EYE, s, ms, buffer, light);
+                draw(ETPartials.CABLE_SOCKET, s, ms, buffer, light);
                 ms.popPose();
             }
         }
@@ -87,7 +87,7 @@ public class MountRenderer extends WheelMountRenderer {
     private static void eye(BlockState s, PoseStack ms, MultiBufferSource buffer, int light) {
         ms.pushPose();
         ms.translate(0.0, 0.3125, 0.0);
-        draw(ETPartials.CABLE_EYE, s, ms, buffer, light);
+        draw(ETPartials.CABLE_SOCKET, s, ms, buffer, light);
         ms.popPose();
     }
 

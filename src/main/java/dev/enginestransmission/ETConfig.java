@@ -19,6 +19,8 @@ public final class ETConfig {
     public static final DoubleValue STEERED_ANGLE;
     public static final DoubleValue ENGINE_POWER;
     public static final DoubleValue ENGINE_FUEL;
+    public static final DoubleValue GENERATOR_POWER;
+    public static final DoubleValue WIRE_AMPS;
     public static final Map<Integer, DoubleValue> SWITCH_KMH = new LinkedHashMap<>();
     public static final Map<Integer, DoubleValue> CROSSING_KMH = new LinkedHashMap<>();
     public static final Map<Integer, DoubleValue> CURVE_KMH = new LinkedHashMap<>();
@@ -88,6 +90,12 @@ public final class ETConfig {
         ENGINE_POWER = b.comment("How strong the engines are: 1 = as usual, 2 = twice the stress units").defineInRange("enginePower", 1.0, 0.1, 10.0);
         ENGINE_FUEL = b.comment("How much fuel the engines burn: 1 = as usual, 0.5 = half of it, 0 = none, but a little has to be in the tank")
             .defineInRange("engineFuel", 1.0, 0.0, 10.0);
+        b.pop();
+        b.comment("Generators").push("generators");
+        GENERATOR_POWER = b.comment("How much the generators give, and how hard they are to turn: 1 = as usual, 2 = twice as much")
+            .defineInRange("generatorPower", 1.0, 0.1, 10.0);
+        WIRE_AMPS = b.comment("How many amperes one wire of a coil gives for every block that the coil is long, on the generator that is built from shafts. The volts come from the speed and the magnets")
+            .defineInRange("wireAmpsPerBlock", 0.5, 0.01, 100.0);
         b.pop();
         SPEC = b.build();
     }

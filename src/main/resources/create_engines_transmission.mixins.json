@@ -4,6 +4,9 @@
  "package": "dev.enginestransmission.mixin",
  "compatibilityLevel": "JAVA_21",
  "mixins": [
+  "AlternatorBrushesBlockMixin",
+  "AlternatorBrushesDeviceMixin",
+  "AlternatorBrushesMixin",
   "ElectricMotorDeviceMixin",
   "ElectricMotorMixin",
   "SlidingDoorMixin",

@@ -16,17 +16,17 @@
       "conditions": {
         "items": [
           {
-            "items": "create_engines_transmission:ammeter"
+            "items": "electroenergetics:ammeter"
           }
         ]
       }
     },
-    "has_speedometer": {
+    "has_voltmeter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "create_engines_transmission:speedometer"
+            "items": "electroenergetics:voltmeter"
           }
         ]
       }
@@ -35,7 +35,7 @@
   "display": {
     "icon": {
       "count": 1,
-      "id": "create_engines_transmission:speedometer"
+      "id": "create_engines_transmission:tachometer"
     },
     "title": {
       "translate": "advancements.create_engines_transmission.gauges.title"

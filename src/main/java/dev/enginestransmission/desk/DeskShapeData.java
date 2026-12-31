@@ -1,5 +1,7 @@
 package dev.enginestransmission.desk;
 
+import dev.enginestransmission.EnginesTransmission;
+
 final class DeskShapeData {
     static final double[] LOCK_FOOT = new double[]{-1.6, -1.6, 1.6, 1.6};
     static final double[] LOCK_PIVOT = new double[]{0.0, 1.5, 0.0};
@@ -17,18 +19,24 @@ final class DeskShapeData {
         {-2.4, 0.0, -2.4, 2.4, 0.6, 2.4}, {-2.0, 0.6, -2.0, 2.0, 0.7, 2.0}, {-2.0, 0.7, 1.2, -1.2, 0.72, 2.0}, {-0.4, 0.7, -0.4, 0.4, 0.9, 0.4}
     };
     static final double[][] TACHOMETER_MOVING = new double[0][];
+    /** The gauges of Electroenergetics and the velocity sensor, as they stand in its electrical panel but smaller: most of them is below the surface. */
     static final double[] AMMETER_FOOT = new double[]{-2.4, -2.4, 2.4, 2.4};
     static final double[] AMMETER_PIVOT = new double[]{0.0, 0.0, 0.0};
-    static final double[][] AMMETER_FIXED = new double[][]{
-        {-2.4, 0.0, -2.4, 2.4, 0.6, 2.4}, {-2.0, 0.6, -2.0, 2.0, 0.7, 2.0}, {-2.0, 0.7, 1.2, -1.2, 0.72, 2.0}, {-0.4, 0.7, -0.4, 0.4, 0.9, 0.4}
-    };
+    static final double[][] AMMETER_FIXED = new double[][]{{-2.4, -3.2, -2.4, 2.4, 0.8, 2.4}, {-1.6, 0.8, -1.6, -0.8, 1.2, -0.8}};
     static final double[][] AMMETER_MOVING = new double[0][];
-    static final double[] SPEEDOMETER_FOOT = new double[]{-2.4, -2.4, 2.4, 2.4};
-    static final double[] SPEEDOMETER_PIVOT = new double[]{0.0, 0.0, 0.0};
-    static final double[][] SPEEDOMETER_FIXED = new double[][]{
-        {-2.4, 0.0, -2.4, 2.4, 0.6, 2.4}, {-2.0, 0.6, -2.0, 2.0, 0.7, 2.0}, {-0.4, 0.7, -0.4, 0.4, 0.9, 0.4}
-    };
-    static final double[][] SPEEDOMETER_MOVING = new double[0][];
+    static final double[] SPEEDOMETER_FOOT = AMMETER_FOOT;
+    static final double[] SPEEDOMETER_PIVOT = AMMETER_PIVOT;
+    static final double[][] SPEEDOMETER_FIXED = AMMETER_FIXED;
+    static final double[][] SPEEDOMETER_MOVING = AMMETER_MOVING;
+    /** The throttle lever of Create Aeronautics or, without that mod, Create's analog lever. */
+    static final double[] MOTOR_CONTROLLER_FOOT = new double[]{-1.5, -2.0, 1.5, 2.0};
+    static final double[] MOTOR_CONTROLLER_PIVOT = new double[]{0.0, EnginesTransmission.AERONAUTICS ? 1.08 : 0.5, 0.0};
+    static final double[][] MOTOR_CONTROLLER_FIXED = EnginesTransmission.AERONAUTICS
+        ? new double[][]{{-1.44, 0.0, -1.8, 1.44, 1.08, 1.8}, {-1.44, 1.08, -0.72, 1.44, 1.8, 0.72}}
+        : new double[][]{{-1.5, 0.0, -2.0, 1.5, 1.5, 2.0}};
+    static final double[][] MOTOR_CONTROLLER_MOVING = EnginesTransmission.AERONAUTICS
+        ? new double[][]{{-0.36, 0.0, -0.36, 0.36, 4.3, 0.36}, {-0.43, 4.3, -0.43, 0.43, 6.6, 0.43}}
+        : new double[][]{{-0.5, 0.0, -0.5, 0.5, 5.0, 0.5}};
     static final double[] PARKING_BRAKE_FOOT = new double[]{-1.5, -2.1, 1.5, 2.1};
     static final double[] PARKING_BRAKE_PIVOT = new double[]{0.0, 0.8, 0.0};
     static final double[][] PARKING_BRAKE_FIXED = new double[][]{
@@ -62,39 +70,6 @@ final class DeskShapeData {
     };
     static final double[][] ROUTE_SELECTOR_MOVING = new double[][]{
         {-0.9, 0.0, -0.9, 0.9, 0.9, 0.9}, {-0.35, 0.1, -1.1, 0.35, 1.5, 1.3}, {-0.15, 1.5, 0.3, 0.15, 1.55, 1.2}
-    };
-    static final double[] DOOR_BUTTON_FOOT = new double[]{-1.7, -1.8, 1.7, 2.2};
-    static final double[] DOOR_BUTTON_PIVOT = new double[]{0.0, 0.0, 0.0};
-    static final double[][] DOOR_BUTTON_FIXED = new double[][]{
-        {-1.7, 0.0, -1.8, 1.7, 0.5, 2.2},
-        {-1.3, 0.5, 1.0, -0.2, 0.54, 1.9},
-        {0.2, 0.5, 1.0, 1.3, 0.54, 1.9},
-        {-1.05, 0.54, 1.35, -0.45, 0.56, 1.75},
-        {0.45, 0.54, 1.35, 1.05, 0.56, 1.75},
-        {-1.1, 0.5, -1.5, 1.1, 0.75, 0.7}
-    };
-    static final double[][] DOOR_BUTTON_MOVING = new double[][]{{-0.85, 0.0, -1.25, 0.85, 1.4, 0.45}};
-    static final double[] MOTOR_CONTROLLER_FOOT = new double[]{-1.6, -2.95, 1.6, 2.95};
-    static final double[] MOTOR_CONTROLLER_PIVOT = new double[]{0.0, 0.5, 0.0};
-    static final double[][] MOTOR_CONTROLLER_FIXED = new double[][]{
-        {-1.6, 0.0, -2.95, 1.6, 0.45, 2.95},
-        {-1.38, 0.45, -2.7, 1.38, 0.6, 2.7},
-        {-0.3, 0.6, -2.4, 0.3, 0.64, 2.4},
-        {-1.2, 0.6, -2.2, -0.6, 0.64, -1.96},
-        {0.6, 0.6, -2.2, 1.2, 0.64, -1.96},
-        {-1.2, 0.6, -1.36, -0.6, 0.64, -1.12},
-        {0.6, 0.6, -1.36, 1.2, 0.64, -1.12},
-        {-1.2, 0.6, -0.52, -0.6, 0.64, -0.28},
-        {0.6, 0.6, -0.52, 1.2, 0.64, -0.28},
-        {-1.2, 0.6, 0.32, -0.6, 0.64, 0.56},
-        {0.6, 0.6, 0.32, 1.2, 0.64, 0.56},
-        {-1.2, 0.6, 1.16, -0.6, 0.64, 1.4},
-        {0.6, 0.6, 1.16, 1.2, 0.64, 1.4},
-        {-1.2, 0.6, 2.0, -0.6, 0.64, 2.24},
-        {0.6, 0.6, 2.0, 1.2, 0.64, 2.24}
-    };
-    static final double[][] MOTOR_CONTROLLER_MOVING = new double[][]{
-        {-0.3, 0.0, -0.3, 0.3, 3.1, 0.3}, {-1.35, 3.1, -0.55, 1.35, 4.2, 0.55}, {-1.6, 3.2, -0.45, -1.35, 4.1, 0.45}, {1.35, 3.2, -0.45, 1.6, 4.1, 0.45}
     };
     static final double[] REVERSER_FOOT = new double[]{-2.0, -1.9, 1.6, 1.9};
     static final double[] REVERSER_PIVOT = new double[]{0.0, 1.1, 0.0};

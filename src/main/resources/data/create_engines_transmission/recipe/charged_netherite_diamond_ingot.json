@@ -1,0 +1,10 @@
+{
+ "type": "create_engines_transmission:magnetizing",
+ "ingredient": {
+  "item": "create_engines_transmission:netherite_diamond_ingot"
+ },
+ "result": {
+  "id": "create_engines_transmission:charged_netherite_diamond_ingot"
+ },
+ "energy": 200000
+}

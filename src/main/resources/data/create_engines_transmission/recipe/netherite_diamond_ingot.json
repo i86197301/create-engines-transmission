@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "superheated",
+ "ingredients": [
+  {
+   "tag": "c:ingots/netherite"
+  },
+  {
+   "tag": "c:ingots/gold"
+  },
+  {
+   "tag": "c:gems/diamond"
+  }
+ ],
+ "results": [
+  {
+   "count": 1,
+   "id": "create_engines_transmission:netherite_diamond_ingot"
+  }
+ ]
+}

@@ -8,9 +8,9 @@ import com.george_vi.electroenergetics.simulation.infrastructure.WireData;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import dev.enginestransmission.EnginesTransmission;
 import dev.enginestransmission.cable.ThrottleCable;
 import dev.enginestransmission.client.DeskHold;
-import dev.enginestransmission.door.TrolleyDoorBlock;
 import dev.enginestransmission.electric.Wiring;
 import dev.enginestransmission.engine.EngineBlock;
 import dev.enginestransmission.engine.EngineBlockEntity;
@@ -57,8 +57,9 @@ import org.jetbrains.annotations.Nullable;
 public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     public static final float RPM_SCALE = 256.0F;
     public static final float KMH_SCALE = 120.0F;
-    /** The ammeter's scales: it takes the smallest one that the current fits on. */
+    /** The scales of the ammeter and of the voltmeter: they take the smallest one that the reading fits on. */
     private static final float[] AMP_SCALES = new float[]{100.0F, 500.0F, 1500.0F};
+    private static final float[] VOLT_SCALES = new float[]{50.0F, 250.0F, 1000.0F, 5000.0F, 20000.0F, 75000.0F};
     private final List<Placed> items = new ArrayList<>();
     @Nullable
     private DeskGeometry.Shape shape;
@@ -74,8 +75,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     private float brake;
     private int route;
     private long routeClick = -100L;
-    private int doors = -1;
-    private long doorClick = -100L;
     private boolean parked;
     private long parkedClick = -100L;
     private float shownParked;
@@ -105,10 +104,19 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     private boolean throttleLinked;
     private float rpm;
     private float amps;
+    private float volts;
     private boolean tachoPowered;
     private float sentRpm = -1.0F;
     private float sentAmps = -1.0F;
+    private float sentVolts = -1.0F;
+    /** The contacts for these instruments and this state of the block. */
+    @Nullable
+    private List<DeskBlock.Stud> studs;
+    private List<Placed> studsFor = List.of();
+    @Nullable
+    private BlockState studsIn;
     private long ampsTime = -100L;
+    private long voltsTime = -100L;
     private long tachoTime = -100L;
     @Nullable
     private BlockPos tachoEngine;
@@ -120,6 +128,9 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     private float ampScale = AMP_SCALES[0];
     public float shownAmps;
     public float prevAmps;
+    private float voltScale = VOLT_SCALES[0];
+    public float shownVolts;
+    public float prevVolts;
     /** Blocks per second over the ground. Only on the client. */
     private float speed;
     private float prevSpeed;
@@ -264,10 +275,15 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         );
     }
 
+    private DeskGeometry.Rect bounds(DeskBlock.Instrument kind) {
+        DeskGeometry.Rect r = this.bounds(kind.surface);
+        return kind.gauge() ? new DeskGeometry.Rect(r.u1(), r.v1() + Placed.GAUGE_NEAR, r.u2(), r.v2() - Placed.GAUGE_FAR) : r;
+    }
+
     /** Where an instrument goes when put here: exactly there, or on whole pixels. */
     @Nullable
     public DeskGeometry.Aim placeAt(DeskBlock.Instrument kind, @Nullable DeskGeometry.Aim at, boolean byPixels) {
-        return !byPixels || at == null || at.surface() != kind.surface ? at : DeskGeometry.onPixels(at, kind, this.bounds(kind.surface));
+        return !byPixels || at == null || at.surface() != kind.surface ? at : DeskGeometry.onPixels(at, kind, this.bounds(kind));
     }
 
     public boolean has(DeskBlock.Instrument kind) {
@@ -301,7 +317,7 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
             case LOCK -> new DeskGeometry.Motion(1, -(client ? Mth.lerp(pt, this.lock.prev, this.lock.shown) : this.lock.key().angle), 0.0, this.lock.keyOut());
             case THROTTLE -> DeskGeometry.Motion.turned(0, leverAngle(client ? Mth.lerp(pt, this.prevThrottle, this.shownThrottle) : this.throttle));
             case MOTOR_CONTROLLER -> DeskGeometry.Motion.turned(
-                0, leverAngle(client ? Mth.lerp(pt, this.prevController, this.shownController) : this.motorControl.lever())
+                0, motorLeverAngle(client ? Mth.lerp(pt, this.prevController, this.shownController) : this.motorControl.lever())
             );
             case REVERSER -> new DeskGeometry.Motion(
                 1, 50.0F * (client ? Mth.lerp(pt, this.reverser.prev, this.reverser.shown) : this.reverser.way()), 0.0, this.reverser.keyOut()
@@ -311,7 +327,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
             case EMERGENCY_STOP -> new DeskGeometry.Motion(1, -22.5F * (1.0F - this.closed(p, pt)), -2.0F * (1.0F - this.closed(p, pt)), false);
             case STEERING_WHEEL -> DeskGeometry.Motion.turned(1, -(client ? Mth.lerp(pt, this.prevSteer, this.shownSteer) : this.steer));
             case ROUTE_SELECTOR -> DeskGeometry.Motion.turned(1, -45 * this.route);
-            case DOOR_BUTTON -> new DeskGeometry.Motion(0, 0.0F, this.doors > 0 ? -0.45F : 0.0, false);
             case GAS_PEDAL -> DeskGeometry.Motion.turned(0, pedalAngle(client ? Mth.lerp(pt, this.prevGas, this.gas) : this.gas));
             case BRAKE_PEDAL -> DeskGeometry.Motion.turned(0, pedalAngle(client ? Mth.lerp(pt, this.prevBrake, this.brake) : this.brake));
             case PARKING_BRAKE -> DeskGeometry.Motion.turned(
@@ -364,6 +379,12 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         return -25.0F + 50.0F * t / 100.0F;
     }
 
+    /** The lever for the motors goes as far as it does in the mod it comes from. */
+    private static float motorLeverAngle(float t) {
+        float most = EnginesTransmission.AERONAUTICS ? 40.0F : 45.0F;
+        return most * (t / 50.0F - 1.0F);
+    }
+
     @Nullable
     public String placeProblem(DeskBlock.Instrument kind, @Nullable DeskGeometry.Aim at) {
         if (!kind.isSwitch() && (this.has(kind) || kind.onePerRow() && this.rowWith(kind) != null)) {
@@ -387,7 +408,7 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                 }
             }
 
-            return r.inside(this.bounds(kind.surface)) ? null : "edge";
+            return r.inside(this.bounds(kind)) ? null : "edge";
         } else {
             return kind.surface == DeskGeometry.Surface.FRONT ? "front_only" : "wrong_side";
         }
@@ -495,19 +516,40 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         }
     }
 
+    /** The contacts, each at its place. */
     public List<DeskBlock.Stud> studs() {
+        BlockState s = this.getBlockState();
+        if (this.studs == null || this.studsIn != s || !this.studsFor.equals(this.items)) {
+            this.studsIn = s;
+            this.studsFor = List.copyOf(this.items);
+            this.studs = List.copyOf(
+                DeskBlock.Stud.arrange(this.wantedStuds(), this.studsFor, s.getValue(DeskBlock.JOINED_RIGHT), s.getValue(DeskBlock.JOINED_LEFT))
+            );
+        }
+
+        return this.studs;
+    }
+
+    private List<DeskBlock.Stud> wantedStuds() {
         List<DeskBlock.Stud> out = new ArrayList<>();
 
         for (Placed p : this.items) {
             for (DeskBlock.Contact c : DeskBlock.Contact.values()) {
                 if (c.instrument == p.kind) {
-                    out.add(DeskBlock.Stud.of(c.id, p, c.du, c.dv, c.colour, c.label()));
+                    out.add(DeskBlock.Stud.of(c.id, p, c.du, c.side, c.colour, c.label()));
                 }
             }
 
             if (p.kind == DeskBlock.Instrument.GAS_PEDAL && !this.has(DeskBlock.Instrument.THROTTLE)) {
                 DeskBlock.Contact c = DeskBlock.Contact.THROTTLE_CABLE;
-                out.add(DeskBlock.Stud.of(c.id, p, 0.0, 0.0, c.colour, c.label()));
+                out.add(DeskBlock.Stud.of(c.id, p, c.du, c.side, c.colour, c.label()));
+            }
+
+            if (p.kind == DeskBlock.Instrument.VOLTMETER) {
+                for (int i = 0; i < 2; i++) {
+                    Component label = Component.translatable("create_engines_transmission.desk.contact.volts_" + (i == 0 ? "plus" : "minus"));
+                    out.add(DeskBlock.Stud.of(p.contact(i), p, 0.0, i == 0 ? -1 : 1, i == 0 ? 11546150 : 1908001, label));
+                }
             }
 
             for (int k = 0; k < p.kind.poles; k++) {
@@ -515,7 +557,7 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                     Component label = Component.translatable(
                         "create_engines_transmission.desk.contact." + (o == 0 ? "switch_in" : "switch_out") + (p.kind.poles == 1 ? "" : "_n"), k + 1
                     );
-                    out.add(DeskBlock.Stud.of(p.node(k, o == 1), p, p.kind.poles == 1 ? 0.0 : 1.4 - 2.8 * k, 0.75 - 1.5 * o, SWITCH_COLOURS[k * 2 + o], label));
+                    out.add(DeskBlock.Stud.of(p.node(k, o == 1), p, p.kind.poles == 1 ? 0.0 : 1.4 - 2.8 * k, 1 - 2 * o, SWITCH_COLOURS[k * 2 + o], label));
                 }
             }
         }
@@ -578,32 +620,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         }
     }
 
-    public int doors() {
-        return this.doors;
-    }
-
-    public Component doorsName() {
-        return Component.translatable("create_engines_transmission.desk.doors." + (this.doors < 0 ? "none" : (this.doors > 0 ? "open" : "shut")));
-    }
-
-    public void pressDoors(Player player) {
-        long time = this.level.getGameTime();
-        boolean fresh = time - this.doorClick > 5L;
-        this.doorClick = time;
-        if (fresh) {
-            int was = TrolleyDoorBlock.look(this.level, this.worldPosition);
-            if (was >= 0) {
-                TrolleyDoorBlock.setAll(this.level, this.worldPosition, was == 0);
-            }
-
-            CEESoundEvents.playOnServer(this.level, this.worldPosition, CEESoundEvents.CONTACT_CLOSE.get(), 0.6F, 1.3F);
-            this.lookAtDoors();
-            if (player != null) {
-                player.displayClientMessage(Component.translatable("create_engines_transmission.desk.doors", this.doorsName()), true);
-            }
-        }
-    }
-
     /** The parking brake holds by itself, with nobody at the desk. */
     public boolean parked() {
         return this.parked;
@@ -642,14 +658,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     /** How hard this desk brakes the wheels, 0 to 1. */
     float wheelBrake() {
         return this.parked ? 1.0F : (this.has(DeskBlock.Instrument.BRAKE_PEDAL) ? this.brake / 100.0F : 0.0F);
-    }
-
-    private void lookAtDoors() {
-        int now = this.has(DeskBlock.Instrument.DOOR_BUTTON) ? TrolleyDoorBlock.look(this.level, this.worldPosition) : -1;
-        if (now != this.doors) {
-            this.doors = now;
-            this.sendData();
-        }
     }
 
     public static int route(Level level, BlockPos from) {
@@ -891,20 +899,33 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         return this.amps;
     }
 
+    public float volts() {
+        return this.volts;
+    }
+
+    /** With a digit after the point while it is a small one. */
+    public Component voltsText() {
+        return Component.translatable("create_engines_transmission.desk.screen.volts", String.format(this.volts < 100.0F ? "%.1f" : "%.0f", this.volts));
+    }
+
     /** The number at the end of the ammeter's scale. */
     public float ampScale() {
         return this.ampScale;
     }
 
-    /** A bigger scale is taken at once, a smaller one only when the current is well inside it. */
-    static float ampScale(float amps, float now) {
-        for (float s : AMP_SCALES) {
-            if (amps <= (s < now ? s * 0.8F : s)) {
+    public float voltScale() {
+        return this.voltScale;
+    }
+
+    /** A bigger scale is taken at once, a smaller one only when the reading is well inside it. */
+    private static float scale(float[] all, float reading, float now) {
+        for (float s : all) {
+            if (reading <= (s < now ? s * 0.8F : s)) {
                 return s;
             }
         }
 
-        return AMP_SCALES[AMP_SCALES.length - 1];
+        return all[all.length - 1];
     }
 
     /** Speed over the ground, km/h. Only the client knows it. */
@@ -949,6 +970,11 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         this.ampsTime = this.level == null ? 0L : this.level.getGameTime();
     }
 
+    void setVolts(double v) {
+        this.volts = (float)v;
+        this.voltsTime = this.level == null ? 0L : this.level.getGameTime();
+    }
+
     void setTacho(boolean powered) {
         this.tachoPowered = powered;
         this.rpm = 0.0F;
@@ -975,8 +1001,11 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                 this.prevThrottle = this.shownThrottle;
                 this.shownThrottle += (this.throttle - this.shownThrottle) * 0.4F;
                 this.shownRpm += (this.rpm - this.shownRpm) * 0.25F;
-                this.ampScale = ampScale(Math.abs(this.amps), this.ampScale);
+                this.ampScale = scale(AMP_SCALES, Math.abs(this.amps), this.ampScale);
                 this.shownAmps += (Math.abs(this.amps) / this.ampScale - this.shownAmps) * 0.35F;
+                this.prevVolts = this.shownVolts;
+                this.voltScale = scale(VOLT_SCALES, this.volts, this.voltScale);
+                this.shownVolts += (this.volts / this.voltScale - this.shownVolts) * 0.35F;
                 this.prevParked = this.shownParked;
                 this.shownParked += ((this.parked ? 1.0F : 0.0F) - this.shownParked) * 0.45F;
                 this.measureSpeed();
@@ -1014,10 +1043,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                     this.motorControl.tick(t);
                 }
 
-                if (t % 10L == (this.worldPosition.asLong() & 7L)) {
-                    this.lookAtDoors();
-                }
-
                 if (t % 20L == (this.worldPosition.asLong() & 15L)) {
                     this.joinRow();
                     this.findEngine();
@@ -1050,6 +1075,10 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                     this.amps = 0.0F;
                 }
 
+                if (t - this.voltsTime > 5L) {
+                    this.volts = 0.0F;
+                }
+
                 if (t - this.tachoTime > 5L) {
                     this.rpm = 0.0F;
                     this.tachoPowered = false;
@@ -1062,8 +1091,14 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
                     e.setThrottle(engineThrottle(this.effectiveThrottle()), back, t);
                 }
 
-                if (t % 4L == 0L && (Math.abs(this.rpm - this.sentRpm) > 0.5F || Math.abs(this.amps - this.sentAmps) > 0.05F)) {
+                if (t % 4L == 0L
+                    && (
+                        Math.abs(this.rpm - this.sentRpm) > 0.5F
+                            || Math.abs(this.amps - this.sentAmps) > 0.05F
+                            || Math.abs(this.volts - this.sentVolts) > Math.max(0.05F, 0.004F * this.volts)
+                    )) {
                     this.sentRpm = this.rpm;
+                    this.sentVolts = this.volts;
                     this.sentAmps = this.amps;
                     this.sendData();
                 }
@@ -1257,6 +1292,14 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
             );
         }
 
+        if (this.has(DeskBlock.Instrument.VOLTMETER)) {
+            tooltip.add(
+                Component.literal("    ")
+                    .append(Component.translatable("create_engines_transmission.desk.goggles.volts", this.voltsText()))
+                    .withStyle(ChatFormatting.AQUA)
+            );
+        }
+
         return true;
     }
 
@@ -1290,13 +1333,13 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         }
 
         if (clientPacket) {
-            tag.putByte("Doors", (byte)this.doors);
             tag.putFloat("Gas", this.gas);
             tag.putFloat("Brake", this.brake);
             tag.putByte("Pedals", (byte)((this.gasHeld ? 1 : 0) | (this.brakeHeld ? 2 : 0)));
             this.wheels.write(tag);
             tag.putFloat("Rpm", this.rpm);
             tag.putFloat("Amps", this.amps);
+            tag.putFloat("Volts", this.volts);
             tag.putBoolean("TachoPowered", this.tachoPowered);
             tag.put("Connections", toTag(this.connections, registries));
         }
@@ -1334,7 +1377,6 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         }
 
         if (clientPacket) {
-            this.doors = tag.getByte("Doors");
             this.gas = tag.getFloat("Gas");
             this.brake = tag.getFloat("Brake");
             this.gasHeld = (tag.getByte("Pedals") & 1) != 0;
@@ -1342,6 +1384,7 @@ public class DeskBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
             this.wheels.read(tag);
             this.rpm = tag.getFloat("Rpm");
             this.amps = tag.getFloat("Amps");
+            this.volts = tag.getFloat("Volts");
             this.tachoPowered = tag.getBoolean("TachoPowered");
             Map<Integer, List<Component>> map = new LinkedHashMap<>();
 

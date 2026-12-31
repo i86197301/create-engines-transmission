@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bAb",
+    "CXC",
+    "bAb"
+  ],
+  "key": {
+    "b": {
+      "tag": "c:plates/brass"
+    },
+    "A": {
+      "item": "create_engines_transmission:iron_gold_ingot"
+    },
+    "C": {
+      "item": "create_engines_transmission:charged_iron_gold_block"
+    },
+    "X": {
+      "item": "create_engines_transmission:magnet_mk1"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:magnet_mk2"
+  }
+}

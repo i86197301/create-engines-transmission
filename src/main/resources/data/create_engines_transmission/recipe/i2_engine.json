@@ -11,7 +11,7 @@
       "item": "create:andesite_alloy"
     },
     "P": {
-      "item": "createdieselgenerators:engine_piston"
+      "tag": "create_engines_transmission:engine_pistons"
     },
     "S": {
       "item": "create:shaft"

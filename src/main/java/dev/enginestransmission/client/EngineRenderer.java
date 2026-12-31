@@ -1,10 +1,12 @@
 package dev.enginestransmission.client;
 
+import dev.enginestransmission.engine.Turbines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+import net.createmod.catnip.animation.AnimationTickHolder;
 import dev.enginestransmission.engine.EngineBlock;
 import dev.enginestransmission.engine.EngineBlockEntity;
 import dev.enginestransmission.engine.EngineMounts;
@@ -34,12 +36,16 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
                 mounts(be, block, state, partialTicks, ms, buffer, light);
             }
 
+            if (be.isController() && be.turbine() > 0) {
+                turbines(be, block, state, ms, buffer, light);
+            }
+
             for (Direction face : new Direction[]{state.getValue(EngineBlock.FACING), EngineBlock.back(state)}) {
                 if (block.isShaftEnd(state, face)) {
                     boolean joined = face == state.getValue(EngineBlock.FACING)
                         ? state.getValue(EngineBlock.FRONT_JOINED)
                         : state.getValue(EngineBlock.REAR_JOINED);
-                    if (!joined) {
+                    if (!joined || block.type.industrial) {
                         SuperByteBuffer shaft = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, face);
                         KineticBlockEntityRenderer.standardKineticRotationTransform(shaft, be, light).renderInto(ms, buffer.getBuffer(RenderType.solid()));
                     }
@@ -50,24 +56,13 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
 
     private static void mounts(EngineBlockEntity be, EngineBlock block, BlockState state, float pt, PoseStack ms, MultiBufferSource buffer, int light) {
         EngineMounts m = be.mounts;
-        if (m.hasButton() || m.hasLock()) {
+        if (m.hasLock()) {
             int turns = (state.getValue(EngineBlock.FACING).get2DDataValue() + 2) % 4;
             ms.pushPose();
             ms.translate(0.5, 0.0, 0.5);
             ms.mulPose(Axis.YP.rotationDegrees(-90 * turns));
             ms.translate(-0.5, 0.0, -0.5);
-            if (m.hasButton()) {
-                EngineMounts.Spot s = EngineMounts.button(block.type);
-                int l = light(be, state, s, light);
-                ms.pushPose();
-                onto(ms, s);
-                CachedBuffers.partial(ETPartials.BUTTON, state).<SuperByteBuffer>light(l).renderInto(ms, buffer.getBuffer(RenderType.solid()));
-                ms.translate(0.0, -0.05 * Mth.lerp(pt, m.prevPress, m.shownPress), 0.0);
-                CachedBuffers.partial(ETPartials.BUTTON_CAP, state).<SuperByteBuffer>light(l).renderInto(ms, buffer.getBuffer(RenderType.solid()));
-                ms.popPose();
-            }
-
-            EngineMounts.Spot s = m.hasLock() ? EngineMounts.lock(block.type) : null;
+            EngineMounts.Spot s = EngineMounts.lock(block.type);
             if (s != null) {
                 int l = light(be, state, s, light);
                 ms.pushPose();
@@ -79,6 +74,46 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
 
             ms.popPose();
         }
+    }
+
+    /** The controller is the last block of the engine, the places count from its front. */
+    private static void turbines(EngineBlockEntity be, EngineBlock block, BlockState state, PoseStack ms, MultiBufferSource buffer, int light) {
+        Direction facing = state.getValue(EngineBlock.FACING);
+        double front = 16.0 * state.getValue(EngineBlock.CELL);
+        ms.pushPose();
+        ms.translate(0.5, 0.0, 0.5);
+        ms.mulPose(Axis.YP.rotationDegrees(-90 * ((facing.get2DDataValue() + 2) % 4)));
+        ms.translate(-0.5, 0.0, -0.5);
+
+        int mk = be.turbine();
+        // Not so fast that the blades would seem to stand still.
+        float turn = AnimationTickHolder.getRenderTime() * Mth.clamp(be.getSpeed() * 0.12F, -20.0F, 20.0F) % 360.0F;
+
+        for (Turbines.Spot s : Turbines.spots(block.type, mk)) {
+            int l = light;
+            if (be.getLevel() != null) {
+                // A small engine takes the light of its own blocks: there may be a wall right beside it.
+                double x = block.type.big ? s.x() : Math.clamp(s.x(), 0.1, 15.9);
+                double y = block.type.big ? s.y() + 0.5 * s.height() : Math.min(s.y(), 15.9);
+                Vec3 p = EngineBlock.toBlock(x, y, s.z() - front, facing);
+                l = LevelRenderer.getLightColor(be.getLevel(), BlockPos.containing(p.add(Vec3.atLowerCornerOf(be.getBlockPos()))));
+            }
+
+            ms.pushPose();
+            ms.translate(s.x() / 16.0, s.y() / 16.0, (s.z() - front) / 16.0);
+            float wide = s.radius() / 8.0F;
+            ms.pushPose();
+            ms.scale(wide, s.foot(), wide);
+            CachedBuffers.partial(ETPartials.TURBINE_FOOT, state).<SuperByteBuffer>light(l).renderInto(ms, buffer.getBuffer(RenderType.solid()));
+            ms.popPose();
+            ms.scale(wide, s.height(), wide);
+            CachedBuffers.partial(ETPartials.TURBINES.get(mk - 1), state).<SuperByteBuffer>light(l).renderInto(ms, buffer.getBuffer(RenderType.solid()));
+            ms.mulPose(Axis.YP.rotationDegrees(turn));
+            CachedBuffers.partial(ETPartials.TURBINE_BLADES.get(mk - 1), state).<SuperByteBuffer>light(l).renderInto(ms, buffer.getBuffer(RenderType.solid()));
+            ms.popPose();
+        }
+
+        ms.popPose();
     }
 
     private static void onto(PoseStack ms, EngineMounts.Spot s) {
@@ -111,6 +146,6 @@ public class EngineRenderer extends SafeBlockEntityRenderer<EngineBlockEntity> {
     }
 
     public AABB getRenderBoundingBox(EngineBlockEntity be) {
-        return super.getRenderBoundingBox(be).inflate(1.0);
+        return super.getRenderBoundingBox(be).inflate(be.turbine() > 0 ? be.engineType().length() + 1.0 : (be.engineType().industrial ? 2.5 : 1.0));
     }
 }

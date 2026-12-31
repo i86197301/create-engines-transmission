@@ -18,7 +18,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** What pulls a long wire up: a carrying cable above it, that it hangs on by droppers, does so all the way; a tensioner on it only by half. */
+/** What pulls a long wire up: a carrying cable above it, that it hangs on by droppers, does so all the way; tensioners on it do nearly as well, one for every 4 blocks. */
 public final class Tension {
     private static final DeferredRegister<WireAttachmentType> TYPES = DeferredRegister.create(
         CEERegistries.WIRE_ATTACHMENT_TYPE, "create_engines_transmission"
@@ -32,14 +32,15 @@ public final class Tension {
     public static final DeferredHolder<WireAttachmentType, TautAttachment> CABLE = TYPES.register(
         "carrying_cable", () -> new TautAttachment(ETItems.CARRYING_CABLE, true)
     );
-    /** How much of its sag a wire keeps with a tensioner on it. */
-    private static final float WITH_TENSIONER = 0.5F;
+    /** How much of its sag a wire loses with all the tensioners it needs. */
+    private static final double WITH_TENSIONERS = 0.9;
     /** How long it takes to pull a wire up, ticks. */
     private static final double PULL = 30.0;
     /** The tick at which it began. */
     private static final String AT = "At";
-    /** Places tried one after another if something hangs on the wire just where it was clicked. */
-    private static final float[] PLACES = new float[]{0.5F, 0.4F, 0.6F, 0.3F, 0.7F, 0.2F, 0.8F, 0.1F, 0.9F};
+    /** One tensioner pulls up so many blocks of a wire. */
+    private static final double BLOCKS = 4.0;
+    private static final double MOST = 64.0;
     /** The time on the player's screen, ticks; NaN where there is none, and there a wire is pulled up at once. */
     private static volatile double now = Double.NaN;
 
@@ -74,24 +75,74 @@ public final class Tension {
         return -1.0F;
     }
 
+    /** How many tensioners pull a wire of this length up as far as they can. */
+    static int need(WireData data) {
+        return (int)Math.clamp(Math.ceil(data.length / BLOCKS - 0.01), 1.0, MOST);
+    }
+
+    /** Where the next one goes for all of them to stand evenly in the end: as far as can be from those that are there. */
+    static float next(WireData data) {
+        int all = need(data);
+        float best = 0.5F;
+        double most = -1.0;
+        for (int i = 0; i < all; i++) {
+            float place = (i + 0.5F) / all;
+            // Of equal ones, that nearer to the middle.
+            double free = 1.0 - 0.001 * Math.abs(place - 0.5);
+            for (Pair<Float, WireAttachment> a : data.attachments()) {
+                if (a.getSecond().type instanceof TautAttachment) {
+                    free = Math.min(free, Math.abs(place - a.getFirst()) - 0.001 * Math.abs(place - 0.5));
+                }
+            }
+
+            if (free > most) {
+                most = free;
+                best = place;
+            }
+        }
+
+        return best;
+    }
+
+    /** How many tensioners it has. */
+    static int count(WireData data) {
+        int n = 0;
+        for (Pair<Float, WireAttachment> a : data.attachments()) {
+            if (a.getSecond().type instanceof TautAttachment t && !t.cable) {
+                n++;
+            }
+        }
+
+        return n;
+    }
+
     /** What is left of the sag of a wire. */
     public static float sag(WireData data, float sag) {
-        if (sag == 0.0F || WireRun.isTaut(data.length)) {
+        if (sag == 0.0F) {
             return 0.0F;
         }
 
-        float left = 1.0F;
+        double tensioners = 0.0;
+        double left = 1.0;
         List<Pair<Float, WireAttachment>> all = data.attachments();
         for (int i = 0; i < all.size(); i++) {
             WireAttachment a = all.get(i).getSecond();
             if (a.type instanceof TautAttachment t) {
                 double done = Math.clamp(pulled(a), 0.0, 1.0);
                 done = done * done * (3.0 - 2.0 * done);
-                left = Math.min(left, (float)(1.0 - done * (t.cable ? 1.0 : 1.0 - WITH_TENSIONER)));
+                if (t.cable) {
+                    left = Math.min(left, 1.0 - done);
+                } else {
+                    tensioners += done;
+                }
             }
         }
 
-        return sag * left;
+        if (tensioners > 0.0) {
+            left = Math.min(left, 1.0 - WITH_TENSIONERS * Math.min(1.0, tensioners / need(data)));
+        }
+
+        return (float)(sag * left);
     }
 
     /** Whether a wire is being pulled up right now. */
@@ -127,8 +178,10 @@ public final class Tension {
         double length = at(level, wire.node1()).distanceTo(at(level, wire.node2()));
         WireAttachment on = new WireAttachment(type);
         float edge = (float)Math.min(0.5, (type.getWidth(on) / 2.0F + 0.15) / length);
-        for (int i = -1; i < PLACES.length; i++) {
-            float place = Math.clamp(i < 0 ? where : PLACES[i], edge, 1.0F - edge);
+        // Step by step away from the place, now to one side, now to the other.
+        float step = (float)(0.5 / Math.max(length, 1.0));
+        for (int i = 0; i * step <= 2.0F; i++) {
+            float place = Math.clamp(where + (i % 2 == 0 ? i / 2 : -(i + 1) / 2) * step, edge, 1.0F - edge);
             boolean free = true;
             for (Pair<Float, WireAttachment> a : data.attachments()) {
                 free &= Math.abs(place - a.getFirst()) * length > (a.getSecond().getWidth() + type.getWidth(on)) / 2.0F;

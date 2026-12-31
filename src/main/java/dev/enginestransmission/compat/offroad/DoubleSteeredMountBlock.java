@@ -17,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /** A mount with wheels on both sides that a steering wheel turns through a cable. The shaft goes through it as through the usual double one. */
 public class DoubleSteeredMountBlock extends DoubleWiredMountBlock {
     /** The eyes: one above the shaft on each side that it comes out of. SteeringHub.EYES of them. */
-    private static final double[][] EYES = new double[][]{{-1.5, 13.0, 8.0}, {17.5, 13.0, 8.0}};
+    private static final double[][] EYES = new double[][]{{-0.4, 13.0, 8.0}, {16.4, 13.0, 8.0}};
 
     public DoubleSteeredMountBlock(Properties properties) {
         super(properties);

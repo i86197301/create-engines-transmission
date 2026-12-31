@@ -22,7 +22,7 @@
       "conditions": {
         "items": [
           {
-            "items": "create_engines_transmission:motor_controller"
+            "items": "#create_engines_transmission:motor_lever"
           }
         ]
       }

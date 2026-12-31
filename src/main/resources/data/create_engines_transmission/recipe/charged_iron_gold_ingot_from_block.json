@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "create_engines_transmission:charged_iron_gold_block"
+    }
+  },
+  "result": {
+    "count": 9,
+    "id": "create_engines_transmission:charged_iron_gold_ingot"
+  }
+}

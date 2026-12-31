@@ -1,0 +1,26 @@
+{
+ "variants": {
+  "axis=x,second=false": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_left",
+   "y": 270
+  },
+  "axis=x,second=true": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_right",
+   "y": 270
+  },
+  "axis=y,second=false": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_left",
+   "x": 90
+  },
+  "axis=y,second=true": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_right",
+   "x": 90
+  },
+  "axis=z,second=false": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_right"
+  },
+  "axis=z,second=true": {
+   "model": "create_engines_transmission:block/power/tilted_shaft_left"
+  }
+ }
+}

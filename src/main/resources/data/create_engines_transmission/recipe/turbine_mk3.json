@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "PXP",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "A": {
+      "item": "create_engines_transmission:netherite_diamond_ingot"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "create_engines_transmission:turbine_mk2"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:turbine_mk3"
+  }
+}

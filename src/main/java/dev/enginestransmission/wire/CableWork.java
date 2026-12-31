@@ -92,7 +92,7 @@ public record CableWork(InWorldNode start, Optional<NodeConnectionPoint> hold) {
         if (Tension.has(data, true)) {
             return "already";
         } else {
-            return WireRun.isTaut(data.length) ? "straight" : null;
+            return null;
         }
     }
 

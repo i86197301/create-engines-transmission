@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cBc",
+    "wIw",
+    "wIw"
+  ],
+  "key": {
+    "c": {
+      "item": "electroenergetics:connector"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "w": {
+      "item": "electroenergetics:copper_wire_spool"
+    },
+    "I": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:impulse_magnetizer"
+  }
+}

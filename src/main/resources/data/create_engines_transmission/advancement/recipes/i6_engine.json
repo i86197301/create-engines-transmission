@@ -12,7 +12,7 @@
       "conditions": {
         "items": [
           {
-            "items": "createdieselgenerators:engine_piston"
+            "items": "#create_engines_transmission:engine_pistons"
           }
         ]
       }

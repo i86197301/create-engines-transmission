@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "petrochem:fuel_oil",
+      "required": false
+    },
+    {
+      "id": "petrochem:flowing_fuel_oil",
+      "required": false
+    }
+  ]
+}

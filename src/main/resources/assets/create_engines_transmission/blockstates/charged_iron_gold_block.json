@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "create_engines_transmission:block/alloy/charged_iron_gold_block"
+  }
+ }
+}

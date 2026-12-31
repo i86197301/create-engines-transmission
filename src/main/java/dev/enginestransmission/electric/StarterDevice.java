@@ -50,7 +50,7 @@ public class StarterDevice extends SimpleElectricalDevice {
             b.resistor(3, 1, e.smallLoadResistance(20.0));
             EngineBlockEntity f = e.front();
             if (f != null) {
-                if (f.mounts.hasButton() || f.mounts.hasLock()) {
+                if (f.mounts.hasLock()) {
                     b.resistor(0, 2, LockDevice.contact(f.mounts.start()));
                 }
 

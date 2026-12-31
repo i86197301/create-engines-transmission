@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "4": "create:block/controls_frame",
+  "1_7": "create:block/controls"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    3,
+    4.917
+   ],
+   "to": [
+    14,
+    9,
+    12.583
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      8.9925,
+      11.0002,
+      15.0075,
+      14.9998
+     ],
+     "texture": "#1_7"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "loader": "neoforge:obj",
+ "model": "create_engines_transmission:models/block/power/coil_end_left_2.obj",
+ "automatic_culling": false,
+ "emissive_ambient": false,
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create_engines_transmission:block/power/winding"
+ },
+ "render_type": "minecraft:cutout_mipped"
+}

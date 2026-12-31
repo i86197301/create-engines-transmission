@@ -22,7 +22,7 @@ public class TrolleyDoorBlockEntity extends SlidingDoorBlockEntity {
     private static final double VOLTS_PER_SPEED = 960.0;
     private static final float SLOWEST = 0.00625F;
     private static final float FASTEST = 0.25F;
-    /** Share of the way per tick when the door is moved by hand, by redstone or by the desk's button. */
+    /** Share of the way per tick when the door is moved by hand, by redstone or otherwise. */
     private static final float HAND = 0.15F;
     /** The spring that closes the door when the voltage is gone. */
     private static final float SPRING = 0.05F;
@@ -33,6 +33,10 @@ public class TrolleyDoorBlockEntity extends SlidingDoorBlockEntity {
     private double volts;
     private long measuredAt = -100L;
     private boolean powered;
+    /** The voltage was there no longer than that: someone pressed a button. The door then stays as it was put, until the next press. */
+    private static final int PRESS = 15;
+    private long poweredAt = -1000L;
+    private boolean openedIt;
     private int without;
     private int since;
     private boolean toward;
@@ -89,12 +93,16 @@ public class TrolleyDoorBlockEntity extends SlidingDoorBlockEntity {
         super.tick();
     }
 
-    /** The door follows the voltage only when it comes or goes: in between it can be moved by hand. */
+    /** The door follows the voltage only when it comes or goes: in between it can be moved by hand. A switch holds it open, a button opens and shuts it in turn. */
     private void byVoltage() {
         double v = this.level.getGameTime() - this.measuredAt > 5L ? 0.0 : this.volts;
         if (v >= (this.powered ? HOLDS_TO : OPENS_AT)) {
             this.without = 0;
             if (!this.powered) {
+                TrolleyDoorBlockEntity other = this.pair();
+                boolean second = other != null && other.powered;
+                this.openedIt = second ? other.openedIt : !isOpen(this.getBlockState());
+                this.poweredAt = second ? other.poweredAt : this.level.getGameTime();
                 this.powered = true;
                 this.since = 0;
                 this.setChanged();
@@ -111,8 +119,9 @@ public class TrolleyDoorBlockEntity extends SlidingDoorBlockEntity {
             this.powered = false;
             this.without = 0;
             this.setChanged();
+            boolean pressed = this.level.getGameTime() - PATIENCE - this.poweredAt <= PRESS;
             TrolleyDoorBlockEntity other = this.pair();
-            if (!this.getBlockState().getValue(DoorBlock.POWERED) && (other == null || !other.powered)) {
+            if (!(pressed && this.openedIt) && !this.getBlockState().getValue(DoorBlock.POWERED) && (other == null || !other.powered)) {
                 this.move(false, SPRING);
             }
         }

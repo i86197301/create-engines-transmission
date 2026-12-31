@@ -1,5 +1,9 @@
 package dev.enginestransmission.wire;
 
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import dev.enginestransmission.electric.Wiring;
+import dev.enginestransmission.desk.PixelSnap;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
 import com.george_vi.electroenergetics.foundation.device.ElectricalDeviceBlock;
 import com.george_vi.electroenergetics.foundation.nodes.InWorldNode;
@@ -37,11 +41,27 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Where a wire is fastened to a wall. It is not there for the player: nothing is seen, clicks go through and other blocks can take its place.
+ * Only with a wire in the hand and Ctrl held it can be hit, to hook a wire on to it again.
+ */
 public class WireClipBlock extends Block implements IBE<WireClipBlockEntity>, ElectricalDeviceBlock<WireClipDevice>, IWrenchable, SpecialBlockItemRequirement {
     private static final double HALF = 0.10625;
+    private static final VoxelShape ALL = Block.box(6.0, 6.0, 6.0, 10.0, 10.0, 10.0);
 
     public WireClipBlock(Properties props) {
         super(props);
+    }
+
+    /** Only for a block that a player puts here: whoever carries blocks away, as an assembled vehicle does, must take it along. */
+    @Override
+    protected boolean canBeReplaced(BlockState state, BlockPlaceContext ctx) {
+        return true;
+    }
+
+    /** The fastenings show themselves to this player now. */
+    public static boolean shows(Player player) {
+        return PixelSnap.on(player) && (Wiring.isWireItem(player.getMainHandItem()) || Wiring.isWireItem(player.getOffhandItem()));
     }
 
     @Nullable
@@ -51,24 +71,28 @@ public class WireClipBlock extends Block implements IBE<WireClipBlockEntity>, El
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        if (!(ctx instanceof EntityCollisionContext e && e.getEntity() instanceof Player player && shows(player))) {
+            return Shapes.empty();
+        }
+
         WireClipBlockEntity be = clips(level, pos);
         if (be != null && !be.points().isEmpty()) {
             VoxelShape out = Shapes.empty();
 
             for (WireClipBlockEntity.Point p : be.points().values()) {
                 Vec3 c = p.at();
-                out = Shapes.or(out, Shapes.box(c.x - 0.10625, c.y - 0.10625, c.z - 0.10625, c.x + 0.10625, c.y + 0.10625, c.z + 0.10625));
+                out = Shapes.or(out, Shapes.box(c.x - HALF, c.y - HALF, c.z - HALF, c.x + HALF, c.y + HALF, c.z + HALF));
             }
 
             return out;
         } else {
-            return Block.box(6.0, 6.0, 6.0, 10.0, 10.0, 10.0);
+            return ALL;
         }
     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.INVISIBLE;
     }
 
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {

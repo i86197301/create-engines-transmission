@@ -428,7 +428,7 @@ public class DeskScreen extends Screen {
                     be.tachoPowered()
                         ? Component.translatable("create_engines_transmission.desk.screen.rpm", Math.round(be.rpm()))
                         : Component.translatable("create_engines_transmission.desk.screen.no_power"),
-                    be.rpm() / 256.0F,
+                    be.rpm() / DeskBlockEntity.RPM_SCALE,
                     -12537616
                 );
                 break;
@@ -441,6 +441,9 @@ public class DeskScreen extends Screen {
                     Math.abs(be.amps()) / be.ampScale(),
                     -1003456
                 );
+                break;
+            case VOLTMETER:
+                this.bar(g, right, y, be.voltsText(), be.volts() / be.voltScale(), -12549889);
                 break;
             case SPEEDOMETER:
                 this.bar(
@@ -472,9 +475,6 @@ public class DeskScreen extends Screen {
             }
             case ROUTE_SELECTOR:
                 g.drawString(this.font, be.routeName(), right - this.font.width(be.routeName()), y, be.route() == 0 ? -5197648 : -12224);
-                break;
-            case DOOR_BUTTON:
-                g.drawString(this.font, be.doorsName(), right - this.font.width(be.doorsName()), y, be.doors() > 0 ? -12224 : -5197648);
                 break;
             case GAS_PEDAL:
                 this.bar(g, right, y, Component.literal(Math.round(be.gas()) + " %"), be.gas() / 100.0F, -9387968);

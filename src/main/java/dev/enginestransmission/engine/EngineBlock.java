@@ -5,7 +5,6 @@ import com.george_vi.electroenergetics.foundation.device.ElectricalDeviceBlock;
 import com.george_vi.electroenergetics.foundation.nodes.InWorldNodeConnection;
 import com.george_vi.electroenergetics.simulation.infrastructure.InWorldNodeData;
 import com.george_vi.electroenergetics.simulation.infrastructure.InfrastructureSavedData;
-import com.jesz.createdieselgenerators.CDGItems;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
@@ -21,6 +20,7 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -69,6 +69,8 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
     public static final BooleanProperty TURBO = BooleanProperty.create("turbo");
     public final EngineType type;
     private final Map<Direction, VoxelShape[]> shapes = new EnumMap<>(Direction.class);
+    /** Outlines of a small engine with turbines on it, by where it looks, its block and the grade. */
+    private final Map<Integer, VoxelShape> withTurbines = new ConcurrentHashMap<>();
     public static final int NODE_30 = 0;
     public static final int NODE_31 = 1;
     public static final int NODE_50 = 2;
@@ -142,23 +144,36 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        VoxelShape s = this.engineShape(state);
+        VoxelShape s = this.engineShape(state, level, pos);
         return state.getValue(CELL) == 0 ? EngineMounts.with(s, level, pos, this.type, state.getValue(FACING), 1, 0) : s;
     }
 
-    private VoxelShape engineShape(BlockState state) {
+    private VoxelShape engineShape(BlockState state, BlockGetter level, BlockPos pos) {
         if (this.type.big) {
-            return BigEngineShapes.shape(this.type, state.getValue(FACING), state.getValue(CELL), 1, 0);
+            return BigEngineShapes.shape(this.type, state.getValue(FACING), state.getValue(CELL), 1, 0, this.turbine(level, state, pos));
         }
 
+        int turbine = this.turbine(level, state, pos);
+        VoxelShape own = this.smallShape(state);
+        return turbine == 0
+            ? own
+            : this.withTurbines
+                .computeIfAbsent(
+                    state.getValue(FACING).get2DDataValue() * 1000 + state.getValue(CELL) * 10 + turbine,
+                    k -> BigEngineShapes.withTurbines(
+                        own, this.type, state.getValue(FACING), turbine, new double[]{-16.0, 0.0, state.getValue(CELL) * 16}, new double[]{48.0, 32.0, 16.0}
+                    )
+                );
+    }
+
+    private VoxelShape smallShape(BlockState state) {
         VoxelShape[] arr = this.shapes.get(state.getValue(FACING));
-        int cell = Math.min(state.getValue(CELL), arr.length - 1);
-        return arr[cell];
+        return arr[Math.min(state.getValue(CELL), arr.length - 1)];
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return this.type.big ? this.engineShape(state) : Shapes.join(this.engineShape(state), Shapes.block(), BooleanOp.AND);
+        return this.type.big ? BigEngineShapes.shape(this.type, state.getValue(FACING), state.getValue(CELL), 1, 0) : Shapes.join(this.smallShape(state), Shapes.block(), BooleanOp.AND);
     }
 
     @Override
@@ -332,15 +347,21 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
         return super.updateShape(state, dir, neighbour, level, pos, neighbourPos);
     }
 
-    public static ItemStack turboStack() {
-        return CDGItems.ENGINE_TURBO.get().getDefaultInstance();
+    /** The turbine on the engine that this block belongs to: 1 to 3, 0 = none. */
+    public int turbine(BlockGetter level, BlockState state, BlockPos pos) {
+        if (!state.getValue(TURBO)) {
+            return 0;
+        }
+
+        return level.getBlockEntity(this.controllerPos(state, pos)) instanceof EngineBlockEntity e ? e.turbine() : Turbines.MOST;
     }
 
-    public static boolean isTurboItem(ItemStack stack) {
-        return stack.is(CDGItems.ENGINE_TURBO.get());
-    }
+    public void setTurbine(Level level, BlockState state, BlockPos pos, int mk) {
+        if (level.getBlockEntity(this.controllerPos(state, pos)) instanceof EngineBlockEntity e) {
+            e.setTurbine(mk);
+        }
 
-    public void setTurbo(Level level, BlockState state, BlockPos pos, boolean turbo) {
+        boolean turbo = mk > 0;
         BlockPos front = frontPos(state, pos);
         Direction facing = state.getValue(FACING);
 
@@ -388,16 +409,8 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
 
-            if (isTurboItem(stack)) {
-                if (!this.type.big) {
-                    return this.installTurbo(stack, state, level, pos, player);
-                }
-
-                if (level.isClientSide) {
-                    player.displayClientMessage(Component.translatable("create_engines_transmission.engine.big_turbo"), true);
-                }
-
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            if (Turbines.mk(stack) > 0) {
+                return this.installTurbine(stack, state, level, pos, player);
             } else {
                 if (!FluidUtil.getFluidHandler(stack).isPresent()) {
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -428,7 +441,7 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
         List<ItemStack> out = new ArrayList<>();
         out.add(new ItemStack(this));
         if (state.getValue(TURBO)) {
-            out.add(turboStack());
+            out.add(Turbines.stack(this.turbine(level, state, pos)));
         }
 
         EngineMounts mounts = EngineMounts.at(level, frontPos(state, pos));
@@ -439,15 +452,25 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
         return out;
     }
 
-    public ItemInteractionResult installTurbo(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        if (state.getValue(TURBO)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    /** Puts a turbine on. Another one that is already there comes back. */
+    public ItemInteractionResult installTurbine(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
+        int mk = Turbines.mk(stack);
+        int old = this.turbine(level, state, pos);
+        if (mk == old) {
+            if (level.isClientSide) {
+                player.displayClientMessage(Component.translatable("create_engines_transmission.engine.has_turbine", Turbines.name(old)), true);
+            }
+
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
         if (!level.isClientSide) {
-            this.setTurbo(level, state, pos, true);
+            this.setTurbine(level, state, pos, mk);
             if (!player.isCreative()) {
                 stack.shrink(1);
+                if (old > 0) {
+                    player.getInventory().placeItemBackInInventory(Turbines.stack(old));
+                }
             }
 
             level.playSound((Player)null, pos, SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
@@ -456,14 +479,14 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    public InteractionResult removeTurbo(Level level, BlockState state, BlockPos pos, @Nullable Player player) {
+    public InteractionResult removeTurbine(Level level, BlockState state, BlockPos pos, @Nullable Player player) {
         if (!state.getValue(TURBO)) {
             return InteractionResult.PASS;
         }
 
         if (!level.isClientSide) {
-            this.setTurbo(level, state, pos, false);
-            ItemStack turbo = CDGItems.ENGINE_TURBO.get().getDefaultInstance();
+            ItemStack turbo = Turbines.stack(this.turbine(level, state, pos));
+            this.setTurbine(level, state, pos, 0);
             if (player != null) {
                 player.getInventory().placeItemBackInInventory(turbo);
             } else {
@@ -494,7 +517,7 @@ public class EngineBlock extends KineticBlock implements IBE<EngineBlockEntity>,
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         InteractionResult r = takeOffMount(context.getLevel(), state, context.getClickedPos(), context);
-        return r != InteractionResult.PASS ? r : this.removeTurbo(context.getLevel(), state, context.getClickedPos(), context.getPlayer());
+        return r != InteractionResult.PASS ? r : this.removeTurbine(context.getLevel(), state, context.getClickedPos(), context.getPlayer());
     }
 
     static InteractionResult takeOffMount(Level level, BlockState state, BlockPos pos, UseOnContext context) {

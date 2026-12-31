@@ -1,5 +1,6 @@
 package dev.enginestransmission.registry;
 
+import dev.enginestransmission.power.PowerSourceDevice;
 import com.george_vi.electroenergetics.CEERegistries;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
 import dev.enginestransmission.battery.BigAccumulatorDevice;
@@ -7,8 +8,8 @@ import dev.enginestransmission.desk.DeskDevice;
 import dev.enginestransmission.door.DoorDevice;
 import dev.enginestransmission.electric.StarterDevice;
 import dev.enginestransmission.lock.LockDevice;
+import dev.enginestransmission.magnet.MagnetizerDevice;
 import dev.enginestransmission.meter.MultiPoleMeterDevice;
-import dev.enginestransmission.panel.BreakerPanelDevice;
 import dev.enginestransmission.trolley.FittingDevice;
 import dev.enginestransmission.trolley.TrolleyDevice;
 import dev.enginestransmission.wire.WireClipDevice;
@@ -58,14 +59,6 @@ public final class ETDevices {
             Stream.<Block>concat(ETBlocks.ACCUMULATORS.stream().map(b -> b.get()), Stream.of(ETBlocks.SMALL_ACCUMULATOR.get())).toList()
         )
     );
-    public static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<BreakerPanelDevice>> BREAKER_PANEL = DEVICES.register(
-        "breaker_panel",
-        () -> new SimulatedDeviceType<>(
-            ResourceLocation.fromNamespaceAndPath("create_engines_transmission", "breaker_panel"),
-            (type, level, pos, sd) -> new BreakerPanelDevice(level, pos, sd, type),
-            List.of(ETBlocks.BREAKER_PANEL.get())
-        )
-    );
     public static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<TrolleyDevice>> TROLLEY = DEVICES.register(
         "trolley_base",
         () -> new SimulatedDeviceType<>(
@@ -96,6 +89,22 @@ public final class ETDevices {
             ResourceLocation.fromNamespaceAndPath("create_engines_transmission", "trolley_door"),
             (type, level, pos, sd) -> new DoorDevice(level, pos, sd, type),
             List.of(ETBlocks.TROLLEY_DOOR.get())
+        )
+    );
+    public static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<PowerSourceDevice>> POWER_SOURCE = DEVICES.register(
+        "generator",
+        () -> new SimulatedDeviceType<>(
+            ResourceLocation.fromNamespaceAndPath("create_engines_transmission", "generator"),
+            (type, level, pos, sd) -> new PowerSourceDevice(level, pos, sd, type),
+            List.of(ETBlocks.GENERATOR.get())
+        )
+    );
+    public static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<MagnetizerDevice>> MAGNETIZER = DEVICES.register(
+        "impulse_magnetizer",
+        () -> new SimulatedDeviceType<>(
+            ResourceLocation.fromNamespaceAndPath("create_engines_transmission", "impulse_magnetizer"),
+            (type, level, pos, sd) -> new MagnetizerDevice(level, pos, sd, type),
+            List.of(ETBlocks.MAGNETIZER.get())
         )
     );
     public static final Map<Integer, DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<MultiPoleMeterDevice>>> METERS = new LinkedHashMap<>();

@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class SteeredMountBlock extends WiredMountBlock {
     /** The eyes on a mount whose wheel is on the north side, 1/16 of a block: at the back above the shaft, and on top. */
-    private static final double[][] EYES = new double[][]{{8.0, 13.0, 17.5}, {8.0, 17.5, 14.4}};
+    private static final double[][] EYES = new double[][]{{8.0, 13.0, 16.4}, {8.0, 16.4, 14.4}};
 
     public SteeredMountBlock(Properties properties) {
         super(properties);

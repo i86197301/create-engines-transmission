@@ -46,8 +46,8 @@ public final class BigEngineShapes {
                     String[] t = line.trim().split(" ");
                     EngineType type = EngineType.byId(t[0]);
                     if (type != null) {
-                        List<float[]>[] arr = map.computeIfAbsent(t[0], k -> new List[type.length() * 6]);
-                        int idx = Integer.parseInt(t[1]) * 6 + Integer.parseInt(t[3]) * 3 + Integer.parseInt(t[2]);
+                        List<float[]>[] arr = map.computeIfAbsent(t[0], k -> new List[type.length() * 9]);
+                        int idx = Integer.parseInt(t[1]) * 9 + Integer.parseInt(t[3]) * 3 + Integer.parseInt(t[2]);
                         if (arr[idx] == null) {
                             arr[idx] = new ArrayList<>();
                         }
@@ -74,7 +74,7 @@ public final class BigEngineShapes {
         String key = type.id + " " + facing.get2DDataValue() + " " + cell + " " + gx + " " + gy;
         return CACHE.computeIfAbsent(key, k -> {
             List<float[]>[] arr = data().get(type.id);
-            int idx = cell * 6 + gy * 3 + gx;
+            int idx = cell * 9 + gy * 3 + gx;
             if (arr != null && idx < arr.length && arr[idx] != null) {
                 VoxelShape s = Shapes.empty();
 
@@ -89,6 +89,44 @@ public final class BigEngineShapes {
         });
     }
 
+    /** The same with the turbines that stand in this part of the engine. */
+    static VoxelShape shape(EngineType type, Direction facing, int cell, int gx, int gy, int turbine) {
+        VoxelShape own = shape(type, facing, cell, gx, gy);
+        if (turbine == 0) {
+            return own;
+        }
+
+        return CACHE.computeIfAbsent(type.id + " " + facing.get2DDataValue() + " " + cell + " " + gx + " " + gy + " " + turbine, k ->
+            withTurbines(own, type, facing, turbine, new double[]{gx * 16 - 16, gy * 16, cell * 16}, new double[]{16.0, 16.0, 16.0}));
+    }
+
+    /** What the turbines take in a part of the engine that begins at from and is as big as size, added to a shape. The numbers in the shape count from its block. */
+    static VoxelShape withTurbines(VoxelShape own, EngineType type, Direction facing, int turbine, double[] from, double[] size) {
+        VoxelShape s = own;
+        // A small engine sticks out of its own block, so its part begins before it.
+        double[] block = new double[]{Math.floor(from[0] / 16.0) * 16.0 + (size[0] > 16.0 ? 16.0 : 0.0), from[1], from[2]};
+
+        for (Turbines.Spot spot : Turbines.spots(type, turbine)) {
+            double[] b = spot.box();
+            float[] in = new float[6];
+            boolean here = true;
+
+            for (int i = 0; i < 3; i++) {
+                double lo = Math.max(from[i], b[i]);
+                double hi = Math.min(from[i] + size[i], b[i + 3]);
+                here &= lo < hi;
+                in[i] = (float)(lo - block[i]);
+                in[i + 3] = (float)(hi - block[i]);
+            }
+
+            if (here) {
+                s = Shapes.or(s, EngineBlock.rotatedBox(in, facing));
+            }
+        }
+
+        return s.optimize();
+    }
+
     public static BlockPos across(BlockPos pos, Direction facing, int side, int up) {
         return pos.relative(facing.getCounterClockWise(), -side).above(up);
     }
@@ -101,7 +139,7 @@ public final class BigEngineShapes {
         List<BlockPos> out = new ArrayList<>();
 
         for (int c = 0; c < type.length(); c++) {
-            for (int gy = 0; gy < 2; gy++) {
+            for (int gy = 0; gy < type.height(); gy++) {
                 for (int gx = 0; gx < 3; gx++) {
                     out.add(partPos(front, facing, c, gx, gy));
                 }

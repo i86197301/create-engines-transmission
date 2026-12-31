@@ -14,8 +14,8 @@ import org.jetbrains.annotations.Nullable;
 /** A wheel mount with an electric motor of its own. Its contacts are nodes 0 and 1, as on Electroenergetics' motors. */
 public interface MotorMount extends ControlledMotor {
     int CONTACTS = 2;
-    /** Slantwise out of the upper corners at the back, so that a block behind, beside or above hides none; on a mount whose wheel is on the north side, 1/16 of a block. */
-    double[][] PLACES = new double[][]{{-0.8, 16.8, 13.4}, {16.8, 16.8, 13.4}};
+    /** Close to the upper corners at the back, so that a block behind, beside or above hides none; on a mount whose wheel is on the north side, 1/16 of a block. */
+    double[][] PLACES = new double[][]{{-0.25, 16.25, 13.4}, {16.25, 16.25, 13.4}};
 
     WheelMotor motor();
 

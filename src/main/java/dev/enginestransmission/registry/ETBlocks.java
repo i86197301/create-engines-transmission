@@ -1,5 +1,10 @@
 package dev.enginestransmission.registry;
 
+import dev.enginestransmission.power.StatorCoilBlock;
+import dev.enginestransmission.power.TiltedShaftBlock;
+import dev.enginestransmission.power.GeneratorBlock;
+import dev.enginestransmission.power.ReducerBlock;
+import dev.enginestransmission.power.PowerShaftBlock;
 import dev.enginestransmission.battery.BigAccumulatorBlock;
 import dev.enginestransmission.battery.SmallAccumulatorBlock;
 import dev.enginestransmission.battery.TallAccumulatorBaseBlock;
@@ -10,8 +15,8 @@ import dev.enginestransmission.engine.BigControlCasingBlock;
 import dev.enginestransmission.engine.EngineBlock;
 import dev.enginestransmission.engine.EngineType;
 import dev.enginestransmission.lock.IgnitionLockBlock;
+import dev.enginestransmission.magnet.MagnetizerBlock;
 import dev.enginestransmission.meter.MultiPoleMeterBlock;
-import dev.enginestransmission.panel.BreakerPanelBlock;
 import dev.enginestransmission.seat.DriverSeatBlock;
 import dev.enginestransmission.trolley.CrossingBlock;
 import dev.enginestransmission.trolley.CurveBlock;
@@ -96,10 +101,38 @@ public final class ETBlocks {
     public static final Map<Integer, DeferredBlock<SwitchBlock>> LINE_SWITCHES = new LinkedHashMap<>();
     public static final int[] ACCUMULATOR_VOLTS;
     public static final List<DeferredBlock<BigAccumulatorBlock>> ACCUMULATORS;
-    public static final DeferredBlock<BreakerPanelBlock> BREAKER_PANEL;
     public static final Map<Integer, DeferredBlock<MultiPoleMeterBlock>> METERS;
     public static final DeferredBlock<SmallAccumulatorBlock> SMALL_ACCUMULATOR;
     public static final DeferredBlock<TallAccumulatorBaseBlock> TALL_ACCUMULATOR_BASE;
+    public static final DeferredBlock<PowerShaftBlock> POWER_SHAFT = BLOCKS.register(
+        "power_shaft",
+        () -> new PowerShaftBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion().forceSolidOn())
+    );
+    public static final DeferredBlock<StatorCoilBlock> STATOR_COIL = BLOCKS.register(
+        "stator_coil",
+        () -> new StatorCoilBlock(
+            Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.BLOCK)
+        )
+    );
+    public static final DeferredBlock<ReducerBlock> REDUCER = BLOCKS.register(
+        "rotation_reducer", () -> new ReducerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+    );
+    public static final DeferredBlock<GeneratorBlock> GENERATOR = BLOCKS.register(
+        "generator", () -> new GeneratorBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+    );
+    public static final DeferredBlock<TiltedShaftBlock> TILTED_SHAFT = BLOCKS.register(
+        "tilted_shaft", () -> new TiltedShaftBlock(Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+    );
+    public static final DeferredBlock<MagnetizerBlock> MAGNETIZER = BLOCKS.register(
+        "impulse_magnetizer", () -> new MagnetizerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+    );
+    public static final DeferredBlock<Block> CHARGED_IRON_GOLD_BLOCK = BLOCKS.registerSimpleBlock(
+        "charged_iron_gold_block", Properties.of().mapColor(MapColor.GOLD).strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()
+    );
+    public static final DeferredBlock<Block> CHARGED_NETHERITE_DIAMOND_BLOCK = BLOCKS.registerSimpleBlock(
+        "charged_netherite_diamond_block",
+        Properties.of().mapColor(MapColor.COLOR_CYAN).strength(25.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops()
+    );
     public static final DeferredBlock<BigCasingBlock> BIG_CASING;
     public static final DeferredBlock<BigControlCasingBlock> BIG_CONTROL_CASING;
 
@@ -148,6 +181,11 @@ public final class ETBlocks {
     }
 
     public static void register(IEventBus bus) {
+        // Up to 0.4.0 there was a panel for breakers; Electroenergetics has one.
+        BLOCKS.addAlias(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create_engines_transmission", "breaker_panel"),
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("electroenergetics", "electrical_panel")
+        );
         BLOCKS.register(bus);
     }
 
@@ -162,9 +200,6 @@ public final class ETBlocks {
 
         ACCUMULATOR_VOLTS = new int[]{48, 96, 192, 384, 768, 1536};
         ACCUMULATORS = new ArrayList<>();
-        BREAKER_PANEL = BLOCKS.register(
-            "breaker_panel", () -> new BreakerPanelBlock(Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion())
-        );
         METERS = new LinkedHashMap<>();
 
         for (int n = 4; n <= 6; n++) {

@@ -1,0 +1,736 @@
+{
+ "chapters": [
+  {
+   "title": "create_engines_transmission.guide.start",
+   "icon": "create_engines_transmission:guide_book",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.start.0"
+    },
+    {
+     "head": "create_engines_transmission.guide.start.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.start.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.start.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.start.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.start.5"
+    },
+    {
+     "items": [
+      "create_engines_transmission:i4_engine",
+      "create_engines_transmission:small_accumulator_48v",
+      "create_engines_transmission:ignition_lock",
+      "create_engines_transmission:ignition_key"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.start.7"
+    },
+    {
+     "text": "create_engines_transmission.guide.start.8"
+    },
+    {
+     "items": [
+      "create:goggles",
+      "create:wrench"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.start.10"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.engines",
+   "icon": "create_engines_transmission:v8_engine",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.engines.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.1"
+    },
+    {
+     "items": [
+      "create_engines_transmission:i4_engine",
+      "create_engines_transmission:v8_engine",
+      "create_engines_transmission:w12_engine",
+      "create_engines_transmission:b4_engine"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.engines.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.5"
+    },
+    {
+     "items": [
+      "create_engines_transmission:big_i6_engine",
+      "create_engines_transmission:big_v12_engine",
+      "create_engines_transmission:big_w16_engine",
+      "create_engines_transmission:big_b8_engine"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.7"
+    },
+    {
+     "items": [
+      "create_engines_transmission:industrial_i6_engine",
+      "create_engines_transmission:industrial_v12_engine",
+      "create_engines_transmission:industrial_v20_engine"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.engines.9"
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.10"
+    },
+    {
+     "head": "create_engines_transmission.guide.engines.11"
+    },
+    {
+     "text": "create_engines_transmission.guide.engines.12"
+    },
+    {
+     "recipe": "create_engines_transmission:i4_engine"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.ignition",
+   "icon": "create_engines_transmission:ignition_lock",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.ignition.0"
+    },
+    {
+     "head": "create_engines_transmission.guide.ignition.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.6"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.7"
+    },
+    {
+     "head": "create_engines_transmission.guide.ignition.8"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.9"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.10"
+    },
+    {
+     "recipe": "create_engines_transmission:ignition_lock"
+    },
+    {
+     "recipe": "create_engines_transmission:ignition_key"
+    },
+    {
+     "text": "create_engines_transmission.guide.ignition.13"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.turbines",
+   "icon": "create_engines_transmission:turbine_mk3",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.turbines.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.turbines.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.turbines.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.turbines.3"
+    },
+    {
+     "items": [
+      "create_engines_transmission:turbine_mk1",
+      "create_engines_transmission:turbine_mk2",
+      "create_engines_transmission:turbine_mk3"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.turbines.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.turbines.6"
+    },
+    {
+     "recipe": "create_engines_transmission:turbine_mk1"
+    },
+    {
+     "recipe": "create_engines_transmission:turbine_mk2"
+    },
+    {
+     "recipe": "create_engines_transmission:turbine_mk3"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.reducer",
+   "icon": "create_engines_transmission:rotation_reducer",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.reducer.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.reducer.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.reducer.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.reducer.3"
+    },
+    {
+     "recipe": "create_engines_transmission:rotation_reducer"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.generator",
+   "icon": "create_engines_transmission:generator",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.generator.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.generator.1"
+    },
+    {
+     "head": "create_engines_transmission.guide.generator.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.generator.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.generator.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.generator.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.generator.6"
+    },
+    {
+     "recipe": "create_engines_transmission:generator"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.structure",
+   "icon": "create:shaft",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.structure.0"
+    },
+    {
+     "head": "create_engines_transmission.guide.structure.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.3"
+    },
+    {
+     "items": [
+      "create:shaft",
+      "create_engines_transmission:magnet_mk1",
+      "create_engines_transmission:magnet_mk2",
+      "create_engines_transmission:magnet_mk3"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.structure.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.6"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.7"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.8"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.9"
+    },
+    {
+     "recipe": "create_engines_transmission:tilted_shaft"
+    },
+    {
+     "head": "create_engines_transmission.guide.structure.11"
+    },
+    {
+     "text": "create_engines_transmission.guide.structure.12"
+    },
+    {
+     "items": [
+      "electroenergetics:alternator_brushes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.magnets",
+   "icon": "create_engines_transmission:magnet_mk3",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.magnets.0"
+    },
+    {
+     "recipe": "create_engines_transmission:magnet_mk1"
+    },
+    {
+     "head": "create_engines_transmission.guide.magnets.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnets.3"
+    },
+    {
+     "recipe": "create_engines_transmission:iron_gold_ingot"
+    },
+    {
+     "recipe": "create_engines_transmission:charged_iron_gold_block"
+    },
+    {
+     "recipe": "create_engines_transmission:magnet_mk2"
+    },
+    {
+     "head": "create_engines_transmission.guide.magnets.7"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnets.8"
+    },
+    {
+     "recipe": "create_engines_transmission:netherite_diamond_ingot"
+    },
+    {
+     "recipe": "create_engines_transmission:charged_netherite_diamond_block"
+    },
+    {
+     "recipe": "create_engines_transmission:magnet_mk3"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnets.12"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.magnetizer",
+   "icon": "create_engines_transmission:impulse_magnetizer",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.magnetizer.0"
+    },
+    {
+     "head": "create_engines_transmission.guide.magnetizer.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnetizer.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnetizer.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnetizer.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.magnetizer.5"
+    },
+    {
+     "recipe": "create_engines_transmission:charged_iron_gold_ingot"
+    },
+    {
+     "recipe": "create_engines_transmission:charged_netherite_diamond_ingot"
+    },
+    {
+     "recipe": "create_engines_transmission:impulse_magnetizer"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.wires",
+   "icon": "create_engines_transmission:power_wire_spool",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.wires.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.wires.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.wires.2"
+    },
+    {
+     "recipe": "create_engines_transmission:power_wire_spool"
+    },
+    {
+     "head": "create_engines_transmission.guide.wires.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.wires.5"
+    },
+    {
+     "recipe": "create_engines_transmission:wire_tensioner"
+    },
+    {
+     "head": "create_engines_transmission.guide.wires.7"
+    },
+    {
+     "text": "create_engines_transmission.guide.wires.8"
+    },
+    {
+     "recipe": "create_engines_transmission:throttle_cable_spool"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.desk",
+   "icon": "create_engines_transmission:desk",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.desk.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.desk.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.desk.2"
+    },
+    {
+     "recipe": "create_engines_transmission:desk"
+    },
+    {
+     "head": "create_engines_transmission.guide.desk.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.desk.5"
+    },
+    {
+     "items": [
+      "create_engines_transmission:throttle_lever",
+      "create_engines_transmission:gas_pedal",
+      "create_engines_transmission:brake_pedal",
+      "create_engines_transmission:parking_brake"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.desk.7"
+    },
+    {
+     "text": "create_engines_transmission.guide.desk.8"
+    },
+    {
+     "items": [
+      "create_engines_transmission:tachometer",
+      "electroenergetics:ammeter",
+      "electroenergetics:voltmeter",
+      "simulated:velocity_sensor"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.wheels",
+   "icon": "create_engines_transmission:steered_wheel_mount",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.wheels.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.wheels.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.wheels.2"
+    },
+    {
+     "items": [
+      "create_engines_transmission:steering_wheel",
+      "create_engines_transmission:steered_wheel_mount",
+      "create_engines_transmission:double_wheel_mount",
+      "create_engines_transmission:steered_double_wheel_mount"
+     ]
+    },
+    {
+     "recipe": "create_engines_transmission:steering_wheel"
+    },
+    {
+     "head": "create_engines_transmission.guide.wheels.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.wheels.6"
+    },
+    {
+     "recipe": "create_engines_transmission:driver_seat"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.traction",
+   "icon": "create_engines_transmission:motor_wheel_mount",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.traction.0"
+    },
+    {
+     "items": [
+      "create_engines_transmission:motor_wheel_mount",
+      "create_engines_transmission:steered_motor_wheel_mount",
+      "create_engines_transmission:double_motor_wheel_mount"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.traction.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.traction.3"
+    },
+    {
+     "items": [
+      "simulated:throttle_lever",
+      "create:analog_lever",
+      "create_engines_transmission:reverser",
+      "create_engines_transmission:reverser_key"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.traction.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.traction.6"
+    },
+    {
+     "recipe": "create_engines_transmission:reverser"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.line",
+   "icon": "create_engines_transmission:line_support",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.line.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.line.1"
+    },
+    {
+     "items": [
+      "create_engines_transmission:line_support",
+      "create_engines_transmission:power_wire_spool",
+      "create_engines_transmission:wire_tensioner",
+      "create_engines_transmission:carrying_cable"
+     ]
+    },
+    {
+     "recipe": "create_engines_transmission:line_support"
+    },
+    {
+     "head": "create_engines_transmission.guide.line.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.line.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.line.6"
+    },
+    {
+     "items": [
+      "create_engines_transmission:line_curve_30",
+      "create_engines_transmission:line_curve_60",
+      "create_engines_transmission:line_curve",
+      "create_engines_transmission:line_crossing"
+     ]
+    },
+    {
+     "head": "create_engines_transmission.guide.line.8"
+    },
+    {
+     "text": "create_engines_transmission.guide.line.9"
+    },
+    {
+     "items": [
+      "create_engines_transmission:line_switch",
+      "create_engines_transmission:line_switch_40",
+      "create_engines_transmission:line_switch_60",
+      "create_engines_transmission:line_switch_80",
+      "create_engines_transmission:route_selector"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.poles",
+   "icon": "create_engines_transmission:trolley_base",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.poles.0"
+    },
+    {
+     "recipe": "create_engines_transmission:trolley_base"
+    },
+    {
+     "head": "create_engines_transmission.guide.poles.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.poles.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.poles.4"
+    },
+    {
+     "items": [
+      "create_engines_transmission:trolley_rope",
+      "create_engines_transmission:pole_section",
+      "create_engines_transmission:pole_section_2",
+      "create_engines_transmission:pole_section_3",
+      "create_engines_transmission:graphite_insert"
+     ]
+    },
+    {
+     "text": "create_engines_transmission.guide.poles.6"
+    },
+    {
+     "text": "create_engines_transmission.guide.poles.7"
+    },
+    {
+     "recipe": "create_engines_transmission:graphite_insert"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.doors",
+   "icon": "create_engines_transmission:trolley_door",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.doors.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.doors.1"
+    },
+    {
+     "text": "create_engines_transmission.guide.doors.2"
+    },
+    {
+     "items": [
+      "create_engines_transmission:trolley_door",
+      "electroenergetics:momentary_switch",
+      "electroenergetics:cut_off_switch"
+     ]
+    },
+    {
+     "recipe": "create_engines_transmission:trolley_door"
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.storage",
+   "icon": "create_engines_transmission:accumulator_96v",
+   "blocks": [
+    {
+     "text": "create_engines_transmission.guide.storage.0"
+    },
+    {
+     "items": [
+      "create_engines_transmission:small_accumulator_48v",
+      "create_engines_transmission:small_accumulator_192v",
+      "create_engines_transmission:accumulator_96v",
+      "create_engines_transmission:tall_accumulator_96v",
+      "create_engines_transmission:accumulator_768v"
+     ]
+    },
+    {
+     "recipe": "create_engines_transmission:small_accumulator_48v"
+    },
+    {
+     "head": "create_engines_transmission.guide.storage.3"
+    },
+    {
+     "text": "create_engines_transmission.guide.storage.4"
+    },
+    {
+     "items": [
+      "create_engines_transmission:energy_meter_4p",
+      "create_engines_transmission:energy_meter_5p",
+      "create_engines_transmission:energy_meter_6p"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "create_engines_transmission.guide.trouble",
+   "icon": "create:wrench",
+   "blocks": [
+    {
+     "head": "create_engines_transmission.guide.trouble.0"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.1"
+    },
+    {
+     "head": "create_engines_transmission.guide.trouble.2"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.3"
+    },
+    {
+     "head": "create_engines_transmission.guide.trouble.4"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.5"
+    },
+    {
+     "head": "create_engines_transmission.guide.trouble.6"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.7"
+    },
+    {
+     "head": "create_engines_transmission.guide.trouble.8"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.9"
+    },
+    {
+     "head": "create_engines_transmission.guide.trouble.10"
+    },
+    {
+     "text": "create_engines_transmission.guide.trouble.11"
+    }
+   ]
+  }
+ ]
+}

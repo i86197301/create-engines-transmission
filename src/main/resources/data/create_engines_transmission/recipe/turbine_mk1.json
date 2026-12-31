@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "iFi",
+    " A "
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "F": {
+      "item": "create:propeller"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:turbine_mk1"
+  }
+}

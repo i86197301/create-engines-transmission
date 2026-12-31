@@ -3,14 +3,18 @@ package dev.enginestransmission.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
+import com.george_vi.electroenergetics.CEETags;
 import com.mojang.math.Axis;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.enginestransmission.EnginesTransmission;
+import dev.enginestransmission.cable.ThrottleCable;
 import dev.enginestransmission.desk.DeskBlock;
 import dev.enginestransmission.desk.DeskBlockEntity;
 import dev.enginestransmission.desk.DeskGeometry;
 import dev.enginestransmission.desk.PixelSnap;
 import dev.enginestransmission.desk.Placed;
+import dev.enginestransmission.electric.Wiring;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.Minecraft;
@@ -27,6 +31,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult.Type;
@@ -43,7 +48,47 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
     private static final int[][] FACES = new int[][]{{0, 1, 5, 4}, {2, 6, 7, 3}, {0, 2, 3, 1}, {4, 5, 7, 6}, {0, 4, 6, 2}, {1, 3, 7, 5}};
     private static final int[][] EDGES = new int[][]{{0, 1}, {2, 3}, {4, 5}, {6, 7}, {0, 2}, {1, 3}, {4, 6}, {5, 7}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
 
+    /** The instruments of a desk further than that are not drawn, only the desk itself. */
+    private static final float INSTRUMENTS_SEEN = 64.0F;
+    /** How big the gauges of Electroenergetics are here; the levers for the motors. */
+    private static final float GAUGE = 0.8F;
+    private static final float LEVER = EnginesTransmission.AERONAUTICS ? 0.36F : 0.5F;
+    /** How much of the panel is to be seen: it goes away while something is held that is put on it or hooked up inside. */
+    private static float cover = 1.0F;
+    private static float prevCover = 1.0F;
+
     public DeskRenderer(Context ctx) {
+    }
+
+    static void tick() {
+        prevCover = cover;
+        cover = Mth.clamp(cover + (seeThrough() ? -0.3F : 0.3F), 0.0F, 1.0F);
+    }
+
+    private static boolean seeThrough() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null || player.isSpectator()) {
+            return false;
+        }
+
+        if (held() != null || ThrottleCable.holdingCable(player.level())) {
+            return true;
+        }
+
+        for (InteractionHand h : InteractionHand.values()) {
+            ItemStack stack = player.getItemInHand(h);
+            if (Wiring.isWireItem(stack) || stack.is(CEETags.WIRE_SPOOLS) || stack.is(CEETags.SEE_NODE_DATA)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** The panel is drawn here and not with the block, so a desk far away must be drawn here too. */
+    @Override
+    public int getViewDistance() {
+        return 256;
     }
 
     protected void renderSafe(DeskBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
@@ -54,19 +99,50 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
             ms.mulPose(Axis.YP.rotationDegrees(-90 * ((s.getValue(DeskBlock.FACING).get2DDataValue() + 2) % 4)));
             ms.translate(-0.5, 0.0, -0.5);
 
-            for (Placed p : be.items()) {
-                ms.pushPose();
-                onto(ms, p.kind.surface, p.u, p.v);
-                instrument(be, p, s, pt, ms, buffer, light, overlay);
-                ms.popPose();
+            float shown = Mth.lerp(pt, prevCover, cover);
+            int joined = (s.getValue(DeskBlock.JOINED_LEFT) ? 1 : 0) + (s.getValue(DeskBlock.JOINED_RIGHT) ? 2 : 0);
+            if (within(ms, INSTRUMENTS_SEEN)) {
+                for (Placed p : be.items()) {
+                    ms.pushPose();
+                    onto(ms, p.kind.surface, p.u, p.v);
+                    instrument(be, p, s, pt, ms, buffer, light, overlay);
+                    ms.popPose();
+                }
+
+                if (shown < 1.0F) {
+                    CachedBuffers.partial(ETPartials.DESK_INSIDES.get(joined), s).<SuperByteBuffer>light(light).renderInto(ms, buffer.getBuffer(RenderType.solid()));
+                }
+
+                contacts(be, s, shown < 1.0F, ms, buffer, light);
+            } else {
+                shown = 1.0F;
             }
 
-            for (DeskBlock.Stud c : be.studs()) {
+            if (shown > 0.0F) {
+                CachedBuffers.partial(ETPartials.DESK_COVERS.get(joined), s)
+                    .<SuperByteBuffer>light(light)
+                    .<SuperByteBuffer>color(255, 255, 255, (int)(shown * 255.0F))
+                    .renderInto(ms, buffer.getBuffer(shown < 1.0F ? RenderType.translucent() : RenderType.solid()));
+            }
+
+            preview(be, ms, buffer);
+            ms.popPose();
+        }
+    }
+
+    /** By each instrument its contacts; those below the panel only while it is open. */
+    private static void contacts(DeskBlockEntity be, BlockState s, boolean open, PoseStack ms, MultiBufferSource buffer, int light) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
+        for (DeskBlock.Stud c : be.studs()) {
+            boolean front = c.item().kind.surface == DeskGeometry.Surface.FRONT;
+            if (open || front) {
                 ms.pushPose();
-                ms.translate((c.x() - 8.0) / 16.0, (c.y() - 8.0) / 16.0, 0.0);
-                VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
+                onto(ms, c.item().kind.surface, c.u(), c.v());
+                ms.translate(0.0, c.h() / 16.0, 0.0);
+                ms.mulPose(Axis.XP.rotationDegrees(-90.0F));
+                ms.translate(-0.5, -0.5, -1.0);
                 if (c.isCable()) {
-                    CachedBuffers.partial(ETPartials.CABLE_EYE, s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+                    CachedBuffers.partial(front ? ETPartials.CABLE_SOCKET : ETPartials.CABLE_EYE, s).<SuperByteBuffer>light(light).renderInto(ms, vc);
                 } else {
                     CachedBuffers.partial(ETPartials.STUD_BASE, s).<SuperByteBuffer>light(light).renderInto(ms, vc);
                     CachedBuffers.partial(ETPartials.STUD_PIN, s).<SuperByteBuffer>light(light).<SuperByteBuffer>color(c.colour()).renderInto(ms, vc);
@@ -74,9 +150,6 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
 
                 ms.popPose();
             }
-
-            preview(be, ms, buffer);
-            ms.popPose();
         }
     }
 
@@ -108,7 +181,70 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
         }
     }
 
+    /** A gauge of Electroenergetics, stood as in its electrical panel; f: where the needle is, 0 to 1; most: the end of the scale. */
+    private static void gauge(Placed p, float f, float most, String unit, BlockState s, PoseStack ms, MultiBufferSource buffer, int light) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
+        ms.pushPose();
+        ms.scale(GAUGE, GAUGE, GAUGE);
+        ms.mulPose(Axis.XP.rotationDegrees(90.0F));
+        ms.translate(-0.3125, -0.5, -0.625);
+        CachedBuffers.partial(ETPartials.DESK.get(p.kind), s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+        ms.translate(0.21875, 0.40625, 0.546875);
+        ms.mulPose(Axis.ZP.rotationDegrees(90.0F * Mth.clamp(f, 0.0F, 1.03F)));
+        CachedBuffers.partial(ETPartials.DIAL, s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+        ms.popPose();
+        if (near(ms)) {
+            String end = Math.round(most) + " " + I18n.get("create_engines_transmission.desk.gauge." + unit);
+            text(end, 0.0, 0.83, -2.0, Math.min(0.09, 4.4 / Minecraft.getInstance().font.width(end)), -1, ms, buffer, light);
+        }
+    }
+
+    /** The lever for the motors, of Create Aeronautics or of Create. */
+    private static void lever(DeskBlockEntity be, Placed p, BlockState s, float pt, PoseStack ms, MultiBufferSource buffer, int light) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
+        float t = be.motorControl.lever() / 100.0F;
+        ms.pushPose();
+        ms.scale(LEVER, LEVER, LEVER);
+        ms.translate(-0.5, 0.0, -0.5);
+        CachedBuffers.partial(ETPartials.DESK.get(p.kind), s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+        CachedBuffers.partial(ETPartials.LEVER_LAMP, s)
+            .<SuperByteBuffer>light(light)
+            .<SuperByteBuffer>color((int)Mth.lerp(t, 44.0F, 205.0F) << 16 | (int)Mth.lerp(t, 3.0F, 0.0F) << 8)
+            .renderInto(ms, vc);
+        ms.popPose();
+        move(ms, p.kind, be.motion(p, pt));
+        ms.scale(LEVER, LEVER, LEVER);
+        if (EnginesTransmission.AERONAUTICS) {
+            ms.translate(-0.5, -0.1875, -0.5);
+        } else {
+            // Create's handle leans as at 0, ours is given upright.
+            ms.mulPose(Axis.XP.rotationDegrees(45.0F));
+            ms.translate(-0.5, -0.0625, -0.5);
+        }
+
+        CachedBuffers.partial(ETPartials.DESK_MOVING.get(p.kind), s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+        if (ETPartials.LEVER_BUTTON != null) {
+            CachedBuffers.partial(ETPartials.LEVER_BUTTON, s).<SuperByteBuffer>light(light).renderInto(ms, vc);
+        }
+    }
+
     private static void instrument(DeskBlockEntity be, Placed p, BlockState s, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+        switch (p.kind) {
+            case AMMETER:
+                gauge(p, Mth.lerp(pt, be.prevAmps, be.shownAmps), be.ampScale(), "amps", s, ms, buffer, light);
+                return;
+            case VOLTMETER:
+                gauge(p, Mth.lerp(pt, be.prevVolts, be.shownVolts), be.voltScale(), "volts", s, ms, buffer, light);
+                return;
+            case SPEEDOMETER:
+                gauge(p, be.kmh(pt) / DeskBlockEntity.KMH_SCALE, DeskBlockEntity.KMH_SCALE, "kmh", s, ms, buffer, light);
+                return;
+            case MOTOR_CONTROLLER:
+                lever(be, p, s, pt, ms, buffer, light);
+                return;
+            default:
+        }
+
         ms.pushPose();
         model(ms, p.kind);
         CachedBuffers.partial(ETPartials.DESK.get(p.kind), s).<SuperByteBuffer>light(light).renderInto(ms, buffer.getBuffer(RenderType.cutout()));
@@ -117,14 +253,6 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
             case TACHOMETER:
                 numbers(ms, buffer, light, DeskBlockEntity.RPM_SCALE, 4, "rpm", DARK);
                 needle(ms, buffer, light, overlay, Mth.lerp(pt, be.prevRpm, be.shownRpm) / DeskBlockEntity.RPM_SCALE);
-                break;
-            case AMMETER:
-                numbers(ms, buffer, light, be.ampScale(), 5, "amps", DARK);
-                needle(ms, buffer, light, overlay, Mth.lerp(pt, be.prevAmps, be.shownAmps));
-                break;
-            case SPEEDOMETER:
-                numbers(ms, buffer, light, DeskBlockEntity.KMH_SCALE, 6, "kmh", -1);
-                needle(ms, buffer, light, overlay, be.kmh(pt) / DeskBlockEntity.KMH_SCALE);
                 break;
             case PARKING_BRAKE:
                 if (near(ms)) {
@@ -176,7 +304,11 @@ public class DeskRenderer extends SafeBlockEntityRenderer<DeskBlockEntity> {
     }
 
     private static boolean near(PoseStack ms) {
-        return ms.last().pose().getTranslation(new Vector3f()).lengthSquared() < NUMBERS_SEEN * NUMBERS_SEEN;
+        return within(ms, NUMBERS_SEEN);
+    }
+
+    private static boolean within(PoseStack ms, float blocks) {
+        return ms.last().pose().getTranslation(new Vector3f()).lengthSquared() < blocks * blocks;
     }
 
     /** The needle's angle at this part of the scale: from the lower left round over the top to the lower right. */

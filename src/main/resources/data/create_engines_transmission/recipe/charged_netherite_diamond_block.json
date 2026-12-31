@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "create_engines_transmission:charged_netherite_diamond_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:charged_netherite_diamond_block"
+  }
+}

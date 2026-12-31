@@ -16,7 +16,6 @@ import dev.enginestransmission.lock.LockItem;
 import dev.enginestransmission.registry.ETBlockEntities;
 import dev.enginestransmission.registry.ETBlocks;
 import dev.enginestransmission.registry.ETItems;
-import dev.enginestransmission.registry.ETMenus;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.BlockItem;
@@ -50,9 +49,10 @@ public final class ETClient {
         event.registerBlockEntityRenderer(ETBlockEntities.DRIVER_SEAT.get(), DriverSeatRenderer::new);
         event.registerBlockEntityRenderer(ETBlockEntities.TROLLEY_BASE.get(), TrolleyRenderer::new);
         event.registerBlockEntityRenderer(ETBlockEntities.LINE_FITTING.get(), FittingRenderer::new);
-        event.registerBlockEntityRenderer(ETBlockEntities.WIRE_CLIP.get(), WireClipRenderer::new);
         event.registerBlockEntityRenderer(ETBlockEntities.TROLLEY_DOOR.get(), TrolleyDoorRenderer::new);
-        event.registerBlockEntityRenderer(ETBlockEntities.BREAKER_PANEL.get(), BreakerPanelRenderer::new);
+        event.registerBlockEntityRenderer(ETBlockEntities.POWER_SHAFT.get(), PowerRenderers.Shaft::new);
+        event.registerBlockEntityRenderer(ETBlockEntities.REDUCER.get(), PowerRenderers.Reducer::new);
+        event.registerBlockEntityRenderer(ETBlockEntities.GENERATOR.get(), PowerRenderers.Generator::new);
         if (EnginesTransmission.OFFROAD) {
             MountRenderer.register(event);
         }
@@ -82,11 +82,6 @@ public final class ETClient {
     @SubscribeEvent
     public static void models(ModifyBakingResult event) {
         FittingModel.wrap(event);
-    }
-
-    @SubscribeEvent
-    public static void screens(RegisterMenuScreensEvent event) {
-        event.register(ETMenus.BREAKER_PANEL.get(), BreakerPanelScreen::new);
     }
 
     public static int bandColour(int volts) {

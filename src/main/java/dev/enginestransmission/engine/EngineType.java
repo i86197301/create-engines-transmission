@@ -60,7 +60,12 @@ public enum EngineType {
     BIG_B8(B8),
     BIG_B12(B12),
     BIG_B16(B16),
-    BIG_B24(B24);
+    BIG_B24(B24),
+    INDUSTRIAL_I6(I6, 6),
+    INDUSTRIAL_I8(I8, 8),
+    INDUSTRIAL_V12(V12, 6),
+    INDUSTRIAL_V16(V16, 8),
+    INDUSTRIAL_V20(V20, 10);
 
     public static final int TANK_PER_4_CYL = 2000;
     public static final int MAX_RPM = 256;
@@ -71,7 +76,11 @@ public enum EngineType {
     public final char layout;
     public final int cylinders;
     public final EngineType base;
+    /** Takes several blocks across: the crank in the middle and casings around it. */
     public final boolean big;
+    /** The biggest and slowest ones, 3 blocks wide and 3 tall. Always big too. */
+    public final boolean industrial;
+    private final int bigCells;
     private float[][] cells;
     private float[] terminals;
 
@@ -81,6 +90,8 @@ public enum EngineType {
         this.cylinders = cylinders;
         this.base = null;
         this.big = false;
+        this.industrial = false;
+        this.bigCells = 0;
     }
 
     EngineType(EngineType base) {
@@ -89,6 +100,23 @@ public enum EngineType {
         this.cylinders = base.cylinders;
         this.base = base;
         this.big = true;
+        this.industrial = false;
+        this.bigCells = 2 * base.length();
+    }
+
+    EngineType(EngineType base, int cells) {
+        this.id = "industrial_" + base.id;
+        this.layout = base.layout;
+        this.cylinders = base.cylinders;
+        this.base = base;
+        this.big = true;
+        this.industrial = true;
+        this.bigCells = cells;
+    }
+
+    /** Blocks from the floor to the top. */
+    public int height() {
+        return this.industrial ? 3 : (this.big ? 2 : 1);
     }
 
     public float[][] cellBoxes() {
@@ -108,27 +136,28 @@ public enum EngineType {
     }
 
     public int length() {
-        return this.big ? 2 * this.base.length() : this.cellBoxes().length;
+        return this.big ? this.bigCells : this.cellBoxes().length;
     }
 
     public int rearCell() {
         return this.length() - 1;
     }
 
-    public float cdgScale() {
+    /** How many times 4 cylinders: fuels are given for an engine with 4. */
+    public float cylinderScale() {
         return this.cylinders / 4.0F;
     }
 
     public int maxRpm() {
-        return this.big ? 160 : 256;
+        return this.industrial ? 96 : (this.big ? 160 : 256);
     }
 
     public float powerScale() {
-        return this.cdgScale() * (this.big ? 8.0F : 1.0F);
+        return this.cylinderScale() * (this.industrial ? 24.0F : (this.big ? 8.0F : 1.0F));
     }
 
     public float fuelScale() {
-        return this.cdgScale() * (this.big ? 4.0F : 1.0F);
+        return this.cylinderScale() * (this.industrial ? 10.0F : (this.big ? 4.0F : 1.0F));
     }
 
     public int tankCapacity() {
@@ -140,7 +169,9 @@ public enum EngineType {
     }
 
     public Component title() {
-        return this.big ? Component.translatable("create_engines_transmission.engine.big_title", this.displayName()) : Component.literal(this.displayName());
+        return this.big
+            ? Component.translatable("create_engines_transmission.engine." + (this.industrial ? "industrial_title" : "big_title"), this.displayName())
+            : Component.literal(this.displayName());
     }
 
     public static EngineType byId(String id) {

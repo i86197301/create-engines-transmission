@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s"
+  ],
+  "key": {
+    "s": {
+      "item": "create_engines_transmission:tilted_shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:shaft"
+  }
+}

@@ -11,13 +11,14 @@ import dev.enginestransmission.compat.offroad.MountRenderer;
 import dev.enginestransmission.compat.offroad.SteeredMounts;
 import dev.enginestransmission.desk.DeskPayload;
 import dev.enginestransmission.electric.DevWireCommand;
+import dev.enginestransmission.fuel.Fuels;
 import dev.enginestransmission.registry.ETBlockEntities;
 import dev.enginestransmission.registry.ETBlocks;
 import dev.enginestransmission.registry.ETComponents;
 import dev.enginestransmission.registry.ETCreativeTab;
 import dev.enginestransmission.registry.ETDevices;
 import dev.enginestransmission.registry.ETItems;
-import dev.enginestransmission.registry.ETMenus;
+import dev.enginestransmission.registry.ETRecipes;
 import dev.enginestransmission.seat.DriverSeatBlock;
 import dev.enginestransmission.trolley.TrolleyPayload;
 import dev.enginestransmission.wire.Tension;
@@ -34,6 +35,8 @@ import net.neoforged.neoforge.common.NeoForge;
 public class EnginesTransmission {
     public static final String ID = "create_engines_transmission";
     public static final boolean OFFROAD = ModList.get().isLoaded("offroad");
+    /** Create Aeronautics: its throttle lever and velocity sensor go onto the desk. */
+    public static final boolean AERONAUTICS = ModList.get().isLoaded("simulated");
     /** The commands and the camera for tests: only in a jar built with -Pdev, and only while the mod is being worked on. */
     private static final boolean TOOLS = !FMLEnvironment.production && EnginesTransmission.class.getResource("electric/DevWireCommand.class") != null;
 
@@ -55,11 +58,12 @@ public class EnginesTransmission {
         ETItems.register(modBus);
         ETBlockEntities.register(modBus);
         ETDevices.register(modBus);
-        ETMenus.register(modBus);
+        ETRecipes.register(modBus);
         ThrottleCable.register(modBus);
         PowerWire.register(modBus);
         Tension.register(modBus);
         ETCreativeTab.register(modBus);
+        modBus.addListener(Fuels::register);
         modBus.addListener(DriverSeatBlock::setup);
         modBus.addListener(DeskPayload::register);
         modBus.addListener(TrolleyPayload::register);

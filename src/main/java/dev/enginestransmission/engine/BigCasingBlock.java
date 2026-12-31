@@ -1,6 +1,11 @@
 package dev.enginestransmission.engine;
 
 import com.simibubi.create.AllItems;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.core.Direction.Plane;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+import com.mojang.datafixers.util.Pair;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import dev.enginestransmission.electric.Wiring;
@@ -40,8 +45,10 @@ import org.jetbrains.annotations.Nullable;
 public class BigCasingBlock extends Block implements IBE<BigCasingBlockEntity>, IWrenchable {
     public static final DirectionProperty FACING = EngineBlock.FACING;
     public static final IntegerProperty GX = IntegerProperty.create("gx", 0, 2);
-    public static final IntegerProperty GY = IntegerProperty.create("gy", 0, 1);
+    public static final IntegerProperty GY = IntegerProperty.create("gy", 0, 2);
     public static final IntegerProperty CELL = EngineBlock.CELL;
+
+    private static final Map<Pair<VoxelShape, VoxelShape>, VoxelShape> SHARED = new ConcurrentHashMap<>();
 
     public BigCasingBlock(Properties props) {
         super(props);
@@ -85,9 +92,45 @@ public class BigCasingBlock extends Block implements IBE<BigCasingBlockEntity>, 
 
     private VoxelShape engineShape(BlockState state, BlockGetter level, BlockPos pos) {
         EngineBlock eb = this.crank(level, state, pos);
-        return eb == null
-            ? Shapes.block()
-            : BigEngineShapes.shape(eb.type, state.getValue(FACING), state.getValue(CELL), state.getValue(GX), state.getValue(GY));
+        if (eb == null) {
+            return Shapes.block();
+        }
+
+        BlockPos crank = this.crankPos(state, pos);
+        int turbine = eb.turbine(level, level.getBlockState(crank), crank);
+        VoxelShape own = BigEngineShapes.shape(eb.type, state.getValue(FACING), state.getValue(CELL), state.getValue(GX), state.getValue(GY), turbine);
+        VoxelShape next = state.getValue(GX) == 1 || eb.type.industrial ? Shapes.empty() : neighbourShape(level, pos, this.crankPos(state, pos));
+        return next.isEmpty() ? own : SHARED.computeIfAbsent(Pair.of(own, next), p -> Shapes.or(p.getFirst(), p.getSecond()).optimize());
+    }
+
+    /** What an engine right next to this one has in the same block: two of them stand side by side and share the blocks between them. */
+    private static VoxelShape neighbourShape(BlockGetter level, BlockPos pos, BlockPos ownCrank) {
+        for (Direction d : Plane.HORIZONTAL) {
+            for (int gy = 0; gy < 2; gy++) {
+                BlockPos q = pos.relative(d).below(gy);
+                if (!q.equals(ownCrank) && level.getBlockState(q) instanceof BlockState s && s.getBlock() instanceof EngineBlock eb && eb.type.big && !eb.type.industrial) {
+                    Direction facing = s.getValue(EngineBlock.FACING);
+                    if (facing.getAxis() != d.getAxis()) {
+                        int gx = d.getOpposite() == facing.getCounterClockWise() ? 0 : 2;
+                        VoxelShape shape = BigEngineShapes.shape(eb.type, facing, s.getValue(EngineBlock.CELL), gx, gy);
+                        if (!shape.isEmpty()) {
+                            return shape;
+                        }
+                    }
+                }
+            }
+        }
+
+        return Shapes.empty();
+    }
+
+    /** Whether another engine may have a part of its own in this block: only locomotive diesels leave room at their sides. */
+    static boolean canShare(BlockGetter level, BlockState state, BlockPos pos, VoxelShape theirs) {
+        return state.getBlock() instanceof BigCasingBlock cb
+            && state.getValue(GX) != 1
+            && cb.crank(level, state, pos) instanceof EngineBlock eb
+            && !eb.type.industrial
+            && !Shapes.joinIsNotEmpty(cb.engineShape(state, level, pos), theirs, BooleanOp.AND);
     }
 
     @Override
@@ -111,7 +154,9 @@ public class BigCasingBlock extends Block implements IBE<BigCasingBlockEntity>, 
 
     @Override
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext ctx) {
-        return !(ctx instanceof DirectionalPlaceContext) && isSide(state)
+        return !(ctx instanceof DirectionalPlaceContext)
+                && isSide(state)
+                && !(this.crank(ctx.getLevel(), state, ctx.getClickedPos()) instanceof EngineBlock eb && eb.type.industrial)
             ? ctx.getItemInHand().getItem() instanceof BlockItem item && !(item instanceof EngineItem) && !ctx.replacingClickedOnBlock()
             : false;
     }
@@ -122,7 +167,7 @@ public class BigCasingBlock extends Block implements IBE<BigCasingBlockEntity>, 
             int cell = crank.getValue(EngineBlock.CELL);
 
             for (int gx = 0; gx <= 2; gx += 2) {
-                for (int gy = 0; gy < 2; gy++) {
+                for (int gy = 0; gy < eb.type.height(); gy++) {
                     if (cell != 0 || gx != 0 || gy != 0) {
                         BlockPos p = BigEngineShapes.across(crankPos, facing, gx - 1, gy);
                         if (level.isLoaded(p) && level.getBlockState(p).canBeReplaced()) {
@@ -172,7 +217,10 @@ public class BigCasingBlock extends Block implements IBE<BigCasingBlockEntity>, 
         }
 
         BlockPos crankPos = this.crankPos(state, pos);
-        return EngineBlock.takeOffMount(level, level.getBlockState(crankPos), crankPos, context);
+        InteractionResult r = EngineBlock.takeOffMount(level, level.getBlockState(crankPos), crankPos, context);
+        return r == InteractionResult.PASS && level.getBlockState(crankPos).getBlock() instanceof EngineBlock eb
+            ? eb.removeTurbine(level, level.getBlockState(crankPos), crankPos, context.getPlayer())
+            : r;
     }
 
     @Override

@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "heated",
+ "ingredients": [
+  {
+   "tag": "c:ingots/copper"
+  },
+  {
+   "tag": "c:ingots/gold"
+  },
+  {
+   "tag": "c:ingots/iron"
+  }
+ ],
+ "results": [
+  {
+   "count": 1,
+   "id": "create_engines_transmission:iron_gold_ingot"
+  }
+ ]
+}

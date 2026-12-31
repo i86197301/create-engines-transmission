@@ -1,5 +1,5 @@
 {
- "parent": "create_engines_transmission:block/desk/base",
+ "parent": "create_engines_transmission:block/desk/closed",
  "display": {
   "thirdperson_righthand": {
    "rotation": [

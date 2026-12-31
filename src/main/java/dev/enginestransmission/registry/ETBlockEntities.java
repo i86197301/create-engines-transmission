@@ -1,13 +1,17 @@
 package dev.enginestransmission.registry;
 
+import dev.enginestransmission.power.GeneratorBlockEntity;
+import dev.enginestransmission.power.ReducerBlockEntity;
+import dev.enginestransmission.power.StatorCoilBlockEntity;
+import dev.enginestransmission.power.PowerShaftBlockEntity;
 import dev.enginestransmission.battery.BigAccumulatorBlockEntity;
 import dev.enginestransmission.desk.DeskBlockEntity;
 import dev.enginestransmission.door.TrolleyDoorBlockEntity;
 import dev.enginestransmission.engine.BigCasingBlockEntity;
 import dev.enginestransmission.engine.EngineBlockEntity;
 import dev.enginestransmission.lock.IgnitionLockBlockEntity;
+import dev.enginestransmission.magnet.MagnetizerBlockEntity;
 import dev.enginestransmission.meter.MultiPoleMeterBlockEntity;
-import dev.enginestransmission.panel.BreakerPanelBlockEntity;
 import dev.enginestransmission.seat.DriverSeatBlockEntity;
 import dev.enginestransmission.trolley.FittingBlockEntity;
 import dev.enginestransmission.trolley.LinePartBlockEntity;
@@ -72,9 +76,24 @@ public final class ETBlockEntities {
             )
             .build(null)
     );
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BreakerPanelBlockEntity>> BREAKER_PANEL = TYPES.register(
-        "breaker_panel",
-        () -> Builder.of((pos, state) -> new BreakerPanelBlockEntity(ETBlockEntities.BREAKER_PANEL.get(), pos, state), ETBlocks.BREAKER_PANEL.get()).build(null)
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerShaftBlockEntity>> POWER_SHAFT = TYPES.register(
+        "power_shaft",
+        () -> Builder.of((pos, state) -> new PowerShaftBlockEntity(ETBlockEntities.POWER_SHAFT.get(), pos, state), ETBlocks.POWER_SHAFT.get()).build(null)
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReducerBlockEntity>> REDUCER = TYPES.register(
+        "rotation_reducer",
+        () -> Builder.of((pos, state) -> new ReducerBlockEntity(ETBlockEntities.REDUCER.get(), pos, state), ETBlocks.REDUCER.get()).build(null)
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorBlockEntity>> GENERATOR = TYPES.register(
+        "generator",
+        () -> Builder.of((pos, state) -> new GeneratorBlockEntity(ETBlockEntities.GENERATOR.get(), pos, state), ETBlocks.GENERATOR.get()).build(null)
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MagnetizerBlockEntity>> MAGNETIZER = TYPES.register(
+        "impulse_magnetizer",
+        () -> Builder.of((pos, state) -> new MagnetizerBlockEntity(ETBlockEntities.MAGNETIZER.get(), pos, state), ETBlocks.MAGNETIZER.get()).build(null)
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StatorCoilBlockEntity>> STATOR_COIL = TYPES.register(
+        "stator_coil", () -> Builder.of(StatorCoilBlockEntity::new, ETBlocks.STATOR_COIL.get()).build(null)
     );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BigCasingBlockEntity>> BIG_CASING = TYPES.register(
         "big_engine_casing",

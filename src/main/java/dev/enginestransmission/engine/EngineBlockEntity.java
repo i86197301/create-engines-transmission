@@ -1,14 +1,12 @@
 package dev.enginestransmission.engine;
 
 import dev.enginestransmission.ETConfig;
-import com.jesz.createdieselgenerators.CDGConfig;
-import com.jesz.createdieselgenerators.CDGRegistries;
-import com.jesz.createdieselgenerators.fuel_type.FuelType;
-import com.jesz.createdieselgenerators.fuel_type.FuelType.PerEngineProperties;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import dev.enginestransmission.client.EngineSound;
+import dev.enginestransmission.fuel.EngineFuel;
+import dev.enginestransmission.fuel.Fuels;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -19,7 +17,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.HolderLookup.RegistryLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -62,7 +59,6 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
     private int crankTicks;
     private int offTicks;
     private int stressTicks;
-    private static final float CDG_SPEED = 96.0F;
     private static final int NO_CABLE_DELAY = 20;
     private float throttle = 1.0F;
     private boolean back;
@@ -73,8 +69,10 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
     private long throttleTime = -100L;
     public final EngineMounts mounts = new EngineMounts(this);
     private Fluid cachedFluid;
-    private FuelType cachedType = FuelType.EMPTY;
+    @Nullable
+    private EngineFuel cachedFuel;
     private Object sound;
+    private int turbine;
 
     /** What the desk on the other end of the control cable wants: how much gas and whether to turn backwards. */
     public void setThrottle(float t, boolean back, long time) {
@@ -202,65 +200,46 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
         return same ? "" + first.layout + cyl : group.size() + " x " + cyl + " cyl";
     }
 
-    public FuelType fuelType(Fluid fluid) {
+    /** null = the engine does not burn this. */
+    @Nullable
+    private EngineFuel fuelOf(Fluid fluid) {
         if (this.level == null) {
-            return FuelType.EMPTY;
-        }
-
-        if (fluid != this.cachedFluid) {
-            this.cachedFluid = fluid;
-            this.cachedType = this.level
-                .registryAccess()
-                .lookup(CDGRegistries.FUEL_TYPE)
-                .map(reg -> FuelType.getTypeFor((RegistryLookup<FuelType>)reg, fluid))
-                .orElse(null);
-        }
-
-        return this.cachedType;
-    }
-
-    private boolean isFuel(FluidStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-
-        FuelType t = this.fuelType(stack.getFluid());
-        return t == null || t != FuelType.EMPTY;
-    }
-
-    public boolean hasTurbo() {
-        return this.getBlockState().getValue(EngineBlock.TURBO);
-    }
-
-    private static float turboSpeedMultiplier() {
-        try {
-            return CDGConfig.TURBOCHARGED_ENGINE_MULTIPLIER.get().floatValue();
-        } catch (IllegalStateException notLoaded) {
-            return 2.0F;
-        }
-    }
-
-    private static float turboBurnMultiplier() {
-        try {
-            return CDGConfig.TURBOCHARGED_ENGINE_BURN_RATE_MULTIPLIER.get().floatValue();
-        } catch (IllegalStateException notLoaded) {
-            return 1.0F;
-        }
-    }
-
-    private float fullSpeed(PerEngineProperties fuel) {
-        float rpm = this.engineType().maxRpm() * fuel.speed() / 96.0F * (this.hasTurbo() ? turboSpeedMultiplier() : 1.0F);
-        return Math.min(rpm, AllConfigs.server().kinetics.maxRotationSpeed.get().intValue());
-    }
-
-    private PerEngineProperties fuelProps() {
-        FluidStack fs = this.tank.getFluid();
-        if (fs.isEmpty()) {
             return null;
         }
 
-        FuelType t = this.fuelType(fs.getFluid());
-        return t != null && t != FuelType.EMPTY ? t.modular() : null;
+        if (fluid != this.cachedFluid || this.cachedFuel == null) {
+            this.cachedFluid = fluid;
+            this.cachedFuel = Fuels.of(this.level, fluid);
+        }
+
+        return this.cachedFuel;
+    }
+
+    private boolean isFuel(FluidStack stack) {
+        return !stack.isEmpty() && this.fuelOf(stack.getFluid()) != null;
+    }
+
+    /** 1 to 3, 0 = none. Up to 0.3.1 an engine only knew that it had the turbocharger of Diesel Generators: that one counts as Mk. III now. */
+    public int turbine() {
+        return !this.getBlockState().getValue(EngineBlock.TURBO) ? 0 : (this.turbine == 0 ? Turbines.MOST : this.turbine);
+    }
+
+    void setTurbine(int mk) {
+        this.turbine = mk;
+        this.setChanged();
+        this.sendData();
+    }
+
+    /** An engine turns as fast as Create does, up to its limit, and a turbine changes only its power. The mod's own speed begins behind a reducer. */
+    private float fullSpeed(EngineFuel fuel) {
+        float rpm = this.engineType().maxRpm() * fuel.speed() / 96.0F;
+        return Math.min(rpm, AllConfigs.server().kinetics.maxRotationSpeed.get().intValue());
+    }
+
+    @Nullable
+    private EngineFuel fuelProps() {
+        FluidStack fs = this.tank.getFluid();
+        return fs.isEmpty() ? null : this.fuelOf(fs.getFluid());
     }
 
     private static void shareFuel(List<EngineBlockEntity> group) {
@@ -448,8 +427,8 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
             boolean running = this.getSpeed() != 0.0F;
             float pitch = Math.max(0.6F, Math.min(1.4F, Math.abs(this.getSpeed()) / this.engineType().maxRpm()))
                 * (1.15F - Math.min(this.engineType().cylinders, 24) / 80.0F)
-                * (this.hasTurbo() ? 1.1F : 1.0F)
-                * (this.engineType().big ? 0.75F : 1.0F);
+                * (this.turbine() > 0 ? 1.05F + 0.03F * this.turbine() : 1.0F)
+                * (this.engineType().industrial ? 0.6F : (this.engineType().big ? 0.75F : 1.0F));
             float volume = 0.35F + Math.min(this.engineType().cylinders, 24) / 60.0F + (this.engineType().big ? 0.3F : 0.0F);
             this.sound = EngineSound.tick(this.sound, this.getBlockPos(), running, pitch, volume);
         }
@@ -464,7 +443,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
                 this.sendData();
             }
 
-            PerEngineProperties props = this.fuelProps();
+            EngineFuel props = this.fuelProps();
             if (props != null && !this.tank.isEmpty()) {
                 this.emptyTicks = 0;
                 if (this.tank.getFluidAmount() >= 10) {
@@ -518,11 +497,10 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
                         othersQuiet = false;
                     }
 
-                    PerEngineProperties p = e.fuelProps();
+                    EngineFuel p = e.fuelProps();
                     if (run && e.fueled && p != null) {
-                        float m = e.hasTurbo() ? turboSpeedMultiplier() : 1.0F;
                         speed = speed == 0.0F ? e.fullSpeed(p) : Math.min(speed, e.fullSpeed(p));
-                        capacity += p.strength() * e.engineType().powerScale() * m * m * (float)ETConfig.value(ETConfig.ENGINE_POWER);
+                        capacity += p.strength() * e.engineType().powerScale() * Turbines.factor(e.turbine()) * (float)ETConfig.value(ETConfig.ENGINE_POWER);
                     }
                 }
 
@@ -551,7 +529,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
             if (master.runSpeed != 0.0F && this.fueled && props != null) {
                 this.fuelDebt += props.burn()
                     * this.engineType().fuelScale()
-                    * (this.hasTurbo() ? turboBurnMultiplier() : 1.0F)
+                    * Turbines.fuel(this.turbine())
                     * this.groupThrottle
                     * (float)ETConfig.value(ETConfig.ENGINE_FUEL);
 
@@ -617,6 +595,16 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
                         : Component.translatable("create_engines_transmission.goggles.stopped").withStyle(ChatFormatting.RED)
                 )
         );
+        if (turning) {
+            tooltip.add(
+                Component.literal("    ")
+                    .append(
+                        Component.translatable("create_engines_transmission.goggles.engine_rpm", Math.round(Math.abs(this.getSpeed())))
+                    )
+                    .withStyle(ChatFormatting.AQUA)
+            );
+        }
+
         List<EngineBlockEntity> group = this.group();
         if (group.size() > 1) {
             float total = master(group).runCapacity;
@@ -661,8 +649,19 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
                 )
                 .withStyle(ChatFormatting.GRAY)
         );
-        if (this.hasTurbo()) {
-            tooltip.add(Component.literal("    ").append(Component.translatable("create_engines_transmission.goggles.turbo")).withStyle(ChatFormatting.AQUA));
+        if (this.turbine() > 0) {
+            tooltip.add(
+                Component.literal("    ")
+                    .append(
+                        Component.translatable(
+                            "create_engines_transmission.goggles.turbine",
+                            Turbines.name(this.turbine()),
+                            Turbines.percent(Turbines.factor(this.turbine())),
+                            Turbines.percent(Turbines.fuel(this.turbine()))
+                        )
+                    )
+                    .withStyle(ChatFormatting.AQUA)
+            );
         }
 
         EngineBlockEntity f = this.front();
@@ -687,6 +686,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
         this.mounts.write(tag, clientPacket);
         if (this.isController()) {
             tag.put("Tank", this.tank.writeToNBT(registries, new CompoundTag()));
+            tag.putInt("Turbine", this.turbine);
             tag.putFloat("RunSpeed", this.runSpeed);
             tag.putFloat("RunCapacity", this.runCapacity);
             tag.putFloat("RunBase", this.runBase);
@@ -714,6 +714,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
             this.tank.readFromNBT(registries, tag.getCompound("Tank"));
         }
 
+        this.turbine = tag.getInt("Turbine");
         this.runSpeed = tag.getFloat("RunSpeed");
         this.runCapacity = tag.getFloat("RunCapacity");
         this.runBase = tag.contains("RunBase") ? tag.getFloat("RunBase") : this.runSpeed;

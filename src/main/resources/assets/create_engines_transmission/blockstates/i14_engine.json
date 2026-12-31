@@ -323,49 +323,6 @@
     "model": "create_engines_transmission:block/engine/i14/rear_bridge_4",
     "y": 270
    }
-  },
-  {
-   "when": {
-    "facing": "north",
-    "cell": "4",
-    "turbo": "true"
-   },
-   "apply": {
-    "model": "create_engines_transmission:block/engine/i14/turbo_4"
-   }
-  },
-  {
-   "when": {
-    "facing": "east",
-    "cell": "4",
-    "turbo": "true"
-   },
-   "apply": {
-    "model": "create_engines_transmission:block/engine/i14/turbo_4",
-    "y": 90
-   }
-  },
-  {
-   "when": {
-    "facing": "south",
-    "cell": "4",
-    "turbo": "true"
-   },
-   "apply": {
-    "model": "create_engines_transmission:block/engine/i14/turbo_4",
-    "y": 180
-   }
-  },
-  {
-   "when": {
-    "facing": "west",
-    "cell": "4",
-    "turbo": "true"
-   },
-   "apply": {
-    "model": "create_engines_transmission:block/engine/i14/turbo_4",
-    "y": 270
-   }
   }
  ]
 }

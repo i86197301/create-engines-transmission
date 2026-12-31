@@ -1,0 +1,106 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "inside": "electroenergetics:block/electrical_panel_inside"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    5.65,
+    4.917
+   ],
+   "to": [
+    16,
+    5.75,
+    12.583
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      1,
+      2,
+      7,
+      5.8
+     ],
+     "texture": "#inside"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5.75,
+    4.817
+   ],
+   "to": [
+    16,
+    9,
+    4.917
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "south": {
+     "uv": [
+      13.5,
+      1,
+      16,
+      7
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5.75,
+    12.583
+   ],
+   "to": [
+    16,
+    9,
+    12.683
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      1,
+      16,
+      7
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "values": {
+  "#c:diesel": {
+   "speed": 96,
+   "strength": 8192,
+   "burn_rate": 0.05
+  },
+  "#c:biodiesel": {
+   "speed": 96,
+   "strength": 6144,
+   "burn_rate": 0.05
+  },
+  "#c:gasoline": {
+   "speed": 96,
+   "strength": 6144,
+   "burn_rate": 0.05
+  },
+  "#c:ethanol": {
+   "speed": 96,
+   "strength": 3072,
+   "burn_rate": 0.05
+  },
+  "#c:plantoil": {
+   "speed": 74,
+   "strength": 2560,
+   "burn_rate": 0.05
+  },
+  "#c:kerosene": {
+   "speed": 96,
+   "strength": 6144,
+   "burn_rate": 0.04
+  },
+  "#create_engines_transmission:fuel_oil": {
+   "speed": 96,
+   "strength": 8192,
+   "burn_rate": 0.0833
+  },
+  "#create_engines_transmission:crude_fuel": {
+   "speed": 96,
+   "strength": 8192,
+   "burn_rate": 0.25
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "textures": {
+  "particle": "create:block/andesite_casing",
+  "inside": "electroenergetics:block/electrical_panel_inside"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    5.65,
+    4.917
+   ],
+   "to": [
+    14,
+    5.75,
+    12.583
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      1,
+      2,
+      7,
+      5.8
+     ],
+     "texture": "#inside"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    5.75,
+    4.817
+   ],
+   "to": [
+    14,
+    9,
+    4.917
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "south": {
+     "uv": [
+      13.5,
+      1,
+      16,
+      7
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    5.75,
+    12.583
+   ],
+   "to": [
+    14,
+    9,
+    12.683
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      1,
+      16,
+      7
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    1.9,
+    5.75,
+    4.917
+   ],
+   "to": [
+    2,
+    9,
+    12.583
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      8.5,
+      8,
+      11,
+      12
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    5.75,
+    4.917
+   ],
+   "to": [
+    14.1,
+    9,
+    12.583
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9,
+     3
+    ]
+   },
+   "faces": {
+    "west": {
+     "uv": [
+      8.5,
+      8,
+      11,
+      12
+     ],
+     "texture": "#inside",
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

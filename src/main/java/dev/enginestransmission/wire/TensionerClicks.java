@@ -26,7 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.Nullable;
 
-/** A click on a wire with a tensioner in the hand. With Ctrl held the whole line gets them, one a span. */
+/** A click on a wire with a tensioner in the hand. With Ctrl held the whole line gets them, as many on each span as it needs. */
 public class TensionerClicks extends WireInteractionBehaviour {
     /** Spans done at one click with Ctrl, at most. */
     private static final int LINE = 64;
@@ -47,9 +47,9 @@ public class TensionerClicks extends WireInteractionBehaviour {
 
     @Nullable
     private static String problem(WireData data) {
-        if (WireRun.isTaut(data.length) || Tension.has(data, true)) {
+        if (Tension.has(data, true)) {
             return "already";
-        } else if (Tension.has(data, false)) {
+        } else if (Tension.count(data) >= Tension.need(data)) {
             return "has";
         } else {
             return data.wireType().getSag() == 0.0F ? "straight" : null;
@@ -64,28 +64,45 @@ public class TensionerClicks extends WireInteractionBehaviour {
             WireData data = sd.getConnectionData(clicked);
             if (data != null) {
                 String said = problem(data);
+                boolean all = PixelSnap.on(player);
                 int done = 0;
-                for (InWorldNodeConnection wire : PixelSnap.on(player) ? line(sd, clicked) : List.of(clicked)) {
+                int spans = 0;
+                int more = 0;
+                for (InWorldNodeConnection wire : all ? line(sd, clicked) : List.of(clicked)) {
+                    int before = done;
                     WireData d = sd.getConnectionData(wire);
-                    if (!stack.isEmpty() && d != null && problem(d) == null) {
-                        if (Tension.put(sd, sl, wire, d, Tension.TENSIONER.get(), wire.equals(clicked) ? point.point() : 0.5F)) {
-                            done++;
-                            if (!player.getAbilities().instabuild) {
-                                stack.shrink(1);
-                            }
-                        } else if (said == null) {
-                            said = "no_place";
+                    while (d != null && problem(d) == null && !stack.isEmpty() && (all || done == 0)) {
+                        if (!Tension.put(sd, sl, wire, d, Tension.TENSIONER.get(), all ? Tension.next(d) : point.point())) {
+                            said = said == null ? "no_place" : said;
+                            break;
                         }
+
+                        done++;
+                        if (!player.getAbilities().instabuild) {
+                            stack.shrink(1);
+                        }
+
+                        d = sd.getConnectionData(wire);
                     }
+
+                    spans += done > before ? 1 : 0;
+                    more += d != null && problem(d) == null ? Tension.need(d) - Tension.count(d) : 0;
                 }
 
                 if (done > 0) {
-                    said = done > 1 ? "done_many" : "done";
+                    WireData now = sd.getConnectionData(clicked);
+                    String key = "create_engines_transmission.tension.";
+                    player.displayClientMessage(
+                        !all && now != null
+                            ? Component.translatable(key + "done", Tension.count(now), Tension.need(now))
+                            : (more > 0 ? Component.translatable(key + "done_more", spans, more) : Component.translatable(key + "done_many", spans)),
+                        true
+                    );
                     AllSoundEvents.WRENCH_ROTATE
                         .playOnServer(level, BlockPos.containing(Tension.at(sl, point.node1()).lerp(Tension.at(sl, point.node2()), point.point())));
+                } else {
+                    player.displayClientMessage(Component.translatable("create_engines_transmission.tension." + said), true);
                 }
-
-                player.displayClientMessage(Component.translatable("create_engines_transmission.tension." + said, done), true);
             }
         }
     }

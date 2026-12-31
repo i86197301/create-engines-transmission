@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iwi",
+    "sRs",
+    "iPi"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/iron"
+    },
+    "w": {
+      "item": "electroenergetics:copper_wire_spool"
+    },
+    "s": {
+      "item": "electroenergetics:stator"
+    },
+    "R": {
+      "item": "electroenergetics:alternator_rotor"
+    },
+    "P": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_engines_transmission:generator"
+  }
+}

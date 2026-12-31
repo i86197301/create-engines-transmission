@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "create_engines_transmission:block/power/impulse_magnetizer"
+  },
+  "facing=east": {
+   "model": "create_engines_transmission:block/power/impulse_magnetizer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "create_engines_transmission:block/power/impulse_magnetizer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "create_engines_transmission:block/power/impulse_magnetizer",
+   "y": 270
+  }
+ }
+}

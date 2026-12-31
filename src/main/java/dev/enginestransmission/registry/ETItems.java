@@ -1,5 +1,10 @@
 package dev.enginestransmission.registry;
 
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import dev.enginestransmission.EnginesTransmission;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import dev.enginestransmission.battery.BigAccumulatorBlock;
 import dev.enginestransmission.battery.BigAccumulatorItem;
 import dev.enginestransmission.battery.SmallAccumulatorItem;
@@ -11,6 +16,7 @@ import dev.enginestransmission.desk.ReverserItem;
 import dev.enginestransmission.door.TrolleyDoorItem;
 import dev.enginestransmission.engine.EngineItem;
 import dev.enginestransmission.engine.EngineType;
+import dev.enginestransmission.guide.GuideItem;
 import dev.enginestransmission.lock.HintItem;
 import dev.enginestransmission.lock.LockItem;
 import dev.enginestransmission.meter.MultiPoleMeterBlock;
@@ -50,9 +56,6 @@ public final class ETItems {
     public static final DeferredItem<Item> KEY = ITEMS.register(
         "ignition_key", () -> new HintItem(new Properties(), "create_engines_transmission.lock.key_hint")
     );
-    public static final DeferredItem<Item> START_BUTTON = ITEMS.register(
-        "start_button", () -> new HintItem(new Properties(), "create_engines_transmission.engine.button_hint")
-    );
     public static final DeferredItem<Item> REVERSER_KEY = ITEMS.register(
         "reverser_key", () -> new HintItem(new Properties(), "create_engines_transmission.desk.reverser.key_hint")
     );
@@ -87,21 +90,74 @@ public final class ETItems {
     public static final List<DeferredItem<BlockItem>> LINE_SWITCHES = new ArrayList<>();
     /** Sections that add 1, 2 and 3 blocks to a pole. */
     public static final List<DeferredItem<PoleSectionItem>> POLE_SECTIONS = new ArrayList<>();
+    public static final DeferredItem<GuideItem> GUIDE = ITEMS.register("guide_book", () -> new GuideItem(new Properties().stacksTo(1)));
+    /** Mk. I, II and III. */
+    public static final List<DeferredItem<Item>> TURBINES = new ArrayList<>();
+    public static final List<DeferredItem<Item>> MAGNETS = new ArrayList<>();
+    /** What can be wound around a stator, one by one. */
+    public static final TagKey<Item> STATOR_WIRES = TagKey.create(Registries.ITEM, EnginesTransmission.rl("stator_wires"));
+    public static final DeferredItem<BlockItem> REDUCER = ITEMS.registerSimpleBlockItem("rotation_reducer", ETBlocks.REDUCER);
+    public static final DeferredItem<BlockItem> GENERATOR = ITEMS.registerSimpleBlockItem("generator", ETBlocks.GENERATOR);
+    public static final DeferredItem<BlockItem> TILTED_SHAFT = ITEMS.registerSimpleBlockItem("tilted_shaft", ETBlocks.TILTED_SHAFT);
+    /** Clicked on a depot or a belt it goes two blocks above, as the machines of Create do. */
+    public static final DeferredItem<BlockItem> MAGNETIZER = ITEMS.register(
+        "impulse_magnetizer", () -> new AssemblyOperatorBlockItem(ETBlocks.MAGNETIZER.get(), new Properties())
+    );
+    /** Alloys for magnets: as they come from the mixer, magnetized, and nine of those in a block. */
+    public static final DeferredItem<Item> IRON_GOLD_INGOT = ITEMS.register(
+        "iron_gold_ingot", () -> new HintItem(new Properties(), "create_engines_transmission.alloy.hint1")
+    );
+    public static final DeferredItem<Item> CHARGED_IRON_GOLD_INGOT = ITEMS.registerSimpleItem("charged_iron_gold_ingot");
+    public static final DeferredItem<BlockItem> CHARGED_IRON_GOLD_BLOCK = ITEMS.registerSimpleBlockItem(ETBlocks.CHARGED_IRON_GOLD_BLOCK);
+    public static final DeferredItem<Item> NETHERITE_DIAMOND_INGOT = ITEMS.register(
+        "netherite_diamond_ingot", () -> new HintItem(new Properties().fireResistant(), "create_engines_transmission.alloy.hint2")
+    );
+    public static final DeferredItem<Item> CHARGED_NETHERITE_DIAMOND_INGOT = ITEMS.registerSimpleItem(
+        "charged_netherite_diamond_ingot", new Properties().fireResistant()
+    );
+    public static final DeferredItem<BlockItem> CHARGED_NETHERITE_DIAMOND_BLOCK = ITEMS.registerSimpleBlockItem(
+        ETBlocks.CHARGED_NETHERITE_DIAMOND_BLOCK, new Properties().fireResistant()
+    );
     public static final DeferredItem<GraphiteInsertItem> GRAPHITE_INSERT;
     public static final DeferredItem<TrolleyRopeItem> TROLLEY_ROPE;
     public static final List<DeferredItem<BigAccumulatorItem>> ACCUMULATORS;
-    public static final DeferredItem<BlockItem> BREAKER_PANEL;
     public static final List<DeferredItem<MultiPoleMeterItem>> METERS;
     public static final List<DeferredItem<SmallAccumulatorItem>> SMALL_ACCUMULATORS;
 
     private ETItems() {
     }
 
+    /** What was made of this item of ours is that item now. */
+    private static void become(String ours, String mod, String name) {
+        ITEMS.addAlias(EnginesTransmission.rl(ours), ResourceLocation.fromNamespaceAndPath(mod, name));
+    }
+
     public static void register(IEventBus bus) {
+        // The first builds of 0.4.0 had a shaft of their own and a terminal instead of the brushes.
+        become("power_shaft", "create", "shaft");
+        become("stator_terminal", "electroenergetics", "alternator_brushes");
+        // Instruments of our own that gave way to those of other mods.
+        become("ammeter", "electroenergetics", "ammeter");
+        become("door_button", "electroenergetics", "momentary_switch");
+        become("breaker_panel", "electroenergetics", "electrical_panel");
+        become("start_button", "minecraft", "stone_button");
+        if (EnginesTransmission.AERONAUTICS) {
+            become("speedometer", "simulated", "velocity_sensor");
+            become("motor_controller", "simulated", "throttle_lever");
+        } else {
+            become("motor_controller", "create", "analog_lever");
+        }
+
         ITEMS.register(bus);
     }
 
     static {
+        for (int mk = 1; mk <= 3; mk++) {
+            int n = mk;
+            TURBINES.add(ITEMS.register("turbine_mk" + n, () -> new HintItem(new Properties(), "create_engines_transmission.turbine.hint" + n)));
+            MAGNETS.add(ITEMS.register("magnet_mk" + n, () -> new HintItem(new Properties(), "create_engines_transmission.magnet.hint" + n)));
+        }
+
         for (DeferredBlock<CurveBlock> b : ETBlocks.LINE_CURVES.values()) {
             LINE_CURVES.add(ITEMS.register(b.getId().getPath(), () -> new FittingItem(b.get(), new Properties())));
         }
@@ -118,7 +174,6 @@ public final class ETItems {
         GRAPHITE_INSERT = ITEMS.register("graphite_insert", () -> new GraphiteInsertItem(new Properties()));
         TROLLEY_ROPE = ITEMS.register("trolley_rope", () -> new TrolleyRopeItem(new Properties()));
         ACCUMULATORS = new ArrayList<>();
-        BREAKER_PANEL = ITEMS.registerSimpleBlockItem("breaker_panel", ETBlocks.BREAKER_PANEL);
         METERS = new ArrayList<>();
 
         for (DeferredBlock<MultiPoleMeterBlock> b : ETBlocks.METERS.values()) {
@@ -140,11 +195,10 @@ public final class ETItems {
         for (DeskBlock.Instrument i : DeskBlock.Instrument.values()) {
             if (i == DeskBlock.Instrument.LOCK) {
                 INSTRUMENTS.put(i, IGNITION_LOCK);
-            } else if (!i.isSwitch()) {
+            } else if (!i.isSwitch() && !i.borrowed()) {
                 String name = switch (i) {
                     case THROTTLE -> "throttle_lever";
                     case TACHOMETER -> "tachometer";
-                    case AMMETER -> "ammeter";
                     default -> i.id();
                 };
                 INSTRUMENTS.put(

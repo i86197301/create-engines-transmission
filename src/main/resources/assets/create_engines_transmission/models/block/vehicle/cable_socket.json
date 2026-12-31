@@ -1,0 +1,127 @@
+{
+ "textures": {
+  "particle": "create_engines_transmission:block/vehicle/frame",
+  "frame": "create_engines_transmission:block/vehicle/frame",
+  "hole": "create_engines_transmission:block/vehicle/rubber"
+ },
+ "elements": [
+  {
+   "from": [
+    7.3,
+    7.3,
+    16
+   ],
+   "to": [
+    8.7,
+    8.7,
+    16.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4,
+      4,
+      5.4,
+      5.4
+     ],
+     "texture": "#frame"
+    },
+    "west": {
+     "uv": [
+      4,
+      4,
+      4.2,
+      5.4
+     ],
+     "texture": "#frame"
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      4.2,
+      5.4
+     ],
+     "texture": "#frame"
+    },
+    "up": {
+     "uv": [
+      4,
+      4,
+      5.4,
+      4.2
+     ],
+     "texture": "#frame"
+    },
+    "down": {
+     "uv": [
+      4,
+      4,
+      5.4,
+      4.2
+     ],
+     "texture": "#frame"
+    }
+   }
+  },
+  {
+   "from": [
+    7.6,
+    7.6,
+    16.2
+   ],
+   "to": [
+    8.4,
+    8.4,
+    16.35
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4,
+      4,
+      4.8,
+      4.8
+     ],
+     "texture": "#hole"
+    },
+    "west": {
+     "uv": [
+      4,
+      4,
+      4.15,
+      4.8
+     ],
+     "texture": "#hole"
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      4.15,
+      4.8
+     ],
+     "texture": "#hole"
+    },
+    "up": {
+     "uv": [
+      4,
+      4,
+      4.8,
+      4.15
+     ],
+     "texture": "#hole"
+    },
+    "down": {
+     "uv": [
+      4,
+      4,
+      4.8,
+      4.15
+     ],
+     "texture": "#hole"
+    }
+   }
+  }
+ ]
+}

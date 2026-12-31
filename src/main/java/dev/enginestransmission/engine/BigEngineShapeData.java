@@ -35,6 +35,9 @@ public final class BigEngineShapeData {
             case "big_b12" -> new float[]{-6.1F, 2.3F, 4.0F, -6.1F, 2.3F, 9.0F, -6.1F, 2.3F, 6.5F, -5.7F, 2.3F, 12.75F, -5.7F, 2.3F, 14.75F, 7.0F, 22.5F, 2.0F};
             case "big_b16" -> new float[]{-6.1F, 2.3F, 4.0F, -6.1F, 2.3F, 9.0F, -6.1F, 2.3F, 6.5F, -5.7F, 2.3F, 12.75F, -5.7F, 2.3F, 14.75F, 7.0F, 22.5F, 2.0F};
             case "big_b24" -> new float[]{-6.1F, 2.3F, 4.0F, -6.1F, 2.3F, 9.0F, -6.1F, 2.3F, 6.5F, -5.7F, 2.3F, 12.75F, -5.7F, 2.3F, 14.75F, 7.0F, 22.5F, 2.0F};
+            case "industrial_i6", "industrial_i8", "industrial_v12", "industrial_v16", "industrial_v20" -> new float[]{
+                -12.0F, 11.5F, 3.0F, -12.0F, 11.5F, 8.0F, -12.0F, 11.5F, 5.5F, -12.0F, 11.5F, 11.0F, -12.0F, 11.5F, 13.5F, 8.0F, 27.5F, 0.8F
+            };
             default -> throw new IllegalArgumentException(id);
         };
     }

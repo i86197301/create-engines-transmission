@@ -1,0 +1,10 @@
+{
+ "loader": "neoforge:obj",
+ "model": "create_engines_transmission:models/block/engine/industrial_v/front.obj",
+ "automatic_culling": false,
+ "emissive_ambient": false,
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create:block/industrial_iron_block"
+ }
+}

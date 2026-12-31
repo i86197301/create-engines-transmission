@@ -1,12 +1,12 @@
 {
   "parent": "create_engines_transmission:guide/desk",
   "criteria": {
-    "has_motor_controller": {
+    "has_motor_lever": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "create_engines_transmission:motor_controller"
+            "items": "#create_engines_transmission:motor_lever"
           }
         ]
       }
@@ -25,7 +25,7 @@
   "display": {
     "icon": {
       "count": 1,
-      "id": "create_engines_transmission:motor_controller"
+      "id": "create_engines_transmission:reverser"
     },
     "title": {
       "translate": "advancements.create_engines_transmission.traction.title"

@@ -1,0 +1,100 @@
+newmtl iron
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/industrial_iron_block
+newmtl brass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/brass_block
+newmtl axis
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/axis
+newmtl axis_top
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/axis_top
+newmtl casing
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/railway_casing
+newmtl gear_brass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/brass_gearbox
+newmtl gear_andesite
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create:block/gearbox
+newmtl red
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/red_concrete
+newmtl blue
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/blue_concrete
+newmtl yellow
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/yellow_concrete
+newmtl gray
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/gray_concrete
+newmtl gold
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/gold_block
+newmtl netherite
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/netherite_block
+newmtl diamond
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/diamond_block
+newmtl paint
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/cyan_terracotta
+newmtl magnet
+Ka 0 0 0
+Kd 1 1 1
+map_Kd minecraft:block/black_concrete
+newmtl winding
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/power/winding
+newmtl steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/steel
+newmtl cast
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/cast
+newmtl copper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/copper
+newmtl coil
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/coil
+newmtl laminate
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/laminate
+newmtl dark
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/dark
+newmtl black
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/black
+newmtl white
+Ka 0 0 0
+Kd 1 1 1
+map_Kd create_engines_transmission:block/overhead/white

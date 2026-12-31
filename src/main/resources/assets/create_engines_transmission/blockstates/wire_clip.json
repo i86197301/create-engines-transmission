@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "create_engines_transmission:block/wire_clip/clip"
+   "model": "create_engines_transmission:block/power/empty"
   }
  }
 }

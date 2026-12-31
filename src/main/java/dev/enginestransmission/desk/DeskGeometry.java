@@ -22,7 +22,6 @@ public final class DeskGeometry {
     public static final double PANEL_DEGREES = -22.5;
     private static final double COS = Math.cos(Math.toRadians(22.5));
     private static final double SIN = Math.sin(Math.toRadians(22.5));
-    static final double BACK_Z = 16.0;
     private static final double[][] BODY = new double[][]{
         {0.0, 0.0, 2.0, 16.0, 2.0, 16.0}, {0.0, 2.0, 3.0, 16.0, 9.0, 16.0}, {0.0, 9.0, 13.55, 16.0, 13.4, 16.0}
     };

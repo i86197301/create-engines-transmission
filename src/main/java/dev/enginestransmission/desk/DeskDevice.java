@@ -2,6 +2,7 @@ package dev.enginestransmission.desk;
 
 import com.george_vi.electroenergetics.devices.device.DevicesSavedData;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
+import com.george_vi.electroenergetics.foundation.RMSHolder;
 import com.george_vi.electroenergetics.foundation.device.SimpleElectricalDevice;
 import com.george_vi.electroenergetics.simulation.BridgeCollector;
 import com.george_vi.electroenergetics.simulation.SimulationResults;
@@ -16,6 +17,8 @@ public class DeskDevice extends SimpleElectricalDevice {
     private static final double TACHO_POWER = 5.0;
     private static final double TACHO_MIN_V = 6.0;
     private double tachoR = 100.0;
+    /** The voltmeter shows the last two ticks together, as the one it is made of. */
+    private final RMSHolder volts = new RMSHolder(2);
 
     public DeskDevice(Level level, BlockPos pos, DevicesSavedData sd, SimulatedDeviceType<?> type) {
         super(level, pos, sd, type);
@@ -46,6 +49,10 @@ public class DeskDevice extends SimpleElectricalDevice {
                 }
 
                 for (Placed p : be.items()) {
+                    if (p.kind == DeskBlock.Instrument.VOLTMETER) {
+                        var9.resistor(p.contact(0), p.contact(1), 1000000.0);
+                    }
+
                     for (int k = 0; k < p.kind.poles; k++) {
                         double r = p.poles[k].resistance();
                         if (r < 1.0E10) {
@@ -75,6 +82,11 @@ public class DeskDevice extends SimpleElectricalDevice {
             }
 
             for (Placed p : be.items()) {
+                if (p.kind == DeskBlock.Instrument.VOLTMETER) {
+                    this.volts.add(results.getVoltageAt(this.pos, p.contact(0), p.contact(1)));
+                    be.setVolts(this.volts.get());
+                }
+
                 for (int k = 0; k < p.kind.poles; k++) {
                     p.poles[k].isClosed = p.closed;
                     p.poles[k]
