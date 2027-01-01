@@ -16,6 +16,10 @@ public final class GeneratorMath {
     public static final int TOP_RPM = 256 * TurningBlockEntity.PER_CREATE;
     /** The generator that is one block, without a magnet and wires of its own, watts. */
     public static final double BLOCK_WATTS = 8000.0;
+    /** How many times stronger the generator block gets with every next grade of magnets. */
+    public static final double BLOCK_STEP = 2.5;
+    /** What one magnet gives for one turn a minute, volts: Mk. I, II and III. */
+    private static final double[] MAGNET_VOLTS = new double[]{0.05, 0.16, 0.5};
     public static final int[] VOLTS = new int[]{24, 48, 96, 192, 384, 600, 768, 1536, 3000};
 
     private GeneratorMath() {
@@ -36,14 +40,14 @@ public final class GeneratorMath {
     }
 
     /**
-     * What the magnets on a shaft give for one turn a minute, volts. Each adds its own: Mk. I 0.125, Mk. II 0.25, Mk. III 0.5. So eight Mk. III
+     * What the magnets on a shaft give for one turn a minute, volts. Each adds its own: Mk. I 0.05, Mk. II 0.16, Mk. III 0.5. So eight Mk. III
      * give 4, which is 61440 V at the top speed.
      */
     public static double voltsPerTurn(int[] grades) {
         double volts = 0.0;
 
         for (int mk : grades) {
-            volts += 0.125 * (1 << mk - 1);
+            volts += MAGNET_VOLTS[Math.clamp(mk, 1, 3) - 1];
         }
 
         return volts;
@@ -63,9 +67,9 @@ public final class GeneratorMath {
         return Math.abs(x - Math.rint(x)) < 0.05 ? String.valueOf(Math.round(x)) : String.format("%.1f", x);
     }
 
-    /** 8 kW bare, twice as much with every next magnet, and up to twice as much again with wires. */
+    /** 8 kW bare, two and a half times as much with every next grade of magnets, and up to twice as much again with wires. */
     public static double block(int mk, int wires, double rpm) {
-        return BLOCK_WATTS * rpm / RATED_RPM * (1 << mk) * (1.0 + (double)wires / MOST_WIRES) * ETConfig.value(ETConfig.GENERATOR_POWER);
+        return BLOCK_WATTS * rpm / RATED_RPM * Math.pow(BLOCK_STEP, mk) * (1.0 + (double)wires / MOST_WIRES) * ETConfig.value(ETConfig.GENERATOR_POWER);
     }
 
     /** Stress units for one watt: the same as for the alternators of Electroenergetics. */

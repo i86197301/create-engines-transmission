@@ -777,7 +777,7 @@ def of_create(name, kind, ingredients, count, heat):
         'type': 'create:' + kind, 'heat_requirement': heat, 'ingredients': [{'tag': i} for i in ingredients], 'results': [{'count': count, 'id': f'{MOD}:{name}'}]})
 
 
-def alloy(name, colors, parts, heat, joules):
+def alloy(name, colors, parts, heat, joules, count=1):
     """The ingot out of the mixer, the same one magnetized, and a block of nine of those."""
     raw, charged, block = f'{name}_ingot', f'charged_{name}_ingot', f'charged_{name}_block'
     ingot(raw, colors, False)
@@ -789,7 +789,7 @@ def alloy(name, colors, parts, heat, joules):
     dump(os.path.join(A, 'models', 'item', block + '.json'), {'parent': f'{MOD}:block/alloy/{block}'})
     dump(os.path.join(A, 'blockstates', block + '.json'), {'variants': {'': model('alloy/' + block)}})
     drops_itself(block)
-    of_create(raw, 'mixing', parts, 1, heat)
+    of_create(raw, 'mixing', parts, count, heat)
     dump(os.path.join(D, 'recipe', charged + '.json'), {
         'type': f'{MOD}:magnetizing', 'ingredient': {'item': f'{MOD}:{raw}'}, 'result': {'id': f'{MOD}:{charged}'}, 'energy': joules})
     recipe(block, ['CCC'] * 3, {'C': f'{MOD}:{charged}'})
@@ -833,6 +833,7 @@ def lang(code, names):
     for gone in ('create_engines_transmission.engine.big_turbo', 'create_engines_transmission.power_shaft.other_magnet', 'create_engines_transmission.goggles.turbo', 'block.create_engines_transmission.stator_terminal',
                  'create_engines_transmission.generator.own_volts', 'create_engines_transmission.goggles.terminals', 'create_engines_transmission.goggles.no_stator',
                  'create_engines_transmission.configuration.wireAmps', 'create_engines_transmission.configuration.wireAmps.tooltip',
+                 'create_engines_transmission.configuration.wireAmpsPerBlock', 'create_engines_transmission.configuration.wireAmpsPerBlock.tooltip',
                  'create_engines_transmission.goggles.no_rotor', 'create_engines_transmission.goggles.stator', 'create_engines_transmission.goggles.stator_turns'):
         j.pop(gone, None)
     j.update(names)
@@ -917,7 +918,7 @@ def main():
         dump(os.path.join(A, 'blockstates', f'industrial_{name}_engine.json'), {'multipart': parts})
         scaled(whole, 16 / (16 * cells), (8, 19, 8 * cells)).save(f'item/industrial_{name}_engine', gui=.95, particle='iron')
         # The industrial engine is built up from the locomotive diesel with as many cylinders.
-        recipe(f'industrial_{name}_engine', ['BSB', 'SXS', 'BSB'], {'B': '#c:storage_blocks/brass', 'S': 'create:sturdy_sheet', 'X': f'{MOD}:big_{name}_engine'})
+        recipe(f'industrial_{name}_engine', ['BPB', 'SXS', 'BPB'], {'B': '#c:storage_blocks/brass', 'P': 'create:precision_mechanism', 'S': 'create:sturdy_sheet', 'X': f'{MOD}:big_{name}_engine'})
     industrial_shapes()
     turbine_places()
 
@@ -934,10 +935,10 @@ def main():
     recipe('turbine_mk2', ['gAg', 'AXA', 'gAg'], {'g': '#c:plates/gold', 'A': f'{MOD}:iron_gold_ingot', 'X': f'{MOD}:turbine_mk1'})
     recipe('turbine_mk3', ['SAS', 'PXP', 'SAS'], {'S': 'create:sturdy_sheet', 'A': f'{MOD}:netherite_diamond_ingot', 'P': 'create:precision_mechanism', 'X': f'{MOD}:turbine_mk2'})
     recipe('magnet_mk1', ['iMi', 'M M', 'iMi'], {'i': '#c:plates/iron', 'M': 'electroenergetics:magnet'}, 2)
-    recipe('magnet_mk2', ['bAb', 'CXC', 'bAb'], {'b': '#c:plates/brass', 'A': f'{MOD}:iron_gold_ingot', 'C': f'{MOD}:charged_iron_gold_block', 'X': f'{MOD}:magnet_mk1'})
-    recipe('magnet_mk3', ['SAS', 'CXC', 'SAS'], {'S': 'create:sturdy_sheet', 'A': f'{MOD}:netherite_diamond_ingot', 'C': f'{MOD}:charged_netherite_diamond_block', 'X': f'{MOD}:magnet_mk2'})
+    recipe('magnet_mk2', ['bAb', 'CXC', 'bAb'], {'b': '#c:plates/brass', 'A': f'{MOD}:iron_gold_ingot', 'C': f'{MOD}:charged_iron_gold_block', 'X': f'{MOD}:magnet_mk1'}, 2)
+    recipe('magnet_mk3', ['SAS', 'CXC', 'SAS'], {'S': 'create:sturdy_sheet', 'A': f'{MOD}:netherite_diamond_ingot', 'C': f'{MOD}:charged_netherite_diamond_block', 'X': f'{MOD}:magnet_mk2'}, 2)
     alloy('iron_gold', IRON_GOLD, ['c:ingots/copper', 'c:ingots/gold', 'c:ingots/iron'], 'heated', 20000)
-    alloy('netherite_diamond', NETHERITE_DIAMOND, ['c:ingots/netherite', 'c:ingots/gold', 'c:gems/diamond'], 'superheated', 200000)
+    alloy('netherite_diamond', NETHERITE_DIAMOND, ['c:ingots/netherite'] + ['c:ingots/gold'] * 2 + ['c:gems/diamond'] * 2, 'superheated', 200000, 3)
     magnetizer().save(P + 'magnetizer_antenna')
     magnetizer_models()
     dump(os.path.join(A, 'blockstates', 'impulse_magnetizer.json'), {'variants': {f'facing={f}': model('power/impulse_magnetizer', y=y) for f, y in ways.items()}})
@@ -973,8 +974,8 @@ def main():
         K + 'turbine.hint1': 'Одна турбіна на будь-який двигун: +12,5%% потужності, +5%% палива',
         K + 'turbine.hint2': 'Дві турбіни на будь-який двигун: +25%% потужності, +10%% палива',
         K + 'turbine.hint3': 'Чотири турбіни на будь-який двигун: +50%% потужності, +20%% палива',
-        K + 'magnet.hint1': 'По одному на вал Create, до 8, можна разом з іншими рівнями. Кожен дає 0,125 В за оберт на хвилину. У блок генератора 8 одразу',
-        K + 'magnet.hint2': 'По одному на вал Create, до 8, можна разом з іншими рівнями. Кожен дає 0,25 В за оберт на хвилину. У блок генератора 8 одразу',
+        K + 'magnet.hint1': 'По одному на вал Create, до 8, можна разом з іншими рівнями. Кожен дає 0,05 В за оберт на хвилину. У блок генератора 8 одразу',
+        K + 'magnet.hint2': 'По одному на вал Create, до 8, можна разом з іншими рівнями. Кожен дає 0,16 В за оберт на хвилину. У блок генератора 8 одразу',
         K + 'magnet.hint3': 'По одному на вал Create, до 8, можна разом з іншими рівнями. Кожен дає 0,5 В за оберт на хвилину. У блок генератора 8 одразу',
         K + 'power_shaft.is_stator': 'Це котушка статора: магніти кладуть на вал ротора',
         K + 'power_shaft.is_rotor': 'Це ротор: на ньому магніти. Зніми їх ключем',
@@ -1017,8 +1018,8 @@ def main():
         K + 'tension.has': 'Більше натягувачів цьому дроту не треба',
         K + 'configuration.generators': 'Генератори',
         K + 'configuration.generatorPower': 'Потужність генераторів',
-        K + 'configuration.wireAmpsPerBlock': 'Ампер на дріт за блок довжини котушки',
-        K + 'configuration.wireAmpsPerBlock.tooltip': 'Скільки ампер дає кожен дріт котушки на кожен блок її довжини. Вольти залежать від обертів і магнітів',
+        K + 'configuration.coilAmpsPerBlock': 'Ампер на дріт за блок довжини котушки',
+        K + 'configuration.coilAmpsPerBlock.tooltip': 'Скільки ампер дає кожен дріт котушки на кожен блок її довжини. Вольти залежать від обертів і магнітів',
         K + 'configuration.generatorPower.tooltip': 'У скільки разів генератори сильніші (і важчі для двигуна): 1 = як звичайно, 2 = удвічі',
         f'block.{MOD}.power_shaft': 'Секція генератора',
         f'block.{MOD}.stator_coil': 'Котушка статора',
@@ -1061,8 +1062,8 @@ def main():
         K + 'turbine.hint1': 'One turbine for any engine: +12.5%% power, +5%% fuel',
         K + 'turbine.hint2': 'Two turbines for any engine: +25%% power, +10%% fuel',
         K + 'turbine.hint3': 'Four turbines for any engine: +50%% power, +20%% fuel',
-        K + 'magnet.hint1': 'One by one on a shaft of Create, up to 8, also together with other grades. Each gives 0.125 V for every RPM. Into a generator block 8 at once',
-        K + 'magnet.hint2': 'One by one on a shaft of Create, up to 8, also together with other grades. Each gives 0.25 V for every RPM. Into a generator block 8 at once',
+        K + 'magnet.hint1': 'One by one on a shaft of Create, up to 8, also together with other grades. Each gives 0.05 V for every RPM. Into a generator block 8 at once',
+        K + 'magnet.hint2': 'One by one on a shaft of Create, up to 8, also together with other grades. Each gives 0.16 V for every RPM. Into a generator block 8 at once',
         K + 'magnet.hint3': 'One by one on a shaft of Create, up to 8, also together with other grades. Each gives 0.5 V for every RPM. Into a generator block 8 at once',
         K + 'power_shaft.is_stator': 'This is a coil of the stator: magnets go on the shaft of the rotor',
         K + 'power_shaft.is_rotor': 'This is a rotor, it has magnets. Take them off with a wrench',
@@ -1105,8 +1106,8 @@ def main():
         K + 'tension.has': 'This wire needs no more tensioners',
         K + 'configuration.generators': 'Generators',
         K + 'configuration.generatorPower': 'Generator power',
-        K + 'configuration.wireAmpsPerBlock': 'Amperes for a wire on a block of a coil',
-        K + 'configuration.wireAmpsPerBlock.tooltip': 'How many amperes every wire of a coil gives for each block that the coil is long. The volts come from the speed and the magnets',
+        K + 'configuration.coilAmpsPerBlock': 'Amperes for a wire on a block of a coil',
+        K + 'configuration.coilAmpsPerBlock.tooltip': 'How many amperes every wire of a coil gives for each block that the coil is long. The volts come from the speed and the magnets',
         K + 'configuration.generatorPower.tooltip': 'How much stronger the generators are (and harder to turn): 1 = as usual, 2 = twice',
         f'block.{MOD}.power_shaft': 'Generator Section',
         f'block.{MOD}.stator_coil': 'Stator Coil',

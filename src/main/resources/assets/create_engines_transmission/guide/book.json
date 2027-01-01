@@ -673,13 +673,19 @@
      ]
     },
     {
+     "text": "create_engines_transmission.guide.storage.2"
+    },
+    {
      "recipe": "create_engines_transmission:small_accumulator_48v"
     },
     {
-     "head": "create_engines_transmission.guide.storage.3"
+     "recipe": "create_engines_transmission:small_accumulator_96v"
     },
     {
-     "text": "create_engines_transmission.guide.storage.4"
+     "head": "create_engines_transmission.guide.storage.5"
+    },
+    {
+     "text": "create_engines_transmission.guide.storage.6"
     },
     {
      "items": [

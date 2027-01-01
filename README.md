@@ -9,6 +9,13 @@ An addon for Create and **Create: Electro Energetics**: diesel engines with real
   <tr>
     <td align="center" width="300">
       <img src="src/main/resources/create_engines_transmission_icon.png" width="96" alt=""><br>
+      <b>0.4.1-beta</b><br>
+      Minecraft 1.21.1 · NeoForge<br><br>
+      <a href="../../releases/download/v0.4.1-beta/create_engines_transmission-0.4.1-beta.jar"><img src="docs/download.svg" alt="Download 0.4.1-beta"></a><br>
+      <a href="../../releases/tag/v0.4.1-beta">What is new</a>
+    </td>
+    <td align="center" width="300">
+      <img src="src/main/resources/create_engines_transmission_icon.png" width="96" alt=""><br>
       <b>0.4.0-beta</b><br>
       Minecraft 1.21.1 · NeoForge<br><br>
       <a href="../../releases/download/v0.4.0-beta/create_engines_transmission-0.4.0-beta.jar"><img src="docs/download.svg" alt="Download 0.4.0-beta"></a><br>
@@ -24,7 +31,9 @@ An addon for Create and **Create: Electro Energetics**: diesel engines with real
 Put the file into your `mods` folder, on both the client and the server. You do not have to build anything yourself. **This is a beta version: keep a copy of your world.**
 
 > [!WARNING]
-> Updating from 0.3.1 to 0.4.0 can break what you have already built. Make a backup of your world first and read [what is new](../../releases/tag/v0.4.0-beta). Do not open a world saved with 0.4.0 in 0.3.1 again.
+> Make a backup of your world before you update.
+> - **From 0.4.0 to 0.4.1:** big engines and generators get weaker, see [what is new](../../releases/tag/v0.4.1-beta).
+> - **From 0.3.1:** the update can break what you have already built. Read [what was new in 0.4.0](../../releases/tag/v0.4.0-beta) first. Do not open a world saved with 0.4.0 or newer in 0.3.1 again.
 
 You also need:
 

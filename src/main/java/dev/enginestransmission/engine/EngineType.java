@@ -70,8 +70,10 @@ public enum EngineType {
     public static final int TANK_PER_4_CYL = 2000;
     public static final int MAX_RPM = 256;
     public static final int BIG_MAX_RPM = 160;
-    public static final float BIG_POWER = 8.0F;
-    public static final float BIG_FUEL = 4.0F;
+    public static final float BIG_POWER = 4.0F;
+    public static final float BIG_FUEL = 2.5F;
+    public static final float INDUSTRIAL_POWER = 16.0F;
+    public static final float INDUSTRIAL_FUEL = 8.0F;
     public final String id;
     public final char layout;
     public final int cylinders;
@@ -153,11 +155,11 @@ public enum EngineType {
     }
 
     public float powerScale() {
-        return this.cylinderScale() * (this.industrial ? 24.0F : (this.big ? 8.0F : 1.0F));
+        return this.cylinderScale() * (this.industrial ? INDUSTRIAL_POWER : (this.big ? BIG_POWER : 1.0F));
     }
 
     public float fuelScale() {
-        return this.cylinderScale() * (this.industrial ? 10.0F : (this.big ? 4.0F : 1.0F));
+        return this.cylinderScale() * (this.industrial ? INDUSTRIAL_FUEL : (this.big ? BIG_FUEL : 1.0F));
     }
 
     public int tankCapacity() {

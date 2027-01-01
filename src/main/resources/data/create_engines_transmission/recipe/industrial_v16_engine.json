@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BSB",
+    "BPB",
     "SXS",
-    "BSB"
+    "BPB"
   ],
   "key": {
     "B": {
       "tag": "c:storage_blocks/brass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
     },
     "S": {
       "item": "create:sturdy_sheet"

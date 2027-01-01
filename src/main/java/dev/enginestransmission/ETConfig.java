@@ -95,7 +95,7 @@ public final class ETConfig {
         GENERATOR_POWER = b.comment("How much the generators give, and how hard they are to turn: 1 = as usual, 2 = twice as much")
             .defineInRange("generatorPower", 1.0, 0.1, 10.0);
         WIRE_AMPS = b.comment("How many amperes one wire of a coil gives for every block that the coil is long, on the generator that is built from shafts. The volts come from the speed and the magnets")
-            .defineInRange("wireAmpsPerBlock", 0.5, 0.01, 100.0);
+            .defineInRange("coilAmpsPerBlock", 0.1, 0.01, 100.0);
         b.pop();
         SPEC = b.build();
     }

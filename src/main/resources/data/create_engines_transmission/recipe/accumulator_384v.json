@@ -3,12 +3,15 @@
   "category": "misc",
   "pattern": [
     "CXC",
-    "ZAk",
+    "ZPk",
     "zAc"
   ],
   "key": {
     "A": {
       "item": "create:andesite_alloy"
+    },
+    "P": {
+      "item": "create_engines_transmission:accumulator_192v"
     },
     "C": {
       "item": "electroenergetics:connector"

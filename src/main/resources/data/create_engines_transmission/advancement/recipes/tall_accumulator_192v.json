@@ -26,13 +26,24 @@
           }
         ]
       }
+    },
+    "has_before": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_engines_transmission:tall_accumulator_96v"
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
       "has_the_recipe",
       "has_0",
-      "has_1"
+      "has_1",
+      "has_before"
     ]
   ],
   "rewards": {

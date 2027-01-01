@@ -4,6 +4,7 @@ import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesBlock;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesBlockEntity;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.devices.device.DevicesSavedData;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -84,21 +85,30 @@ public final class Brushes {
         int wires = 0;
         int sharing = 1;
         Set<BlockPos> seen = new HashSet<>();
+        // Where the brushes of this line are, and the rotors that these ones reach with what each gives: blocks from here.
+        List<Integer> brushes = new ArrayList<>(List.of(0));
+        List<Integer> places = new ArrayList<>();
+        List<Double> powers = new ArrayList<>();
 
         for (AxisDirection way : AxisDirection.values()) {
             Direction along = Direction.fromAxisAndDirection(axis, way);
             BlockPos p = pos;
 
-            for (int i = 0; i < LineEnd.LONGEST; i++) {
+            // Twice as far as they reach: other brushes there may reach the same rotors from their other side.
+            for (int i = 1; i <= 2 * LineEnd.LONGEST; i++) {
                 p = p.relative(along);
                 BlockEntity be = level.isLoaded(p) ? level.getBlockEntity(p) : null;
                 if (in(be, axis)) {
-                    sharing++;
+                    brushes.add(i * way.getStep());
                     continue;
                 }
 
                 if (!(be instanceof TurningBlockEntity part) || part.axis() != axis) {
                     break;
+                }
+
+                if (i > LineEnd.LONGEST) {
+                    continue;
                 }
 
                 if (rpm == 0.0F) {
@@ -112,7 +122,8 @@ public final class Brushes {
                 rotors++;
                 float turns = Math.abs(rotor.rpm());
                 double gives = rotor.demand(turns);
-                watts += gives;
+                places.add(i * way.getStep());
+                powers.add(gives);
                 if (gives > 0.0) {
                     volts = Math.max(volts, rotor.volts(turns));
                 }
@@ -129,7 +140,14 @@ public final class Brushes {
             }
         }
 
-        watts /= sharing;
+        // Every rotor is shared by all the brushes that reach it, so that together they never give more than it takes to turn it.
+        for (int i = 0; i < places.size(); i++) {
+            int place = places.get(i);
+            int near = (int)brushes.stream().filter(b -> Math.abs(b - place) <= LineEnd.LONGEST).count();
+            watts += powers.get(i) / near;
+            sharing = Math.max(sharing, near);
+        }
+
         // What is left in the brushes after a stop goes out at the last voltage.
         volts = volts > 0.0 ? volts : this.volts;
         boolean changed = watts != this.watts
